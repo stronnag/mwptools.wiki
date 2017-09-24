@@ -59,7 +59,10 @@ without appreciable delay between the characters; the device will echo
 dialogie below, the items typed by the user are in *bold*, and
 `⏎` is the keyboard "Return" key.
 
-====
+---
+
+****
+[listing]
 [%hardbreaks]
 *\+++*
 OK
@@ -80,7 +83,8 @@ S12:LBT_RSSI=0
 S13:MANCHESTER=0
 S14:RTSCTS=0
 S15:MAX_WINDOW=66
-====
+****
+---
 
 If you get this far, congratulation, your computer / BT / radio link
 is working as far as the ground station. If not, check:
@@ -96,6 +100,8 @@ Otherwise, we can move on to the air radio.
 
 In the terminal, now enter  `RTI5⏎` to get the remote device
 settings.
+
+---
 
 ====
 [%hardbreaks]
@@ -118,6 +124,8 @@ S14:RTSCTS=0
 S15:MAX_WINDOW=66
 ====
 
+---
+
 Note that each paramter matches the ground side. If you don't get the
 remote response, then the radios are not set to a compatible
 configuration, and it will be necessary to connect each directly to a
@@ -128,6 +136,8 @@ same. Otherwise, to the flight controller.
 
 Now we will put the radio back into transparent pass-through mode with
 `ATO⏎` and type `#` to get to the flight controller CLI.
+
+---
 
 ====
 *ATO⏎* +
@@ -162,6 +172,8 @@ Leaving CLI mode, unsaved changes lost.
 
 Rebooting
 ====
+
+---
 
 Congratulations, your 3DR - BT link is working!
 
