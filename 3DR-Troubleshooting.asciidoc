@@ -59,12 +59,9 @@ without appreciable delay between the characters; the device will echo
 dialogie below, the items typed by the user are in *bold*, and
 `⏎` is the keyboard "Return" key.
 
----
-
-****
-[listing]
-[%hardbreaks]
-*\+++*
+["literal",subs="quotes"]
+----
+*+++*
 OK
 *ATI5⏎*
 S0:FORMAT=25
@@ -83,8 +80,7 @@ S12:LBT_RSSI=0
 S13:MANCHESTER=0
 S14:RTSCTS=0
 S15:MAX_WINDOW=66
-****
----
+----
 
 If you get this far, congratulation, your computer / BT / radio link
 is working as far as the ground station. If not, check:
@@ -101,10 +97,8 @@ Otherwise, we can move on to the air radio.
 In the terminal, now enter  `RTI5⏎` to get the remote device
 settings.
 
----
-
-====
-[%hardbreaks]
+["literal",subs="quotes"]
+----
 *RTI5⏎*
 S0:FORMAT=25
 S1:SERIAL_SPEED=9
@@ -122,9 +116,7 @@ S12:LBT_RSSI=0
 S13:MANCHESTER=0
 S14:RTSCTS=0
 S15:MAX_WINDOW=66
-====
-
----
+----
 
 Note that each paramter matches the ground side. If you don't get the
 remote response, then the radios are not set to a compatible
@@ -137,43 +129,40 @@ same. Otherwise, to the flight controller.
 Now we will put the radio back into transparent pass-through mode with
 `ATO⏎` and type `#` to get to the flight controller CLI.
 
----
+["literal",subs="quotes"]
+----
+*ATO⏎*
+*#*
+Entering CLI Mode, type 'exit' to return, or 'help'
 
-====
-*ATO⏎* +
-*#* +
-Entering CLI Mode, type 'exit' to return, or 'help' +
+# *status⏎*
+System Uptime: 197 seconds
+Current Time: 2017-09-24T12:25:07.845+01:00
+Voltage: 109 * 0.1V (3S battery - OK)
+CPU Clock=168MHz, GYRO=MPU6500, ACC=MPU6500, BARO=BMP280, MAG=HMC5883
+STM32 system clocks:
+  SYSCLK = 168 MHz
+  HCLK   = 168 MHz 
+  PCLK1  = 42 MHz
+  PCLK2  = 84 MHz
+Sensor status: GYRO=OK, ACC=OK, MAG=OK, BARO=OK, RANGEFINDER=NONE, GPS=OK
+SD card: Manufacturer 0x3, 15558144kB, 08/2016, v8.0, 'SL16G'
+Filesystem: Ready
+Stack size: 6144, Stack address: 0x10010000
+I2C Errors: 1, config size: 3404, max available config: 131072
+ADC channel usage:
+   BATTERY : configured = ADC 1, used = ADC 1
+      RSSI : configured = ADC 3, used = none 
+   CURRENT : configured = ADC 2, used = none
+  AIRSPEED : configured = none, used = none
+System load: 1, cycle time: 1000, PID rate: 1000, RX rate: 49, System rate: 9
 
-# *status⏎* +
-System Uptime: 197 seconds +
-Current Time: 2017-09-24T12:25:07.845+01:00 +
-Voltage: 109 * 0.1V (3S battery - OK) +
-CPU Clock=168MHz, GYRO=MPU6500, ACC=MPU6500, BARO=BMP280, MAG=HMC5883 +
-STM32 system clocks: +
-  SYSCLK = 168 MHz +
-  HCLK   = 168 MHz +
-  PCLK1  = 42 MHz +
-  PCLK2  = 84 MHz +
-Sensor status: GYRO=OK, ACC=OK, MAG=OK, BARO=OK, RANGEFINDER=NONE, GPS=OK +
-SD card: Manufacturer 0x3, 15558144kB, 08/2016, v8.0, 'SL16G' +
-Filesystem: Ready +
-Stack size: 6144, Stack address: 0x10010000 +
-I2C Errors: 1, config size: 3404, max available config: 131072 +
-ADC channel usage: +
-   BATTERY : configured = ADC 1, used = ADC 1 +
-      RSSI : configured = ADC 3, used = none +
-   CURRENT : configured = ADC 2, used = none +
-  AIRSPEED : configured = none, used = none +
-System load: 1, cycle time: 1000, PID rate: 1000, RX rate: 49, System rate: 9 +
-
-# *exit⏎* +
+# *exit⏎*
 
 Leaving CLI mode, unsaved changes lost.
 
 Rebooting
-====
-
----
+----
 
 Congratulations, your 3DR - BT link is working!
 
