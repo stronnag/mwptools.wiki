@@ -5,7 +5,7 @@ controller, with a UART connected to a telemetry radio (the air radio),
 then the ground side radio, connected to a transparent Bluetooth bridge,
 and finally the computer ground station (CGS).
 
-image:./rcon-2.png[image]
+image::https://raw.githubusercontent.com/wiki/stronnag/mwptools/images/rcon-2.png[image]
 
 So many places for something to go wrong:
 
