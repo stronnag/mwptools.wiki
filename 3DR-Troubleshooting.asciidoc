@@ -9,8 +9,7 @@ image::https://raw.githubusercontent.com/wiki/stronnag/mwptools/images/rcon-2.pn
 
 So many places for something to go wrong:
 
-* The BT device is not bound or correctly configured for the CGS
-(e.g.the baud rate is wrong)
+* The BT device is not bound or correctly configured for the CGS (e.g.the baud rate is wrong)
 * The BT device is incorrectly wired to the radio
 ** RX/TX are not connected correctly
 ** The baud rate is wrong
@@ -21,19 +20,14 @@ So many places for something to go wrong:
 
 == Systematic troubleshooting
 
-The numbers in the diagram represent points at which we easily check
-that things are working using a serial terminal. Some examples:
+The numbers in the diagram represent points at which we easily check that things are working using a serial terminal. Some examples:
 
 * Linux: cliterm (part of mwptools), minicom, picocom, screen, cu and many others
 * Windows: putty
 * MacOS:  as Linux probably
 * Android: DroidTerm (untested)
 
-In this example, I'm using `cliterm` on Linux. The Bluetooth device is
-bound as `/dev/rfcomm2` and has been configured for 9600 baud with
-`AT+BAUD4`. On the flight controller, a UART is configured for MSP and
-LTM at 9600, so all we need is to make sure all the bits in the middle
-are passing data.
+In this example, I'm using `cliterm` on Linux. The Bluetooth device is bound as `/dev/rfcomm2` and has been configured for 9600 baud with `AT+BAUD4`. On the flight controller, a UART is configured for MSP and LTM at 9600, so all we need is to make sure all the bits in the middle are passing data.
 
 ----
 serial 0 17 9600 38400 9600 38400
@@ -47,10 +41,9 @@ least one of following is true:
 
 * We've failed to bind the BT device to the computer
 * We've failed to physically connect the BT device to the radio
-* There is a baud rate mismatch between the computer, the BT device or
-  the radio.
+* There is a baud rate mismatch between the computer, the BT device or   the radio.
 
-So much to go wrong before we even get beyond the round radio.
+So much to go wrong before we even get beyond the ground radio.
 
 First, connect the serial terminal to the BT device.
 ----
@@ -64,7 +57,7 @@ the radio in command mode by typing `\+++`; this needs to be done
 without appreciable delay between the characters; the device will echo
 `OK`. Then we enter `ATI5⏎` to get the device settings. In the
 dialogie below, the items typed by the user are in *bold*, and
-`⏎` is the keyboad "Return" key.
+`⏎` is the keyboard "Return" key.
 
 ====
 [%hardbreaks]
