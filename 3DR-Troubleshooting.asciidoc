@@ -1,3 +1,7 @@
+ifdef::env-github[]
+:imagesdir: https://raw.githubusercontent.com/wiki/stronnag/mwptools
+endif::[]
+
 = Troubleshooting BT - Radio connections
 
 Consider the following fairly typical data flow. On the left, the flight
@@ -5,7 +9,7 @@ controller, with a UART connected to a telemetry radio (the air radio),
 then the ground side radio, connected to a transparent Bluetooth bridge,
 and finally the computer ground station (CGS).
 
-image::https://raw.githubusercontent.com/wiki/stronnag/mwptools/images/rcon-2.png[image]
+image::images/rcon-2.png[image]
 
 So many places for something to go wrong:
 
