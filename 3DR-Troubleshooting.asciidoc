@@ -1,7 +1,6 @@
 ifdef::env-github[]
 :imagesdir: https://raw.githubusercontent.com/wiki/stronnag/mwptools
 endif::[]
-
 = Troubleshooting BT - Radio connections
 
 Consider the following fairly typical data flow. On the left, the flight
