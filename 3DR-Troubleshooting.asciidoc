@@ -48,7 +48,10 @@ least one of following is true:
 
 So much to go wrong before we even get beyond the ground radio.
 
-First, connect the serial terminal to the BT device.
+First, connect the serial terminal to the BT device. if you use a
+different terminal program or device name (e.g. putty, COM4), then
+you'll need to substitute your parameters.
+
 ----
 $ # -n means no other initialisation, otherwise cliterm will send '#'
 $ # in order to enter the CLI
@@ -59,7 +62,7 @@ Nothing should be displayed in the terminal. Next, we're going to put
 the radio in command mode by typing `\+++`; this needs to be done
 without appreciable delay between the characters; the device will echo
 `OK`. Then we enter `ATI5⏎` to get the device settings. In the
-dialogie below, the items typed by the user are in *bold*, and
+dialogue below, the items typed by the user are in *bold*, and
 `⏎` is the keyboard "Return" key.
 
 ["literal",subs="quotes"]
@@ -85,7 +88,7 @@ S14:RTSCTS=0
 S15:MAX_WINDOW=66
 ----
 
-If you get this far, congratulation, your computer / BT / radio link
+If you get this far, congratulations, your computer / BT / radio link
 is working as far as the ground station. If not, check:
 
 * The BT device is correctly bound to the computer
@@ -145,7 +148,7 @@ Voltage: 109 * 0.1V (3S battery - OK)
 CPU Clock=168MHz, GYRO=MPU6500, ACC=MPU6500, BARO=BMP280, MAG=HMC5883
 STM32 system clocks:
   SYSCLK = 168 MHz
-  HCLK   = 168 MHz 
+  HCLK   = 168 MHz
   PCLK1  = 42 MHz
   PCLK2  = 84 MHz
 Sensor status: GYRO=OK, ACC=OK, MAG=OK, BARO=OK, RANGEFINDER=NONE, GPS=OK
@@ -155,7 +158,7 @@ Stack size: 6144, Stack address: 0x10010000
 I2C Errors: 1, config size: 3404, max available config: 131072
 ADC channel usage:
    BATTERY : configured = ADC 1, used = ADC 1
-      RSSI : configured = ADC 3, used = none 
+      RSSI : configured = ADC 3, used = none
    CURRENT : configured = ADC 2, used = none
   AIRSPEED : configured = none, used = none
 System load: 1, cycle time: 1000, PID rate: 1000, RX rate: 49, System rate: 9
@@ -168,4 +171,3 @@ Rebooting
 ----
 
 Congratulations, your 3DR - BT link is working!
-
