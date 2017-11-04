@@ -178,6 +178,7 @@ image::quad.jpeg[Aircraft]
 
 === Links
 
-https://github.com/stronnag/e45config[Configuration Tools for E45-TTL-100 on Linux / FreeBSD] +
+https://github.com/stronnag/e45config[Configuration Tool for E45-TTL-100 on Linux / FreeBSD] +
 http://www.cdebyte.com/en/downpdf.aspx?id=132[E45-TTL-100 Vendor Documentation] +
-https://quadmeup.com/tag/e45-ttl-100/[QuadMeUp's LoRa Experiments]
+https://quadmeup.com/tag/e45-ttl-100/[QuadMeUp's LoRa Experiments] +
+https://raw.githubusercontent.com/wiki/stronnag/mwptools/data/Using-LoRa-for-iNav-Telemetry.pdf[PDF version]
