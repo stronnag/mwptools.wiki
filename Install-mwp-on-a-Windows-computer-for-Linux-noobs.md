@@ -1,3 +1,5 @@
+## This will install mwptools on Ubuntu (a Linux variant) in a virtual machine using VM VirtualBox on a windows computer. All is freeware.
+
 ### freshly install Ubuntu on VM virtualBox
 for instructions, see https://www.lifewire.com/install-ubuntu-linux-windows-10-steps-2202108
 
