@@ -4,4 +4,4 @@ endif::[]
 
 Welcome to the mwp wiki
 
-If you're new to Linux (or just new to mwp), please start with [wilco's easy install page](https://github.com/stronnag/mwptools/wiki/Install-mwp-on-a-Windows-computer-for-Linux-noobs)
+If you're new to Linux (or just new to mwp), please start with [wilco1967's easy install page](https://github.com/stronnag/mwptools/wiki/Install-mwp-on-a-Windows-computer-for-Linux-noobs)
