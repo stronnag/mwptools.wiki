@@ -184,8 +184,8 @@ uploaded 17/60 WP, valid
 2018-03-29T17:30:13+0100 Confirmed mission save
 ```
 
-where `eeyore` is the host name of the box with the usb device, and I'm using port `4321`, whuch must be accessible from the cloud machine. Success (again).
+where `eeyore` is the host name of the box with the usb device, and I'm using port `4321`, which must be accessible from the cloud machine. Success (again).
 
 # Conclusion
 
-Two working methods for cross-platform remote USB access.
+Two working methods for cross-platform remote USB access. Neat, very neat.
