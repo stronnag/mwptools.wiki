@@ -53,7 +53,7 @@ done
 
 ### Replay Speed
 
-The default replay speed for some flite voices is rather slow. The optional rate setting in the gsettings ``flite-voice-file` key may be used to increase the rate.
+The default replay speed for some flite voices is rather slow. The optional rate setting in the gsettings `flite-voice-file` key may be used to increase the rate.
 
 ## Test
 
