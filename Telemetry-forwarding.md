@@ -24,6 +24,8 @@ The forwarding device is a command line option, using standard mwp device notati
 mwp --forward-to 00:14:03:11:35:16 # A BT device address
 
 mwp --forward-to /dev/rfcomm1@9600 # BT device node, with baud rate (9600)
+
+mwp --forward-to udp://wol:3000 # for those of us with computers named after 'pooh' characters
 ```
 
 If you only ever use the same device, it can get set in `~/.config/mwp/cmdopts`:
@@ -35,6 +37,8 @@ If you only ever use the same device, it can get set in `~/.config/mwp/cmdopts`:
 --dont-maximise
 -S 5000
 ```
+
+Note that while the two serial devices do not need to run at the same baud rate, you should ensure that they can both support the needed data rate. It is also the case that Mavlink requires at least 19200 baud.
 
 ### Message to forward
 
