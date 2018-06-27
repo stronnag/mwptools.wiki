@@ -6,7 +6,7 @@ endif::[]
 Consider the following fairly typical data flow. On the left, the flight
 controller, with a UART connected to a telemetry radio (the air radio),
 then the ground side radio, connected to a transparent Bluetooth bridge,
-and finally the computer ground station (CGS).
+and finally the ground control station (GCS), i.e. mwp.
 
 image::images/rcon-2.png[image]
 
@@ -163,7 +163,7 @@ ADC channel usage:
   AIRSPEED : configured = none, used = none
 System load: 1, cycle time: 1000, PID rate: 1000, RX rate: 49, System rate: 9
 
-# *exit⏎*
+# *exit⏎*.
 
 Leaving CLI mode, unsaved changes lost.
 
