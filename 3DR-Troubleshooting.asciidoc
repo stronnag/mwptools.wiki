@@ -12,7 +12,7 @@ image::images/rcon-2.png[image]
 
 So many places for something to go wrong:
 
-* The BT device is not bound or correctly configured for the CGS (e.g.the baud rate is wrong)
+* The BT device is not bound or correctly configured for the GCS (e.g.the baud rate is wrong)
 * The BT device is incorrectly wired to the radio
 ** RX/TX are not connected correctly
 ** The baud rate is wrong
