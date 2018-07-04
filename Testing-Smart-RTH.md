@@ -8,3 +8,18 @@ Smart RTH is an experimental feature developed by Alberto García Hierro that ma
 
 # Methodology
 
+A short WP mission was generated that would provide:
+* Repeatability
+* Predictability
+* Safety (the path of the vehicle was known)
+* A certain degree of difficultly, with crossing paths offering multiple alternative routes home.
+
+The following picture shows the chosen mission. The track in yellow is postulated to be the optimal return path (on the basis that there will be an initial path from home to WP1)
+
+![Test route](images/shortest.png)
+
+Some free flight tests were also made; these where less predictable, but actually seemed to perform better.
+
+# Test Results
+
+
