@@ -112,6 +112,6 @@ More random flying around LOS/Horizon. The RTH takes quite a reasonable route ho
 
 * Nothing bad happened
 * Rarely took the intuitively shortest route home
-* Never took the absolute longest route
-* Has one interesting / easily fixed defect in that it can emulate take off altitude perfectly and fly the model into the ground when nearly home. Needs to stop descending in the final run into home. 
+* Never took the absolutely longest route
+* Has one interesting / hopefully easily fixed defect in that it can emulate take off altitude perfectly and fly the model into the ground when nearly home. Needs to stop descending in the final run into home. 
 * Completely lost all FC settings at one stage. No idea why.
