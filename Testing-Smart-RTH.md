@@ -30,8 +30,38 @@ The only 'bad' is when the algorithm decides that it should descend directly to 
 
 ![Test1 ](images/srth_1.png)
 
-https://vimeo.com/278356602
+[Video replay of BB Log](https://vimeo.com/278356602)
 
-[Blackbox Log](data/)
+[Blackbox Log](data/BBL_2018-07-04_144518_3.TXT)
 
 ## Test 2
+
+Same mission and slow speed. A GPS glitch near WP5 (unusual). The craft fails to take the obvious short cut before WP8-WP9, due to RTH slow speed, the pilot bails out and lands manually.
+
+![Test1 ](images/srth_2.png)
+
+[Video replay of BB Log](https://vimeo.com/278361079)
+
+[Blackbox Log](data/BBL_2018-07-04_144518_4.TXT)
+
+## Test 3
+
+Prior to Test 3, the pilot used the CLI to adjust the navigation speed (the firmware seemed safe, if a little erratic on RTH route); this caused ALL FC settings to be lost and it was necessary to restore from a CLI `diff` before testing could be resumed.
+
+A short test was performed (as the reset `nav_auto_speed` was lost. This worked as expected and is trivial (no video).
+
+PH was engaged just before home to prevent the FC performing a controlled descent into terrain.
+
+![Test1 ](images/srth_3.png)
+
+[Blackbox Log](data/BBL_2018-07-04_145542_2.TXT)
+
+## Test 4
+
+Test 4 used the modified mission (WP3 a west of the HOME-WP1 line), and 5 m/s auto speed. On the RTH there are a number of deviations (e.g. the curve near WP9) and some seemly obvious shortcuts are not taken (possibly because of small deviation in altitude?), between WP8-9 (not necessary to go to 8 or 7); although the FC goes as far S as WP6 (seemingly unnecessary, it avoids backtracking to WPs 5 and 4). After WP3 the pilot again retains control for a manual landing as the turn W is disconcerting and we're close to a controlled descent into terrain again. As everything seems safe, it will be time for greater altitude.
+
+ ![Test1 ](images/srth_4.png)
+ 
+ [Video replay of BB Log](https://vimeo.com/278364675)
+ 
+ [Blackbox Log](data/BBL_2018-07-04_152802_1.TXT)
