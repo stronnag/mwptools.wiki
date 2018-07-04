@@ -88,3 +88,12 @@ Flying the mission again. Same little dance around WP9, almost appears to consid
 
 ## Test 7
 
+Flying the mission again, wuth greater WP altitude . RTH invoked at WP7. Desn't go as far as WP6, another little dance around WP3; the greater starting altitude allows the craft to autoland successfully, but it's close. The craft flew in a probably 0.5m above ground, stopped, rose to 1.5m and entered autoland.
+
+![Test1 ](images/srth_7.png)
+
+[Video replay of BB Log](https://vimeo.com/278369783)
+
+[Blackbox Log](data/BBL_2018-07-04_152802_5.TXT)
+
+## Test 8
