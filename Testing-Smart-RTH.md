@@ -20,6 +20,8 @@ The following picture shows the chosen mission. The track in yellow is postulate
 
 Some free flight tests were also made; these where less predictable, but actually seemed to perform better.
 
+On the developer's advice, the experimental watchdog branch was also merged (it never barked), and the machine was power cycled between tests. 
+
 # Test Results
 
 ## Test 1
@@ -27,8 +29,6 @@ Some free flight tests were also made; these where less predictable, but actuall
 This uses an earlier mission (WP3 is E of the Home->WP line). An ancient battery of limited capacity was used to minimise the fly-away potential (though the additional experimental watch dog feature should also protect against FC lockup). After a while, due to low voltage, PH is enabled, the pilot fails to get S of the WP1-WP2 line, but a reasonable test results. After some initial hestitation, the obvious route is taken. 
 
 The only 'bad' is when the algorithm decides that it should descend directly to the launch point rather than reaching it at altitude and descending vertically. This resulted into the FC flying the machine (slowly) into the ground with no damage.
-
-On the developer's advice, the experimental watchdog branch was also merged (it never barked), and the machine was power cycled between tests. 
 
 ![Test1 ](images/srth_1.png)
 
