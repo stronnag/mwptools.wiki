@@ -58,10 +58,33 @@ PH was engaged just before home to prevent the FC performing a controlled descen
 
 ## Test 4
 
-Test 4 used the modified mission (WP3 a west of the HOME-WP1 line), and 5 m/s auto speed. On the RTH there are a number of deviations (e.g. the curve near WP9) and some seemly obvious shortcuts are not taken (possibly because of small deviation in altitude?), between WP8-9 (not necessary to go to 8 or 7); although the FC goes as far S as WP6 (seemingly unnecessary, it avoids backtracking to WPs 5 and 4). After WP3 the pilot again retains control for a manual landing as the turn W is disconcerting and we're close to a controlled descent into terrain again. As everything seems safe, it will be time for greater altitude.
+Test 4 used the modified mission (WP3 moved a little west of the HOME-WP1 line), and 5 m/s auto speed. On the RTH there are a number of deviations (e.g. the curve near WP9) and some seemly obvious shortcuts are not taken (possibly because of small deviation in altitude?), between WP8-9 (not necessary to go to 8 or 7); although the FC goes as far S as WP6 (seemingly unnecessary, it avoids backtracking to WPs 5 and 4). After WP3 the pilot again retains control for a manual landing as the turn W is disconcerting and we're close to a controlled descent into terrain again. As everything seems safe, it will be time for greater altitude.
 
  ![Test1 ](images/srth_4.png)
  
  [Video replay of BB Log](https://vimeo.com/278364675)
  
  [Blackbox Log](data/BBL_2018-07-04_152802_1.TXT)
+
+## Test 5
+
+For a change, this was random flying around LOS/Horizon. The RTH chooses a strange loop to the N, then passes almost exactly through the start point before taking quite a reasonable route home. Due to the higher altitude, it was not necessary to intervene on the landing.
+
+![Test1 ](images/srth_5.png)
+
+[Video replay of BB Log](https://vimeo.com/278367601)
+
+[Blackbox Log](data/BBL_2018-07-04_152802_2.TXT)
+
+## Test 6
+
+Flying the mission again. Same little dance around WP9, almost appears to consider the short cut to WP5, but goes the longer route via WP8/7. Doesn't go as far as WP6, another little dance around WP3, and the pilot hits PH just before home as we're about 2cm off the ground and still flying home.
+
+![Test1 ](images/srth_6.png)
+
+[Video replay of BB Log](https://vimeo.com/278368691)
+
+[Blackbox Log](data/BBL_2018-07-04_152802_4.TXT)
+
+## Test 7
+
