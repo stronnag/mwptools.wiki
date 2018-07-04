@@ -28,6 +28,8 @@ This uses an earlier mission (WP3 is E of the Home->WP line). An ancient battery
 
 The only 'bad' is when the algorithm decides that it should descend directly to the launch point rather than reaching it at altitude and descending vertically. This resulted into the FC flying the machine (slowly) into the ground with no damage.
 
+On the developer's advice, the experimental watchdog branch was also merged (it never barked), and the machine was power cycled between tests. 
+
 ![Test1 ](images/srth_1.png)
 
 [Video replay of BB Log](https://vimeo.com/278356602)
@@ -97,3 +99,19 @@ Flying the mission again, wuth greater WP altitude . RTH invoked at WP7. Desn't 
 [Blackbox Log](data/BBL_2018-07-04_152802_5.TXT)
 
 ## Test 8
+
+More random flying around LOS/Horizon. The RTH takes quite a reasonable route home (best of the day). It just manages to autoland (cm aware from controlled descent into terrain), with landing behaviour as for test 7.
+
+![Test1 ](images/srth_8.png)
+
+[Video replay of BB Log](https://vimeo.com/278371276)
+
+[Blackbox Log](data/BBL_2018-07-04_152802_6.TXT)
+
+# Summary
+
+* Nothing bad happened
+* Rarely took the intuitively shortest route home
+* Never took the absolute longest route
+* Has one interesting / easily fixed defect in that it can emulate take off altitude perfectly and fly the model into the ground when nearly home. Needs to stop descending in the final run into home. 
+* Completely lost all FC settings at one stage. No idea why.
