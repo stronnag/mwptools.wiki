@@ -18,6 +18,8 @@ The following picture shows the chosen mission. The track in yellow is postulate
 
 ![Test route](images/shortest.png)
 
+** Note this view is naive, it is made from the luxury of looking back across all point; as we shall experience, the FC does have the option of keeping all points in memory, so the selected route will be less optimistic.**
+
 Some free flight tests were also made; these where less predictable, but actually seemed to perform better.
 
 On the developer's advice, the experimental watchdog branch was also merged (it never barked), and the machine was power cycled between tests. 
