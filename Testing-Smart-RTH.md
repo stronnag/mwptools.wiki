@@ -28,7 +28,7 @@ On the developer's advice, the experimental watchdog branch was also merged (it 
 
 ## Test 1
 
-This uses an earlier mission (WP3 is E of the Home->WP line). An ancient battery of limited capacity was used to minimise the fly-away potential (though the additional experimental watch dog feature should also protect against FC lockup). After a while, due to low voltage, PH is enabled, the pilot fails to get S of the WP1-WP2 line, but a reasonable test results. After some initial hestitation, the obvious route is taken. 
+This uses an earlier mission (WP3 is E of the Home->WP line). An ancient battery of limited capacity was used to minimise the fly-away potential (though the additional experimental watch dog feature should also protect against FC lockup). After a while, due to low voltage, PH is enabled, the pilot fails to get S of the WP1-WP2 line, but a reasonable test results. After some initial hesitation, the obvious route is taken. 
 
 The only 'bad' is when the algorithm decides that it should descend directly to the launch point rather than reaching it at altitude and descending vertically. This resulted into the FC flying the machine (slowly) into the ground with no damage.
 
@@ -52,7 +52,7 @@ Same mission and slow speed. A GPS glitch near WP5 (unusual). The craft fails to
 
 Prior to Test 3, the pilot used the CLI to adjust the navigation speed (the firmware seemed safe, if a little erratic on RTH route); this caused ALL FC settings to be lost and it was necessary to restore from a CLI `diff` before testing could be resumed.
 
-A short test was performed (as the reset `nav_auto_speed` was lost. This worked as expected and is trivial (no video).
+A short test was performed (as the reset `nav_auto_speed` was lost). This worked as expected and is trivial (no video).
 
 PH was engaged just before home to prevent the FC performing a controlled descent into terrain.
 
@@ -102,7 +102,7 @@ Flying the mission again, wuth greater WP altitude . RTH invoked at WP7. Desn't 
 
 ## Test 8
 
-More random flying around LOS/Horizon. The RTH takes quite a reasonable route home (best of the day). It just manages to autoland (cm aware from controlled descent into terrain), with landing behaviour as for test 7.
+More random flying around LOS/Horizon. The RTH takes quite a reasonable route home (best of the day). It just manages to autoland (cm away from controlled descent into terrain), with landing behaviour as for test 7.
 
 ![Test1 ](images/srth_8.png)
 
