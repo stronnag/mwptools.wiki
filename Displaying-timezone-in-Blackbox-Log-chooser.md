@@ -46,7 +46,7 @@ cd ..
 gcc -O2 -I ./library/ -L ./library -lzonedetect -lm demo.c -o zone-detect
 sudo cp library/libzonedetect.so /usr/local/lib
 sudo mkdir -p /usr/local/share/zonedectect/
-sudo cp -a  database /usr/local/share/zonedectect
+sudo cp -a  database/* /usr/local/share/zonedectect
 sudo cp zone-detect /usr/local/bin/zone-detect
 sudo ldconfig
 ```
@@ -65,7 +65,7 @@ Then place `samples/tzget.sh` on the path, the script runs `zone-detect` and pre
 # Example installation
 # sudo cp library/libzonedetect.so /usr/local/lib
 # sudo mkdir -p /usr/local/share/zonedectect/
-# sudo cp -a  database /usr/local/share/zonedectect
+# sudo cp -a  database/* /usr/local/share/zonedectect
 # sudo cp zone-detect /usr/local/bin/zone-detect
 # sudo ldconfig
 #
