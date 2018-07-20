@@ -1,18 +1,16 @@
 # Introduction
 
-In iNav 2.0, there are some new timezone and 'daylight saving` (DST) options to provide a better timestamp in blackbox logs. mwp displays the this time in its blackbox log chooser; however the time zone is displayed as a numeric offset and there is always the possibility that the pilot has not configured the FC for DST.
+In iNav 2.0, there are some new timezone and 'daylight saving` (DST) options to provide a better timestamp in blackbox logs. mwp displays the this time in its blackbox log chooser; however the time zone is displayed as a numeric offset and there is always the possibility that the pilot has not configured the FC for DST, so it may be incorrect.
 
-In order to provide a nicer (better) experience in mwp, the user can choose to have mwp display the relevent local time and time zone using the location in the blackbox log to determine the correct zone.
+In order to provide a nicer (better) experience in mwp, the user can choose to have mwp display the relevent local time and time zone using the machine's location in the blackbox log to determine the correct zone.
 
 # mwp's TZ options
 
 mwp can generate a timezone from one of two sources:
-
 * A local application
 * An internet service
 
 each of these requires some effect from the user and a configuration setting in mwp. 
-
 If both sources are configured, mwp will use the local application.
 
 ## geonames.org internet TZ service
@@ -29,7 +27,7 @@ Obviously, this requires you have an internet connection; however mwp should beh
 
 ## Local Application
 
-It is also possible to use a local application. This requires you to install a suitable application (some recommendations are given below), however it does not require a network connection. mwp expects to supply the latitude and longitude to the local application, which returns a time zone on stdout. This was require a wrapper script, and an example is provide below (and as `samples/tzget.sh`).
+It is also possible to use a local application. This requires you to install a suitable application (some recommendations are given below), however it does not require a network connection. mwp expects to supply the latitude and longitude to the local application, which should return a time zone on `stdout`. This _may_ require a wrapper script; an example is provided below (and as `samples/tzget.sh`).
 
 Configure mwp to use a local application; in this case the wrapper script `tzget.sh` which is on the `PATH`.
 ```
@@ -82,7 +80,7 @@ done < <(./zone-detect $DATABASE $1 $2)
 echo $ZONE
 ```
 Note it uses the higher precision (20m resolution) database.
-Finally, configure mwp to use the wrapper script:
+Finally, as above, configure mwp to use the wrapper script:
 ```
 gsettings set org.mwptools.planner zone-detect tzget.sh
 ```
