@@ -1,4 +1,4 @@
-On 2018-07-08, unfortunately in the public RC cycle, iNav changed (for the better) the way that Voltage (vBat) and Current (amperage) are recorded in blackbox logs. This means that if you use blackbox_decode on an iNav generated blackbox log where the firmware version is recorded as "2.0.0" (this includes any development build since 1.9.1 was released as well as the 2.0.0 RC series), then voltage and current may be displayed incorrectly.
+On 2018-07-08, unfortunately during the public RC cycle, iNav changed (for the better) the way that Voltage (vBat) and Current (amperage) are recorded in blackbox logs. This means that if you use blackbox_decode on an iNav generated blackbox log where the firmware version is recorded as "2.0.0" (this includes any development build since 1.9.1 was released as well as the 2.0.0 RC series), then voltage and current may be displayed incorrectly.
 
 At some stage there will be an official iNav Blackbox tool set; in addition to voltage there are other anomalies; in the meanwhile you can address some of these issues by:
 
