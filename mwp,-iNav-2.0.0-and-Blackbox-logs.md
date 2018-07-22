@@ -4,7 +4,7 @@ At some stage there will be an official iNav Blackbox tool set; in addition to v
 
 * Building your own blackbox-tools having applied the patch set from `mwptools/samples/consolidated-blackbox-inav.dif` https://github.com/stronnag/mwptools/blob/master/samples/consolidated-blackbox-inav.dif
 
-* For 64bit Linux, 32but Linux and 64bit FreeBSD, there are a set of binaries with this patch set included. [Binary archive download](data/inav2-mwp_blackbox_decode.tar.xz)
+* For 64bit Linux, 32bit Linux and 64bit FreeBSD, there are a set of binaries with this patch set included. [Binary archive download](data/inav2-mwp_blackbox_decode.tar.xz)
 
 If you wish to rename the patched file to something other than `blackbox_decode` (for example `inav_blackbox_decode`), then you can inform the mwp replay function with a gsetting:
 ```
