@@ -8,3 +8,4 @@
   - [Miscellaneous tools for FC management](https://github.com/stronnag/mwptools/wiki/Miscellaneous-tools-for-FC-management)
   - [[Flite Text to speech|Flite-text-to-speech]]
   - [[Pretty time display in the BB log replay chooser|Displaying-timezone-in-Blackbox-Log-chooser]]
+  - [[Blackbox logs, iNav 2.0.0 and mwp|mwp,-iNav-2.0.0-and-Blackbox-logs]]
