@@ -1,0 +1,187 @@
+# mwp Configuration
+
+## Overview
+
+mwp stores configuration in a number of places, to some degree at the developer's whim, but also in accordance with the data item's volatility.
+
+* Command line options
+* Configuration Files
+* dconf / gsettings
+
+Each type is further discussed below.
+
+## Command line options
+
+Command line options provide a 'per instantiation' means to control mwp behaviour; the current set of command line options may be viewed by running mwp from the command line with the single option `--help`:
+
+```
+$ mwp --help
+```
+
+Where it is required to give permanence to command line options, they can be added to the configuration file `$HOME/.config/cmdopts`, which is described in more detail in the following section.
+
+## Configuration Files
+
+mwp configuration files are stored in a standard diretcory `$HOME/.config/mwp`. This directory is created on first invocation if it does not exist. The following files may be found there:
+
+## `cmdopts`
+
+The file `cmdopts` contains command line options that the user wishes to apply permanently (and conveniently when run from a launcher icon rather than the command line).
+
+The file contains CLI options exactly as would be issued from the terminal. Options may be on separate lines, and blank lines and line prefixed with a hash '#' are ignored. For example:
+
+```# Default options for mwp
+--rings 50,20
+#--voice-command "spd-say -t female2 -e"
+#--wayland
+#--debug-flags=2
+--dont-maximise
+#-S 8192
+```
+
+So here the only current, valid options are  `--rings 50,20 -dont-maximise`
+
+## `.layout`
+
+`.layout` contains the current arrangement of Dock items. You are advised not to manually edit this file (or other named, alternate layout files).
+
+## `sources.json`
+
+`sources.json` facilitates adding non-standard map sources to mwp. See the manual and comments in the source files in the `qproxy` directory.
+ 
+## `vcol.css`
+
+`vol.css` contains alternate CSS themeing for the battery voltage dock item that may work better on dark desktop themes. An example file is provided as `mwp/vcol.css` which can be copied into `.config/mwp/`. 
+
+## `places` / `places.json`
+
+The `places` file is a CSV file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude and Longitude separated by a `,`,`|` or TAB. Note that locations are not localised and must use `.` as decimal separator, even in locales where `,` is the customary decimal separator. The JSON alternative contains the same fields, and is only consulted if `places` does not exist.
+
+Example `places`
+
+```
+# mwp places name,lat,lon
+Beaulieu,50.8047104,-1.4942621
+Gansey,54.083160,-4.728112
+Ballakillowey,54.094777,-4.7323538
+Netley Marsh,50.9103894,-1.53434157
+```
+
+and, for completeness, `places.json`
+
+```{
+"places" : [
+    {
+	"name": "Beaulieu",
+	"lat": 50.8047104,
+	"lon": -1.4942621
+    },
+    {
+	"name": "Gansey",
+	"lat": 54.083160,
+	"lon": -4.728112
+    },
+]
+}
+```
+
+The user is required to maintain these files manually if used.
+
+## Dconf / gsettings
+
+Linux has a facility for storing configuration items in a registry like facility. This is used extensively by mwp. The items can viewed and modified using a number of tools:
+
+* mwp preference dialogue (for a small subset of the items)
+* The `dconf-editor` graphical editor
+* The command line `gsettings` tool
+
+For `gsettings` and `dconf-editor`, the name-space is `org.mwptools.planner`, so to list of items:
+
+```
+$ gsettings list-recursively  org.mwptools.planner
+```
+
+and to list then set a single item:
+
+```
+$ gsettings get org.mwptools.planner log-save-path
+''
+$ gsettings set org.mwptools.planner log-save-path ~/flight-logs/
+```
+
+### List of mwp settings
+
+| Name | Summary | Description | Default |
+| ---- | ------- | ----------- | ------ |
+| adjust-tz | mwp should adjust TZ (and DST) based in the local clock | mwp should adjust TZ (and DST) based in the local clock | true |
+| ah-invert-roll | Invert AH roll | Set to true to invert roll in the AH (so it becomes an attitude indicator) | false |
+| ah-size | minimum size of artificial horizon | (private setting) | 32 |
+| atexit | Something that is executed at exit | e.g. gsettings set org.gnome.settings-daemon.plugins.power idle-dim true |  |
+| atstart | Something that is executed at startup | e.g. gsettings set org.gnome.settings-daemon.plugins.power idle-dim false |  |
+| audio-bearing-is-reciprocal | Announce bearing as reciprocal | Whether the audio bearing is the reciprocal (i.e. bearing from home to machine, rather than from machine to home) | false |
+| audio-on-arm | start audio on arm | start audio on arm (and stop on disarm) | true |
+| auto-follow | set auto-follow on start | set auto-follow on start | true |
+| auto-restore-mission | Whether to automatically import a mission in FC memory to MWP | If the FC holds a valid mission in memory, and there is no mission loaded into MWP, this setting controls whether MWP automatically downloads the mission. | false |
+| auto-wp-edit | Whether you direct WP editing is available | If true, the user can edit / create waypoints directly by clicking on the map, if false, it is necessary to toggle the WP Edit button to enable editing. | false |
+| baudrate | Baud rate | Serial baud rate | 115200 |
+| blackbox-decode | Name of the blackbox_decode application | Name of the blackbox_decode application (in case there are separate for iNav and betaflight) | blackbox_decode |
+| centre-on | centre map on GPS as needed | centre map on GPS as needed | true |
+| checkswitches | check switches | check switches (a JH sanity check) | false |
+| compat-version | mw-nav compat version | Default mw-nav compat version in XML files | 2.3 pre8 |
+| dbox-is-horizontal | Geometry of the DirectionView box | If true, uses a horizontal organisation, rather than vertical | false |
+| default-altitude | Default altitude | Default Altitude (m) | 20 |
+| default-latitude | Default Latitude | Default Latitude when no GPS | 50.909528 |
+| default-layout | Default layout name | Default layout name. If not set, .layout is used. |  |
+| default-loiter | Default Loiter time | Default Loiter time | 30 |
+| default-longitude | Default Longitude | Default Longitude when no GPS | -1.532936 |
+| default-map | Default Map | Default map *key* |  |
+| default-nav-speed | Default Nav speed | Default Nav speed (m/s). For calculating durations only. | 2.5 |
+| default-zoom | Default Map zoom | Default map zoom | 15 |
+| device-names | Device names | A list of device names to be added to those that can be auto-discovered | [] |
+| display-distance | Distance units | 0=metres, 1=feet, 2=yards | 0 |
+| display-dms | Position display | Show positions as dd:mm:ss rather than decimal degrees | false |
+| display-speed | Speed units | 0=metres/sec, 1=kilometres/hour, 2=miles/hour, 3=knots | 0 |
+| dump-unknown | dump unknown | dump unknown message payload | false |
+| espeak-voice | Default espeak voice | Default espeak voice (see espeak documentation) | en |
+| fctype | Force fc type |  | auto |
+| flash-warn | Flash storage warning | If a dataflash is configured for black box, and this key is non-zero, a warning in generated if the data flash is greater than "flash-warn" percent full. | 0 |
+| flite-voice-file | Default flite voice file | Default flite voice file (full path, *.flitevox), see flite documentation) |  |
+| font-fv | flight view font scaling | (private setting) | 12 |
+| forward | Types of message to forward | Types of message to forward (none, LTM, minLTM, minMAV, all) | minLTM |
+| geouser | User account on geonames.org | A user account to query geonames.org for blackbox log timezone info. A default account of 'mwptools' is provided; however users are requested to create their own account. | mwptools |
+| gpsintvl | gps sanity time (m/s) |  | 2000 |
+| heartbeat | Something that runs every minute (i.e. screensaver disable) | e.g. xscreensaver-command -deactivate |  |
+| ignore-nm | Don't ever query Network Manager for network status | Set to true to always ignore NM status (may slow down startup) | false |
+| led | GPS LED colour | GPS LED colour as well know string or #RRGGBB | #60ff00 |
+| log-on-arm | start logging on arm | start logging on arm (and stop on disarm) | false |
+| log-path | Directory for replay log files | Directory for log files (for replay) |  |
+| log-save-path | Directory for storing log files | Directory for log files (for save), default = current directory |  |
+| mag-sanity | Enable mag sanity checking | mwp offers a primitive mag sanity checker that compares compass heading with GPS course over the ground using LTM (only). There are various hard-coded constraints (speed > 3m/s, certain flight modes) and two configurable parameters that should be set here in order to enable this check. The parameters are angular difference (⁰) and duration (s). The author finds a settings of 45,3 (i.e. 45⁰ over 3 seconds) works OK, detecting real instances (a momentarily breaking cable) and not reporting false positives. |  |
+| map-sources | Additional Map sources | JSON file defining additional map sources |  |
+| mavph | RC settings for Mav PH | RC settings for Mav PH (chanid:minval:maxval) |  |
+| mavrth | RC settings for Mav RTH | RC settings for Mav RTH (chanid:minval:maxval) |  |
+| max-home-delta | home position delta (m) | Maximum variation of home position without verbal alert | 2.5 |
+| media-player | Media player for alerts | Application spawned to play 'beep' alerts. None means internal gstreamer. | paplay |
+| mission-file-type | Preferred mission file type | m for XML (.mission), j for json (change at your peril) | m |
+| mission-path | Directory for mission files | Directory for mission files |  |
+| osd-mode | Data items overlaid on the map | 0 = none, 1 = current WP/Max WP, 2 = next WP distance and course. This is a mask, so 3 means both OSD items. | 3 |
+| poll-timeout | Poll messages timeout (ms) | Timeout in milliseconds for telemetry poll messages. Note that timer loop has a resoltion of 100ms. | 900 |
+| pwdw-p | internal parameter | (private setting) | 72 |
+| require-telemetry | Whether to warn the operator if telemetry is disabled in iNav | if set, and telemetry is disabled, a non-timeout dialogue is displayed | false |
+| rings-colour | range rings colour | range rings colour as well know string or #RRGGBBAA | #ffffff20 |
+| rth-autoland | Automatically assert land on RTH waypoints | Automatically assert land on RTH waypoints | false |
+| say-bearing | Whether audio report includes bearing | Whether audio report includes bearing | true |
+| set-head-is-b0rken | set head bearing as reciprocal | Whether the set head bearing is the reciprocal (i.e. ancient bug in mw nav) | false |
+| speak-interval | Interval between voice prompts | Interval between voice prompts, 0 disables | 15 |
+| speech-api | API for speech synthesis | espeak, speechd, flite. Only change this if you know you have the required development files at build time | espeak |
+| speechd-voice | Default speechd voice | Default speechd voice (see speechd documentation) | male1 |
+| stats-timeout | timeout for flight statistics display (s) | Timeout before the flight statistics popup automatically closes. A value of 0 means no timeout. | 30 |
+| tote-float-p | Do Mission tote float | (private setting) | true |
+| uilang | Language Handling | "en" do everything as English (UI numeric decimal points, voice), "ev" do voice as English (so say 'point' for decimals even when shown as 'comma') |  |
+| update-interval | Telemetry update | Telemetry update interval in seconds | 1.0 |
+| use-legacy-centre-on | If true, uses legacy centre-on | If true, uses legacy centre-on mode rather than the new "In View" mode. | false |
+| vlevels | Voltage levels | Semi-colon(;) separated list of *cell* voltages values for transition between voltage label colours |  |
+| wp-dist-size | Font size (points) for OSD WP distance display | Font size (points) for OSD WP distance display | 56.0 |
+| wp-spotlight | Style for the 'next waypoint' highlight | Defines RGBA colour for 'next way point' highlight | #ffffff60 |
+| wp-text-style | Style of text used for next WP display | Defines the way the WP numbers are displayed. Font, size and RGBA description (or well known name, with alpha) | Sans 144/#ff000080 |
+| zone-detect | Application to return timezone from location | If supplied, the application will be used to return the timezone (in preference to geonames.org). The application should take latitude and longitude as parameters. See samples/tzget.sh |  |
