@@ -17,7 +17,7 @@ $ plot-elevations.rb -h 50.9104826,-1.5350745 -p profile.svg  west_field.mission
 ```
 where:
 
-* west_field.mission is the MW-XML mission file (via [mwp](https://github.com/stronnag/mwptools), ezgui, mission planner for iNav or [impload](https://github.com/stronnag/impload))
+* `west_field.mission` is the MW-XML mission file (via [mwp](https://github.com/stronnag/mwptools), ezgui, mission planner for iNav or [impload](https://github.com/stronnag/impload))
 * the `-h lat,lon` option defines the home position (which may also be set by the environment variable `MWP_HOME`), the command line having preference.
 * The graphical output is `profile.svg`, via the `-p` option.
 
