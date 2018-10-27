@@ -114,8 +114,6 @@ $ ls -l /tmp/dodo*
 
 A shell script to flash new firmware to an FC. See the comments in the script as to third party dependencies (`stm32flash`, `dfu-util`).
 
-This script also requires a list of VCP targets in order to chose the right flash format and tooling. ** It is necesary for the user to amend this list as needed for their hardware ** (or ask me).
-
 ----
 $ flash.sh inav_1.9.1_SPRACINGF3.hex # uses stm32flash / USB
 $ # ...
