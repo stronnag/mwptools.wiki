@@ -27,6 +27,10 @@ The result from this command is an SVG file, which can be displayed with common 
 
 The red line represents the planned mission altitudes (which are defined relative to the estimated home location), and the green area represents the terrain. As we can see, we clear the hill (and other terrain), but cannot guarantee that we have LOS to lowest point of the mission, or that we're clear of the trees.
 
+We can also specify a "clearance" option, in the image below this was set to 16m. Where the blue line is above the red line, one should review the the mission elevations are adequate.
+
+![Mission Clearance](images/wf-margin.svg)
+
 ## Dependencies
 
 The **`plot-elevations.rb`** script has **NO** dependency on mwp or Linux/FreeBSD, it can just as easily be run on MacOS or MS Windows. It does however has some dependencies:
@@ -49,6 +53,7 @@ Using the package manager is recommended for non-proprietary operating systems.
 
 * 3rd party terrain data is not guaranteed, either as to its absolute accuracy, nor to its coverage. 
 * Terrain data does not take into account other obstacles (trees, buildings, power lines etc).
+* The tool does not faithfully model the vehicle motion. As multi-rotor and fixed-wing have different climb behaviours, this would be quite complex.
  
 ## Command line help 
 
@@ -75,5 +80,5 @@ Options:
     -p, --plotfile=FILE              Plot file (SVG)
     -h, --home=LOCATION              Home location as lat,long
     -o, --output=FILE                Output file (CSV)
-
+    -m, --margin=M                   Clearance Margin (m)
 ```
