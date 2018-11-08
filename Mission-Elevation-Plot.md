@@ -4,7 +4,7 @@
 
 iNav mission altitudes are relative to the HOME (arming) location, which is not part of a mission definition. As a result, the pilot has to be ensure by some other means that the mission will clear any raised elevations on the mission path.
 
-**`mwptools/samples`** includes a platform independent script, **`plot-elevations.rb`**, which given a mission file and a home location, will plot the terrain / elevation profile. This uses the Bing Maps online elevation service, so one needs to have an internet connection to perform the analysis. 
+**`mwptools/samples`** includes a platform independent script, [`plot-elevations.rb`](https://raw.githubusercontent.com/stronnag/mwptools/master/samples/plot-elevations.rb), which given a mission file and a home location, will plot the terrain / elevation profile. This uses the Bing Maps online elevation service, so one needs to have an internet connection to perform the analysis. 
 
 ## Sample output
 
