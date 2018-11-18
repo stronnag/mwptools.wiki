@@ -10,7 +10,7 @@ iNav mission altitudes are relative to the HOME (arming) location, which is not 
 
 Given the mission shown below:
 ![Test Mission](images/west-field-mission.png)
-and knowning that the land rises to the north and west, we can check that we do indeed have adequate clearance with the planned route and elevations:
+and knowing that the land rises to the north and west, we can check that we do indeed have adequate clearance with the planned route and elevations:
 
 ```
 $ plot-elevations.rb -h 50.9104826,-1.5350745 -p profile.svg  west_field.mission
@@ -27,7 +27,7 @@ The result from this command is an SVG file, which can be displayed with common 
 
 The red line represents the planned mission altitudes (which are defined relative to the estimated home location), and the green area represents the terrain. As we can see, we clear the hill (and other terrain), but cannot guarantee that we have LOS to lowest point of the mission, or that we're clear of the trees.
 
-We can also specify a "clearance" option, in the image below this was set to 16m. Where the blue line is above the red line, one should review the the mission elevations are adequate.
+We can also specify a "clearance" option, in the image below this was set to 16m. Where the blue line is above the red line, one should review that the mission elevations are adequate.
 
 ![Mission Clearance](images/wf-margin.svg)
 
@@ -43,7 +43,7 @@ The **`plot-elevations.rb`** script has **NO** dependency on mwp or Linux/FreeBS
 `gnuplot` is easily provided (by your distro or from a binary download), and the nokogiri dependency is also easily satisfied by either the distro or Ruby's `gem` command:
 
 ```
-$ apt install ruby-nokogiri`
+$ apt install ruby-nokogiri
 ### or ###
 > gem install nokogiri
 ```
