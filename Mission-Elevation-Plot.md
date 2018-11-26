@@ -102,6 +102,8 @@ As well as specifying options such as home location, clearance margin and RTH al
 margin = 16
 home = 50.910476,-1.535038
 rth-alt=25
+# 'sanity' is the home -> WP1 distance check; default if not set here is 100m
+sanity = 200
 
 ```
 
