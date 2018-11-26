@@ -131,3 +131,34 @@ plot-elevations.rb -p /tmp/mission.svg -o new_west_field.mission -m 20 nm_west_f
 # override clearance margin (20m), reduce RTH altitude (22m)
 plot-elevations.rb -p /tmp/mission.svg -o new_west_field.mission -m 20 -r 22 nm_west_field.mission
 ```
+
+Another contrived example ... create a mission in Google Earth (tied to ground), save as KMZ, convert to MWXML mission file with [impload](https://github.com/stronnag/impload) (0 altitude). Use `plot-elevations.rb` to calculate a safe mission.
+
+### KMZ planned in Google Earth
+
+![Google Earth Mission Plan](images/perwick-ge.png)
+
+### Conversion tools
+
+```
+# convert the saved KMZ file to a MWXML mission file
+$ impload -a 0 convert  /tmp/IOM.kmz /tmp/perwick.mission
+
+# Verify the elevations and clearance with plot-elevations.rb
+$ plot-elevations.rb -h  54.068826,-4.735472   -m 40 /tmp/perwick.mission  -o /tmp/perwick-ok.mission
+```
+![Elevations verified](images/perwick-m0.png)
+
+Looks OK (apart from the flying through the hill / into the sea bits! Let's see what the generated mission looks like:
+
+```
+plot-elevations.rb -h  54.068826,-4.735472   -m 40 /tmp/perwick-ok.mission
+```
+
+
+![Elevations verified](images/perwick-m1.png)
+
+Perfect! Done.
+
+
+
