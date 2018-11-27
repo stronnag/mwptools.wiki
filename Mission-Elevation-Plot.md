@@ -39,6 +39,17 @@ It is also possible (see command line options below) to write out a new mission 
 
 ![Mission Clearance](images/modified-mission.svg)
 
+Note that the original mission elevations are still taken into account. We can also ignore these, so we end up the absolute clearance distance above the terrain.
+
+```
+plot-elevations.rb nm_west_field.mission -o /tmp/p1.mission --no-mission-alts
+
+```
+![Absolute Clearance](images/abs.svg)
+
+
+
+
 ## Dependencies
 
 The **`plot-elevations.rb`** script has **NO** dependency on mwp or Linux/FreeBSD, it can just as easily be run on MacOS or MS Windows. It does however has some dependencies:
@@ -88,7 +99,8 @@ Options:
     -o, --output=FILE                Revised mission
     -r, --rth-alt=ALT                RTH altitude
     -m, --margin=M                   Clearance Margin (m)
-
+        --no-plotting                Don't plot anything, at all
+        --no-mission-alts            Don't use extant mission altitudes
 ```
 
 ## Configuration File
@@ -136,23 +148,24 @@ Another contrived example ... create a mission in Google Earth (tied to ground),
 
 ```
 # convert the saved KMZ file to a MWXML mission file
-$ impload -a 0 convert  /tmp/IOM.kmz /tmp/perwick.mission
+$ impload convert  /tmp/IOM.kmz /tmp/perwick.mission
 
 # Verify the elevations and clearance with plot-elevations.rb
-$ plot-elevations.rb -h  54.068826,-4.735472   -m 40 /tmp/perwick.mission  -o /tmp/perwick-ok.mission
+$ plot-elevations.rb -h  54.068826,-4.735472   -m 40 /tmp/perwick.mission 
 ```
-![Elevations verified](images/perwick-m0.png)
+![Elevations verified](images/perwick-m0.svg)
 
-Looks OK (well, apart from the flying through the hill / into the sea bits)! Let's see what the generated mission looks like:
+Looks OK (well, apart from the flying through the hill, due to impload's default altitude of 20m).
+
+If we specify that a new mission file be generated (`-o`), the updated mission is also plotted, and we can see that this clears the hill.
 
 ```
-plot-elevations.rb -h  54.068826,-4.735472   -m 40 /tmp/perwick-ok.mission
+plot-elevations.rb -h  54.068826,-4.735472   -m 40 -o /tmp/perwick-ok.mission /tmp/perwick.mission 
 ```
 
+![Elevations verified](images/perwick-m1.svg)
 
-![Elevations verified](images/perwick-m1.png)
-
-Perfect! Done.
+It's not yet perfect, we could be more aggressive in reaching just the clearance altitude, but we clear the hill!.
 
 
 
