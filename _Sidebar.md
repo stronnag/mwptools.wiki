@@ -9,4 +9,4 @@
   - [[Blackbox logs, iNav 2.0.0 and mwp|mwp,-iNav-2.0.0-and-Blackbox-logs]]
   - [[Accessing development and other branches|Accessing-development-and-other-branches]]
   - [[mwp Configuration|mwp-Configuration]]
-  - [[Mission Elevation Plot|Mission-Elevation-Plot]]
+  - [[Mission Elevation Plot and Terrain Analysis|Mission-Elevation-Plot-and-Terrain-Analysis]]
