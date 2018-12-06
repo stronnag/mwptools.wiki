@@ -7,9 +7,11 @@ iNav mission altitudes are relative to the HOME (arming) location, which is not 
 **`mwptools/samples`** includes a platform independent script, [`mwp-plot-elevations.rb`](https://raw.githubusercontent.com/stronnag/mwptools/master/samples/mwp-plot-elevations.rb), which given a mission file and a home location, will plot the terrain / elevation profile. This uses the Bing Maps online elevation service, so one needs to have an internet connection to perform the analysis. Note that prior to 2018-12-06, the `mwp-plot-elevations.rb` script was called `plot-elevations.rb`
 
 In addtion, [`mwp-plot-elevations.rb`](https://raw.githubusercontent.com/stronnag/mwptools/master/samples/mwp-plot-elevations.rb) can rewrite the mission file with new elevations to provide a specified ground clearance.
-## Video Tutorial
+## Video Tutorial & UI integration
 
 As of 2018-12-06, `mwp-plot-elevations.rb` is integrated into the `mwp` application. There is a [video tutorial](https://youtu.be/oE3t5Asqhio)
+
+![mwp integration](images/mwp-ta.png)
 
 ## Sample output
 
