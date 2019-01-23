@@ -20,7 +20,10 @@ Given the mission shown below:
 and knowing that the land rises to the north and west, we can check that we do indeed have adequate clearance with the planned route and elevations:
 
 ```
+# for decimal '.' locales
 $ mwp-plot-elevations.rb -h 50.9104826,-1.5350745 -p profile.svg  west_field.mission
+# for decimal ',' locales
+$ mwp-plot-elevations.rb -h "50,9104826 -1,5350745" -p profile.svg  west_field.mission
 ```
 where:
 
@@ -96,7 +99,7 @@ The environment variable MWP_HOME if defined, is also consulted for a home locat
 
 Options:
     -p, --plotfile=FILE              Plot file (SVG)
-    -h, --home=LOCATION              Home location as lat,long
+    -h, --home=LOCATION              Home location as lat,long (or "lat long")
     -o, --output=FILE                Revised mission
     -r, --rth-alt=ALT                RTH altitude
     -m, --margin=M                   Clearance Margin (m)
@@ -114,6 +117,8 @@ As well as specifying options such as home location, clearance margin and RTH al
 # settings for mwp-plot-elevation.rb
 margin = 16
 home = 50.910476,-1.535038
+# for ',' locales
+# home = 50,910476 -1,535038
 rth-alt=25
 # 'sanity' is the home -> WP1 distance check; default if not set here is 100m
 sanity = 200
