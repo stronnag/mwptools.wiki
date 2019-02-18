@@ -94,6 +94,34 @@ This function is possibly not yet complete:
 * Some "docklets" may not be populated
 * Fix any bugs from live (vice replay) usage
 
+## Caveats
+
+If you use mwp for long flights (> 30 minutes), on memory constrained systems (VMs in particular), you may find mwp gets killed by the Linux kernel OOM (Out of memory) function. 
+
+Telemetry (smaprt port and LTM) can generate a lot of points, which the geo library used by mwp will store in memory. You can limit the number of points stored (but the line trail is still plotted) with mwp's -S npoints option
+
+mwp -S 4096 # only keep last 4096 points. 
+You can make this permanent by putting the -S setting into ~/.config/mwp/cmdopts, thusly:
+
+```
+$ cat ~/.config/mwp/cmdopts 
+# Default options for mwp, leading # is a comment 
+--rings 50,20
+# only keep 4096 points (tune for your free memory)
+-S 4096
+--smartport 00:14:03:11:35:16
+```
+
+While this improves performance, it only delays the memory pressure. Just limiting the number of points is not enough if you have < 2GB of memory in your system / VM. Reducing the frequency of plotting also helps, so a combination of -S and -M is needed:
+
+```
+mwp -S 1024 -M 8 # keep 1024 points, plot every 8th GPS report.
+```
+
+As we're plotting fewer points, we can keep fewer as well, note you still get the whole track, it's just that the earlier coloured points fade out eventually.
+
+Unfortunately the libchamplain geo library is a memory hog. Using -M also reduces the line point plotting frequency; it makes the update graphically a bit ugly, but saves memory and makes long flights (even > 1 hour) manageable on low RAM systems.
+
 ## Reporting Bugs
 
 The author does not have any FrSky / Taranis hardware. In order to investigate any issues, logs will be required:
