@@ -10,3 +10,4 @@
   - [[Accessing development and other branches|Accessing-development-and-other-branches]]
   - [[mwp Configuration|mwp-Configuration]]
   - [[Mission Elevation Plot and Terrain Analysis|Mission-Elevation-Plot-and-Terrain-Analysis]]
+  - [[Using Smartport telemetry|Using-the-smartport-telemetry-with-MWP]]
