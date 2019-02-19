@@ -111,7 +111,7 @@ If you get an OK, it will switch to 57600.
 
 To be able to talk to it again, you need to switch Putty to 57600 as well...
 
-type OK again (at 57600 baud). if it answers OK, you know it it correctly set to 57600
+type AT again (at 57600 baud). if it answers OK, you know it it correctly set to 57600
 
 Now you can try to bind with it using bluetooth.
 Search for a new bluetooth device with the name you just gave it.
