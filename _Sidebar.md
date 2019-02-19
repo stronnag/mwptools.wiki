@@ -11,3 +11,4 @@
   - [[mwp Configuration|mwp-Configuration]]
   - [[Mission Elevation Plot and Terrain Analysis|Mission-Elevation-Plot-and-Terrain-Analysis]]
   - [[Using Smartport telemetry|Using-the-smartport-telemetry-with-MWP]]
+    - [[Building a BT adaptor for smartport/mwp|Building-a-bluetooth-adapter-for-Taranis-S-port-telemetry-for-MWP]]
