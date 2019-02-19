@@ -144,4 +144,13 @@ https://github.com/stronnag/mwptools/wiki/Install-mwp-on-a-Windows-computer-for-
 ### starting MWP in S-port mode
 https://github.com/stronnag/mwptools/wiki/Using-the-smartport-telemetry-with-MWP 
 
+You will need to start the MWP program from the terminal window.
+
+mwp -S 1024 -M 8 --smartport 00:21:13:02:A6:A0 --force-type 8
+
+replace the MAC code (00:21....) with the code of your bluetooth adapter.
+After you bound it to Linux, you can find the code in the connect window on the top right of MWP (where it says 'SMARTPORT'), when you try to connect it directly....
+Please be aware, it will not work if you connect directly to the BT adapter
+You have to select SMARTPORT, and then press connect.'
+Make sure your Radio is powered, and also the plane is powered, and sending telemetry. 
 
