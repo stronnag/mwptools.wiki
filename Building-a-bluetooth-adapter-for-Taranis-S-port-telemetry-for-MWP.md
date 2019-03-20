@@ -4,6 +4,8 @@ These instructions are for those people who have a Frsky radio, fly a drone / pl
 
 It could be used for any program, but as far as I'm aware, MWP is the only program available, that can be used.
 
+EDIT: it seems, there now also is an Android app, 'iNav SmartPort telemetry viewer and logger', which should work using the same hardware.
+
 > MWP is also great to view Blackbox logs, configure waypoint missions, etc. (to upload WP missions, you'll need a direct bluetooth connection to the FC. it cannot be done using S-port).
 
 For MWP to receive the S-port telemetry, you will first need S-port telemetry working between plane and your Taranis radio. See iNav wiki
