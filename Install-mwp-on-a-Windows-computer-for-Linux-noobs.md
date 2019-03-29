@@ -31,22 +31,14 @@ clone the mwptools from github. This will get all the files from github, and put
 change into mwptools directory
 > cd mwptools/
 
-copy the ubuntu-deps.txt file
-
-> cp docs/ubuntu-deps.txt /tmp/ubuntu-deps.sh
-
-make it executable 
-> chmod +x /tmp/ubuntu-deps.sh
-
 and run the script (this will take some time). Answer Y on all questions.
-> sudo /tmp/ubuntu-deps.sh
-
+> sudo bash docs/ubuntu-deps.txt
 
 search for current version of libvala
 > apt search libvala.\*-dev
 
-find the version of libvala-x.xx-dev and install it, replacing x.xx with the current version (in this example, 0.36)
-> sudo apt install libvala-0.36-dev
+find the version of libvala-x.xx-dev and install it, replacing x.xx with the current version (in this example, 0.40)
+> sudo apt -y install libvala-0.40-dev
 
 and make + install mwptools (this will create a lot of warnings.... that's ok).
 > make && sudo make install
