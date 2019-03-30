@@ -34,6 +34,10 @@ change into mwptools directory
 and run the script (this will take some time). Answer Y on all questions.
 > sudo bash docs/ubuntu-deps.txt
 
+if you'd rather not have the interactive questions (post 2019-03-30)
+
+> sudo bash docs/ubuntu-deps.txt Y
+
 search for current version of libvala
 > apt search libvala.\*-dev
 
