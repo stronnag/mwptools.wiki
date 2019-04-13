@@ -1,1 +1,118 @@
-placeholder
+# Intro
+
+As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52), I (@stronnag) decided to see if it were possible. In this article, any personal references (I, me etc.) refer to @stronnag. Shoud you update this article, please ensure neither you nor I are misrepresented.
+
+# Environment
+
+This article uses a Microsoft time limited "Windows Development Evaluation" virtual machine (in particular WinDev1903Eval). I see no reason why the conclusions presented should not also apply to native Windows 10. As the VM is time limited, and installing it / configuring it is painful beyond belief, it is unlikely that I shall repeat this experiement).
+
+# WSL Installation
+
+The VM came with WSL / Ubuntu 18.04-2 already installed. The installation / enablement of WSL in native Windows 10 is well documented, so there's nothing more to add here.
+
+## Windows / WSL Pre-requisites
+
+As mwp requires a X server, it is necessary to install a Windows' X server. [Vcxsvr](https://sourceforge.net/projects/vcxsrv/) is the recommended solution. 
+
+For this experiment:
+
+* Vcxsrv was configured as:
+ * disable native OpenGL
+ * Multiple Windows
+ * Start no client
+
+Allow connections in the Windows firewall for the local network. Do this for any subsequent Windows firewall dialogues as well.
+
+As a result of the decision to disable native OpenGL, the following package was installed in the WSL instance:
+
+```
+sudo apt install mesa-utils
+```
+
+(note: this may or may not be the best solution)
+  
+## WSL / Linux pre-requisites
+
+In order to address some issues of WSL v. a native / VM Linux install, the following packages were installed in WSL/Linux:
+
+```
+sudo sudo apt install dbus-x11
+sudo apt install libxml2-util
+```
+
+# mwp Installation
+
+The Microsoft VM had `git` preinstalled in WSL, if this is not the case, then it will be necessary to install it.
+
+```
+sudo apt install git 
+```
+
+Note: I'd updated `/etc/sudoers` (via `visudo`) to allows the WSL user to run commands as root with asking for a password.
+
+Then it was just a case of following mwp's instructions (`mwptools/doc/ubuntu-deps.txt`), to install the dependencies, thusly:
+
+```
+cp mwptools/doc/ubuntu-deps.txt /tmp/u.sh
+chmod +x /tmp/u.sh
+# edit /tmp/u.sh for any optional items ...
+sudo /tmp/u.sh Y # 'Y' bypasses interactive query / responses
+```
+
+Then build and install mwp and optionally the blackbox tools (as `mwptools/doc/ubuntu-deps.txt`).
+
+
+# Running mwp
+
+There are a couple of things that are necessary, either a one-off or on each restart of WSL.
+
+## On each restart of WSL
+
+It appears necessary to manually start the `dbus` service:
+
+```
+ sudo service dbus start
+```
+
+Note: There are various hacks described on the internet to automate this.
+
+
+## One off changes
+
+Due to limitations of the Windows window manager running X applications, and in particular, it is necessary to reduce the font scaling in the mwp 'Flight View' docklet.
+
+```
+gsettings set org.mwptools.planner font-fv 9
+```
+
+Note: Contrary to the reports in #52, this works (at least if you've started the dbus service).
+
+It is probably also wise to remove the NetworkManager dependency:
+
+```
+gsettings  set org.mwptools.planner ignore-nm  true
+```
+
+Then you can run mwp. 
+
+```
+mwp 
+```
+
+The screenshot shows it replaying a blackbox log.
+
+![mwp on WSL](images/mwp-wsl.png)
+
+
+# Limitations
+
+* Interaction with the UI sucks, in particular resizing dock panels is a bit 'hit and miss'
+* Auto-detection of serial devices is unlikely to work.
+* If you want audio, please research the well documented Windows's pulseaudio hacks.
+
+
+# Summary
+
+* I'm suprised as to how well it works
+* However, compared to native Linux (or even in a VM), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability). 
+
