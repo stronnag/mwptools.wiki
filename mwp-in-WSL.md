@@ -36,7 +36,7 @@ sudo apt install mesa-utils
 In order to address some issues of WSL v. a native / VM Linux install, the following packages were installed in WSL/Linux:
 
 ```
-sudo sudo apt install dbus-x11
+sudo apt install dbus-x11
 sudo apt install libxml2-util
 ```
 
