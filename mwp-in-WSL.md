@@ -76,6 +76,11 @@ It appears necessary to manually start the `dbus` service:
 
 Note: There are various hacks described on the internet to automate this.
 
+and set the X display:
+
+```
+export DISPLAY=:0
+```
 
 ## One off changes
 
