@@ -1,14 +1,14 @@
 # Intro
 
-As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52), I (@stronnag) decided to see if it were possible. In this article, any personal references (I, me etc.) refer to @stronnag. Shoud you update this article, please ensure neither you nor I are misrepresented.
+As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52)), I (@stronnag) decided to see if it were possible. In this article, any personal references (I, me etc.) refer to @stronnag. Should you update this article, please ensure neither you nor I are misrepresented.
 
 # Environment
 
-This article uses a Microsoft time limited "Windows Development Evaluation" virtual machine (in particular WinDev1903Eval). I see no reason why the conclusions presented should not also apply to native Windows 10. As the VM is time limited, and installing it / configuring it is painful beyond belief, it is unlikely that I shall repeat this experiement).
+This article uses a Microsoft time limited "Windows Development Evaluation" virtual machine (in particular WinDev1903Eval). I see no reason why the conclusions presented should not also apply to native Windows 10. As the VM is time limited, and installing it / configuring it is painful beyond belief, it is unlikely that I shall repeat this experiment).
 
 # WSL Installation
 
-The VM came with WSL / Ubuntu 18.04-2 already installed. The installation / enablement of WSL in native Windows 10 is well documented, so there's nothing more to add here.
+The VM came with WSL / Ubuntu 18.04-2 already installed. The installation / invocation of WSL in native Windows 10 is well documented, so there's nothing more to add here.
 
 ## Windows / WSL Pre-requisites
 
@@ -17,9 +17,9 @@ As mwp requires a X server, it is necessary to install a Windows' X server. [Vcx
 For this experiment:
 
 * Vcxsrv was configured as:
- * disable native OpenGL
- * Multiple Windows
- * Start no client
+  * disable native OpenGL
+  * Multiple Windows
+  * Start no client
 
 Allow connections in the Windows firewall for the local network. Do this for any subsequent Windows firewall dialogues as well.
 
@@ -42,7 +42,7 @@ sudo apt install libxml2-util
 
 # mwp Installation
 
-The Microsoft VM had `git` preinstalled in WSL, if this is not the case, then it will be necessary to install it.
+The Microsoft VM had `git` pre-installed in WSL, if this is not the case, then it will be necessary to install it.
 
 ```
 sudo apt install git 
@@ -113,6 +113,6 @@ The screenshot shows it replaying a blackbox log.
 
 # Summary
 
-* I'm suprised as to how well it works
+* I'm surprised as to how well it works. I don't often say "Well done Microsoft", but it's justified here.
 * However, compared to native Linux (or even in a VM), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability). 
 
