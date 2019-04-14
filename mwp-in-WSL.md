@@ -1,10 +1,10 @@
 # Intro
 
-As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52)), I (@stronnag) decided to see if it were possible. I'm a Windows neophyte, so I can install mwp on WSL, anyone can.
+As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52)), here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can.
 
 # Environment
 
-This article uses a Microsoft time limited "Windows Development Evaluation" virtual machine (in particular WinDev1903Eval). I see no reason why the conclusions presented should not also apply to native Windows 10. As the VM is time limited, and installing it / configuring it is painful beyond belief, it is unlikely that I shall repeat this experiment.
+A Microsoft time limited "Windows Development Evaluation" virtual machine (in particular WinDev1903Eval) was for this article. There's no reason why the conclusions presented should not also apply to native Windows 10. As the Eval VM is time limited, and installing it / configuring it is painful beyond belief, it is unlikely that this experiment will be repeated.
 
 # WSL Installation
 
@@ -48,9 +48,9 @@ The Microsoft VM had `git` pre-installed in WSL, if this is not the case, then i
 sudo apt install git 
 ```
 
-Note: I'd updated `/etc/sudoers` (via `visudo`) to allows the WSL user to run commands as root with asking for a password.
+Note: `/etc/sudoers` (via `visudo`) was edited to allows the WSL user to run commands as root with asking for a password.
 
-Then it was just a case of following mwp's instructions (`mwptools/doc/ubuntu-deps.txt`), to install the dependencies, thusly:
+Then it was just a case of cloning the mwp repository and following mwp's instructions (`mwptools/doc/ubuntu-deps.txt`), to install the dependencies, thusly:
 
 ```
 cp mwptools/doc/ubuntu-deps.txt /tmp/u.sh
@@ -60,7 +60,6 @@ sudo /tmp/u.sh Y # 'Y' bypasses interactive query / responses
 ```
 
 Then build and install mwp and optionally the blackbox tools (as `mwptools/doc/ubuntu-deps.txt`).
-
 
 # Running mwp
 
@@ -83,7 +82,7 @@ Note: There are various hacks described on the internet to automate this.
 
 ## One off changes
 
-Due to limitations of the Windows window manager running X applications, and in particular, it is necessary to reduce the font scaling in the mwp 'Flight View' docklet.
+Due to limitations of the Windows window manager running X applications, and in particular font differences, it is necessary to reduce the font scaling in the mwp 'Flight View' docklet.
 
 ```
 gsettings set org.mwptools.planner font-fv 10
@@ -118,6 +117,6 @@ The screenshot shows it replaying a blackbox log.
 # Summary
 
 * I'm surprised as to how well it works. I don't often say "Well done Microsoft", but it's justified here.
-* However, compared to native Linux (or even in a Windows VM), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc. 
-* Ultimately, interesting experiment, but unusable for anything serious.
+* However, compared to native Linux (or even a Linux guest VM in a Windows host), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc. 
+* Ultimately, interesting experiment, but not really usable for anything serious.
 
