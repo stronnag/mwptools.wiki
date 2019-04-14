@@ -86,7 +86,8 @@ Note: There are various hacks described on the internet to automate this.
 Due to limitations of the Windows window manager running X applications, and in particular, it is necessary to reduce the font scaling in the mwp 'Flight View' docklet.
 
 ```
-gsettings set org.mwptools.planner font-fv 9
+gsettings set org.mwptools.planner font-fv 10
+# if you still have resizing problems, try 9 ....
 ```
 
 Note: Contrary to the reports in [#52](https://github.com/stronnag/mwptools/issues/52), this works (at least if you've started the dbus service).
