@@ -68,6 +68,11 @@ There are a couple of things that are necessary, either a one-off or on each res
 
 ## On each restart of WSL
 
+Set the DISPLAY (you can add this to `.bashrc`).
+
+```
+export DISPLAY=:0
+```
 It appears necessary to manually start the `dbus` service:
 
 ```
@@ -75,12 +80,6 @@ It appears necessary to manually start the `dbus` service:
 ```
 
 Note: There are various hacks described on the internet to automate this.
-
-and set the X display:
-
-```
-export DISPLAY=:0
-```
 
 ## One off changes
 
@@ -90,7 +89,7 @@ Due to limitations of the Windows window manager running X applications, and in 
 gsettings set org.mwptools.planner font-fv 9
 ```
 
-Note: Contrary to the reports in #52, this works (at least if you've started the dbus service).
+Note: Contrary to the reports in [#52](https://github.com/stronnag/mwptools/issues/52), this works (at least if you've started the dbus service).
 
 It is probably also wise to remove the NetworkManager dependency:
 
