@@ -113,7 +113,7 @@ The screenshot shows it replaying a blackbox log.
 
 * Interaction with the UI sucks, in particular resizing dock panels is a bit 'hit and miss'
 * Auto-detection of serial devices is unlikely to work.
-* If you want audio, please research the well documented Windows's pulseaudio hacks.
+* If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- yes, it works.
 
 
 # Summary
