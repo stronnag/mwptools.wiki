@@ -1,10 +1,10 @@
 # Intro
 
-As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52)), I (@stronnag) decided to see if it were possible. In this article, any personal references (I, me etc.) refer to @stronnag. Should you update this article, please ensure neither you nor I are misrepresented.
+As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52)), I (@stronnag) decided to see if it were possible. I'm a Windows neophyte, so I can install mwp on WSL, anyone can.
 
 # Environment
 
-This article uses a Microsoft time limited "Windows Development Evaluation" virtual machine (in particular WinDev1903Eval). I see no reason why the conclusions presented should not also apply to native Windows 10. As the VM is time limited, and installing it / configuring it is painful beyond belief, it is unlikely that I shall repeat this experiment).
+This article uses a Microsoft time limited "Windows Development Evaluation" virtual machine (in particular WinDev1903Eval). I see no reason why the conclusions presented should not also apply to native Windows 10. As the VM is time limited, and installing it / configuring it is painful beyond belief, it is unlikely that I shall repeat this experiment.
 
 # WSL Installation
 
@@ -37,7 +37,7 @@ In order to address some issues of WSL v. a native / VM Linux install, the follo
 
 ```
 sudo apt install dbus-x11
-sudo apt install libxml2-util
+sudo apt install libxml2-utils
 ```
 
 # mwp Installation
