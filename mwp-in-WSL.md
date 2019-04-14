@@ -112,11 +112,10 @@ The screenshot shows it replaying a blackbox log.
 
 * Interaction with the UI sucks, in particular resizing dock panels is a bit 'hit and miss'
 * Auto-detection of serial devices is unlikely to work.
-* If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- yes, it works.
-
+* If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- yes, it works (sort of).
 
 # Summary
 
 * I'm surprised as to how well it works. I don't often say "Well done Microsoft", but it's justified here.
-* However, compared to native Linux (or even in a VM), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability). 
+* However, compared to native Linux (or even in a Windows VM), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc. 
 
