@@ -48,7 +48,7 @@ The Microsoft VM had `git` pre-installed in WSL, if this is not the case, then i
 sudo apt install git 
 ```
 
-Note: `/etc/sudoers` (via `visudo`) was edited to allows the WSL user to run commands as root with asking for a password.
+Note: `/etc/sudoers` (via `visudo`) was edited to allows the WSL user to run commands as root without asking for a password.
 
 Then it was just a case of cloning the mwp repository and following mwp's instructions (`mwptools/doc/ubuntu-deps.txt`), to install the dependencies, thusly:
 
