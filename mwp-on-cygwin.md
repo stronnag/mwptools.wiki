@@ -21,6 +21,14 @@ Once the dependencies are installed, mwp is easily build from the cygwin shell:
 * Clone the repository
 * `make && make install`
 
+It's convenient to set the following in `.bashrc`
+
+```
+export DISPLAY=:0
+export NO_AT_BRIDGE=1
+export LIBGL_ALWAYS_INDIRECT=Y
+```
+
 # Runtime
 
 A Windows batch file is provided that may be used as a desktop shortcut `docs/mwp.bat`
