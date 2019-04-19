@@ -10,7 +10,7 @@ If you're new to Linux (or just new to mwp), please start with https://github.co
 
 If you really want to run mwp on Windows, you have the following options:
 
-* Cygwin (preferred). mwp instructions
+* https://www.cygwin.com[Cygwin] (preferred). https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin[mwp instructions]
 * Within a virtual machine (Linux / FreeBSD guest OS)
 * For Windows 10 users, it is also possible to https://github.com/stronnag/mwptools/wiki/mwp-in-WSL[install and run mwp with WSL]
 
