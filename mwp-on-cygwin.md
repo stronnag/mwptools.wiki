@@ -26,7 +26,7 @@ Once the dependencies are installed, mwp is easily build from the cygwin shell:
 
 It's quite easy to install the dependencies as follows:
 
-* Install the base cygwin package using the graphical installed from [cygwin](https://www.cygwin.com/.
+* Install the base cygwin package using the graphical installer from [cygwin](https://www.cygwin.com/).
 
 * Install a few (additional) packages `git`, `wget` and `gzip`.
 
