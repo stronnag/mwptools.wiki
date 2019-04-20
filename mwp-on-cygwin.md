@@ -3,7 +3,7 @@
 From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://www.cygwin.com/). It is the best performing	 Windows option.
 
 * Runs from a desktop short cut
-* Audio works 
+* Audio works
 * Easy device names translation
 
 ## Installation
@@ -20,6 +20,40 @@ Once the dependencies are installed, mwp is easily build from the cygwin shell:
 
 * Clone the repository
 * `make && make install`
+
+### Automation hints
+
+It's quite easy to install the dependencies as follows:
+
+* Install the base cygwin package using the graphical installed from [cygwin](https://www.cygwin.com/.
+
+* Install a few (additional) packages `git`, `wget` and `gzip`.
+
+* Open the cygwin terminal
+
+* Fetch and make executable the `apt-cyg` script
+  ```
+  wget https://rawgit.com/transcode-open/apt-cyg/master/apt-cyg
+  install apt-cyg /bin
+  ```
+* Clone the mwp repsoitory
+
+  ```
+  git clone --depth 1 https://github.com/stronnag/mwptools
+  ```
+
+* Install all the dependencies in one hit:
+
+  ```
+  apt-cyg install $(zcat mwptools/docs/cygwin-example-packages.txt.gz)
+  ```
+
+* Build mwp
+
+  ```
+  cd mwptools
+  make && make install # no sudo in cygwin
+  ```
 
 # Runtime
 
