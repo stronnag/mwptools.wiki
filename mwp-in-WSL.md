@@ -4,7 +4,7 @@ As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups]
 
 # Environment
 
-A Microsoft time limited "Windows Development Evaluation" virtual machine (in particular WinDev1903Eval) was for this article. There's no reason why the conclusions presented should not also apply to native Windows 10. As the Eval VM is time limited, and installing it / configuring it is painful beyond belief, it is unlikely that this experiment will be repeated.
+A Microsoft time limited "Windows Development Evaluation" virtual machine (in particular WinDev1903Eval) was used for this article. There's no reason why the conclusions presented should not also apply to native Windows 10. As the Eval VM is time limited, and installing it / configuring it is painful beyond belief, it is unlikely that this experiment will be repeated.
 
 # WSL Installation
 
