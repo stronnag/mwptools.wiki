@@ -119,4 +119,5 @@ The screenshot shows it replaying a blackbox log.
 * I'm surprised as to how well it works. I don't often say "Well done Microsoft", but it's justified here.
 * However, compared to native Linux (or even a Linux guest VM in a Windows host), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc. 
 * Ultimately, interesting experiment, but not really usable for anything serious.
+* [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a better solution for running mwp in Windows.
 
