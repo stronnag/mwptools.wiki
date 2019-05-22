@@ -14,3 +14,4 @@
     - [[Building a BT adaptor for smartport/mwp|Building-a-bluetooth-adapter-for-Taranis-S-port-telemetry-for-MWP]]
   - [[Installing mwp in Windows 10 / WSL|mwp-in-WSL]]
   - [[Installing mwp in Windows with cygwin|mwp-on-cygwin]]
+  - [[mwp DBus API|mwp-Dbus-API]]
