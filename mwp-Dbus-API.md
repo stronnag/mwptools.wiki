@@ -2,9 +2,9 @@
 
 mwp provides a Dbus API to permit remote control or monitoring of mwp by third party applications.
 
-Dbus is a common Linux API for inter-process communications, and can be used from most programming languages. `mwptools/samples` provides examples in `python`, `ruby` and `bash`. 
+Dbus is a common Linux API for inter-process communications, and can be used from most programming languages. `mwptools/samples` provides examples in `python`, `ruby` and `bash`.
 
-It is intended that that the `ruby` examples cover the majority of the  API and provide canonical examples of usage. 
+It is intended that that the `ruby` examples cover the majority of the  API and provide canonical examples of usage.
 
 As this is a developer topic, please raise Github issues if clarification is needed or you have a use case that would benefit from extending the API.
 
@@ -71,7 +71,7 @@ void GetLocation(out double latitude, out double longitude, out int32 altitude)
 ### GetSats
 Returns the number of satellites and the fix type (0=nofix, 1=undefined, 2=2D fix, 3=3D fix).
 ```
-void GetSats(out uint8 number_satellites, uint8 fix_type) 
+void GetSats(out uint8 number_satellites, uint8 fix_type)
 ```
 ```
 <method name="GetSats">
@@ -82,24 +82,24 @@ void GetSats(out uint8 number_satellites, uint8 fix_type)
 ### GetVelocity
 Returns the vehicle speed (m/s) and course (degrees), GPS provided.
 ```
-void GetVelocity(out uint16 speed, out uint16 course) 
+void GetVelocity(out uint32 speed, out uint32 course)
 ```
 ```
 <method name="GetVelocity">
-  <arg type="q" name="speed" direction="out"/>
-  <arg type="q" name="course" direction="out"/>
+  <arg type="u" name="speed" direction="out"/>
+  <arg type="u" name="course" direction="out"/>
 </method>
 ```
 ### GetPolarCoordinates
 Returns the vehicle location as polar coordinates relative the home position: Range (m), Bearing (degrees) **from home to vehicle**, azimuth (elevation angle, degrees).
 ```
-void GetPolarCoordinates(out uint16 range, out uint16 direction, out uint16 azimuth) 
+void GetPolarCoordinates(out uint32 range, out uint32 direction, out uint32 azimuth)
 ```
 ```
 <method name="GetPolarCoordinates">
-  <arg type="q" name="range" direction="out"/>
-  <arg type="q" name="direction" direction="out"/>
-  <arg type="q" name="azimuth" direction="out"/>
+  <arg type="u" name="range" direction="out"/>
+  <arg type="u" name="direction" direction="out"/>
+  <arg type="u" name="azimuth" direction="out"/>
 </method>
 ```
 ## Flight status and geo-location signals
@@ -107,7 +107,7 @@ A number of signals (asynchronous event by event notifications) are issues for c
 
 All location signals may be rate limited by the `DbusPosInterval` property in order to avoid excessive DBus traffic.
 
-### HomeChanged 
+### HomeChanged
 Notifies that the home position has changed.
 ```
 signal void HomeChanged (double latitude, double longitude, int altitude)
@@ -119,7 +119,7 @@ signal void HomeChanged (double latitude, double longitude, int altitude)
   <arg type="i" name="altitude"/>
 </signal>
 ```
-### LocationChanged 
+### LocationChanged
 Notifies that the vehicle position has changed (geographic coordinates)
 ```
 signal void location_changed (double latitude, double longitude, int altitude)
@@ -134,27 +134,27 @@ signal void location_changed (double latitude, double longitude, int altitude)
 ### PolarChanged
 Notifies that the vehicle position has changed relative to home (polar coordinates)
 ```
-signal void polar_changed(uint16 range, uint16 direction, uint16 azimuth)
+signal void polar_changed(uint32 range, uint32 direction, uint32 azimuth)
 ```
 ```
 <signal name="PolarChanged">
-  <arg type="q" name="range"/>
-  <arg type="q" name="direction"/>
-  <arg type="q" name="azimuth"/>
+  <arg type="u" name="range"/>
+  <arg type="u" name="direction"/>
+  <arg type="u" name="azimuth"/>
 </signal>
 ```
 ### VelocityChanged
 Notifies that the vehicle velocity (course or speed) has changed.
 ```
-signal void velocity_changed(uint16 speed, uint16 course)
+signal void velocity_changed(uint32 speed, uint32 course)
 ```
 ```
 <signal name="VelocityChanged">
-  <arg type="q" name="speed"/>
-  <arg type="q" name="course"/>
+  <arg type="u" name="speed"/>
+  <arg type="u" name="course"/>
 </signal>
 ```
-### StateChanged 
+### StateChanged
 Notifies that the vehicle 'state' has changed.
 ```
 signal void StateChanged(int32 state)
@@ -189,7 +189,7 @@ Quit()
 ### DbusPosInterval
 ```
 uint dbus_pos_interval
-``` 
+```
 Defines rate limiting for all position related signals. The value represents the minimum update interval in 0.1s intervals.
 * 0 disables rate limiting
 * 2 is the default, and matches the best LTM rate of 5Hz
@@ -200,7 +200,7 @@ A set of APIs is provided for remote serial port and mission management.
 ### GetDevices
 The `GetDevices` API returns a list of the serial devices known to the mwp instance, as an array of strings.
 ```
-void GetDevices(out string[]device_names) 
+void GetDevices(out string[]device_names)
 ```
 ```
 <method name="GetDevices">
@@ -262,7 +262,7 @@ int LoadMission(string filename)
   <arg type="u" name="result" direction="out"/>
 </method>
 ```
-### UploadMission 
+### UploadMission
 Loads the current mwp mission into the flight controller, optionally saving to it EEPROM. Returns the number of mission points.
 ```
 int UploadMission(bool to_eeprom)
@@ -329,13 +329,13 @@ $ samples/mwp-dbus-test.sh introspect
       <arg type="i" name="result" direction="out"/>
     </method>
     <method name="GetVelocity">
-      <arg type="q" name="speed" direction="out"/>
-      <arg type="q" name="course" direction="out"/>
+      <arg type="u" name="speed" direction="out"/>
+      <arg type="u" name="course" direction="out"/>
     </method>
     <method name="GetPolarCoordinates">
-      <arg type="q" name="range" direction="out"/>
-      <arg type="q" name="direction" direction="out"/>
-      <arg type="q" name="azimuth" direction="out"/>
+      <arg type="u" name="range" direction="out"/>
+      <arg type="u" name="direction" direction="out"/>
+      <arg type="u" name="azimuth" direction="out"/>
     </method>
     <method name="GetHome">
       <arg type="d" name="latitude" direction="out"/>
@@ -390,13 +390,13 @@ $ samples/mwp-dbus-test.sh introspect
       <arg type="i" name="altitude"/>
     </signal>
     <signal name="PolarChanged">
-      <arg type="q" name="range"/>
-      <arg type="q" name="direction"/>
-      <arg type="q" name="azimuth"/>
+      <arg type="u" name="range"/>
+      <arg type="u" name="direction"/>
+      <arg type="u" name="azimuth"/>
     </signal>
     <signal name="VelocityChanged">
-      <arg type="q" name="speed"/>
-      <arg type="q" name="course"/>
+      <arg type="u" name="speed"/>
+      <arg type="u" name="course"/>
     </signal>
     <signal name="StateChanged">
       <arg type="i" name="state"/>
