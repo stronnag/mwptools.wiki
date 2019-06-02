@@ -25,6 +25,7 @@ A set of APIs is providedfor synchronous and asynchronous (signals, event by eve
 
 ### GetStateNames
 Returns human-readable names for the FC 'state' returned by `GetState`, as an array of strings. The size of the array is the return value.
+
 ```
 int GetStateNames(out string[] states_names)
 ```
@@ -36,6 +37,7 @@ int GetStateNames(out string[] states_names)
 ```
 ### GetState
 Returns the FC 'state'. 0 if unarmed. Human-readable state names are provided by `GetStateNames()`.
+
 ```
 int GetState()
 ```
@@ -46,6 +48,7 @@ int GetState()
 ```
 ### GetHome
 Returns the home location as latitude (WGS84 decimal degrees),  longitude (WGS84 decimal degrees) and relative altitude (metres, which should always be 0).
+
 ```
 void GetHome(out double latitude, out double longitude, out int32 altitude)
 ```
@@ -58,6 +61,7 @@ void GetHome(out double latitude, out double longitude, out int32 altitude)
 ```
 ### GetLocation
 Returns the vehicle location as latitude (WGS84 decimal degrees),  longitude (WGS84 decimal degrees) and relative altitude (metres).
+
 ```
 void GetLocation(out double latitude, out double longitude, out int32 altitude)
 ```
@@ -70,6 +74,7 @@ void GetLocation(out double latitude, out double longitude, out int32 altitude)
 ```
 ### GetSats
 Returns the number of satellites and the fix type (0=nofix, 1=undefined, 2=2D fix, 3=3D fix).
+
 ```
 void GetSats(out uint8 number_satellites, uint8 fix_type)
 ```
@@ -81,6 +86,7 @@ void GetSats(out uint8 number_satellites, uint8 fix_type)
 ```
 ### GetVelocity
 Returns the vehicle speed (m/s) and course (degrees), GPS provided.
+
 ```
 void GetVelocity(out uint32 speed, out uint32 course)
 ```
@@ -92,6 +98,7 @@ void GetVelocity(out uint32 speed, out uint32 course)
 ```
 ### GetPolarCoordinates
 Returns the vehicle location as polar coordinates relative the home position: Range (m), Bearing (degrees) **from home to vehicle**, azimuth (elevation angle, degrees).
+
 ```
 void GetPolarCoordinates(out uint32 range, out uint32 direction, out uint32 azimuth)
 ```
@@ -109,6 +116,7 @@ All location signals may be rate limited by the `DbusPosInterval` property in or
 
 ### HomeChanged
 Notifies that the home position has changed.
+
 ```
 signal void HomeChanged (double latitude, double longitude, int altitude)
 ```
@@ -120,7 +128,8 @@ signal void HomeChanged (double latitude, double longitude, int altitude)
 </signal>
 ```
 ### LocationChanged
-Notifies that the vehicle position has changed (geographic coordinates)
+Notifies that the vehicle position has changed (geographic coordinates).
+
 ```
 signal void location_changed (double latitude, double longitude, int altitude)
 ```
@@ -132,7 +141,8 @@ signal void location_changed (double latitude, double longitude, int altitude)
 </signal>
 ```
 ### PolarChanged
-Notifies that the vehicle position has changed relative to home (polar coordinates)
+Notifies that the vehicle position has changed relative to home (polar coordinates).
+
 ```
 signal void polar_changed(uint32 range, uint32 direction, uint32 azimuth)
 ```
@@ -145,6 +155,7 @@ signal void polar_changed(uint32 range, uint32 direction, uint32 azimuth)
 ```
 ### VelocityChanged
 Notifies that the vehicle velocity (course or speed) has changed.
+
 ```
 signal void velocity_changed(uint32 speed, uint32 course)
 ```
@@ -156,6 +167,7 @@ signal void velocity_changed(uint32 speed, uint32 course)
 ```
 ### StateChanged
 Notifies that the vehicle 'state' has changed.
+
 ```
 signal void StateChanged(int32 state)
 ```
@@ -166,6 +178,7 @@ signal void StateChanged(int32 state)
 ```
 ### SatsChanged
 Notifies that the satellite status has changed.
+
 ```
 signal void SatsChanged(uint8 nsats, uint8 fix)
 ```
@@ -178,6 +191,7 @@ signal void SatsChanged(uint8 nsats, uint8 fix)
 ## Application Status
 ### Quit
 The `Quit` signal is issued when mwp exits, allowing a dependent application to close down gracefully or take action to wait for the bus to reappear.
+
 ```
 Quit()
 ```
@@ -191,14 +205,17 @@ Quit()
 uint dbus_pos_interval
 ```
 Defines rate limiting for all position related signals. The value represents the minimum update interval in 0.1s intervals.
+
 * 0 disables rate limiting
 * 2 is the default, and matches the best LTM rate of 5Hz
 * a large value (e.g. 999999, greater than a realistic flight time), would effectively disable event by event positional updates.
+
 # Serial Port and Mission management
 A set of APIs is provided for remote serial port and mission management.
 ## Serial Ports
 ### GetDevices
 The `GetDevices` API returns a list of the serial devices known to the mwp instance, as an array of strings.
+
 ```
 void GetDevices(out string[]device_names)
 ```
@@ -209,6 +226,7 @@ void GetDevices(out string[]device_names)
 ```
 ### ConnectionStatus
 The `ConnectionStatus` API returns a boolean status as to whether `mwp` is connected to a serial device, and if connected, the name of the device.
+
 ```
 bool ConnectionsStatus(out string device_name)
 ```
@@ -220,6 +238,7 @@ bool ConnectionsStatus(out string device_name)
 ```
 ### ConnectDevice
 The `ConnectDevice` API attempts connection to the given device, and returns the status of the operation (`true` => connected).
+
 ```
 bool ConnectDevice(string device_name)
 ```
@@ -233,6 +252,7 @@ bool ConnectDevice(string device_name)
 Somewhat inconsistent set of mission management APIs
 ### ClearMission
 Clears the current mission from mwp.
+
 ```
 void ClearMission()
 ```
@@ -242,6 +262,7 @@ void ClearMission()
 ```
 ### SetMission
 Opens a mission in mwp from an XML or JSON document, returns the number of mission points.
+
 ```
 int SetMission(string mission)
 ```
@@ -253,6 +274,7 @@ int SetMission(string mission)
 ```
 ### LoadMission
 Opens a mission in mwp from an mission file, returns the number of mission points.
+
 ```
 int LoadMission(string filename)
 ```
@@ -264,6 +286,7 @@ int LoadMission(string filename)
 ```
 ### UploadMission
 Loads the current mwp mission into the flight controller, optionally saving to it EEPROM. Returns the number of mission points.
+
 ```
 int UploadMission(bool to_eeprom)
 ```
@@ -284,6 +307,7 @@ int UploadMission(bool to_eeprom)
 # Introspection
 Not withstanding the state of the documentation, it is possible introspect the API. Note that mwp must be running for the API to exist.
 The document returned by DBus introspection **is** the definitive definition of the API.
+
 ```
 # Note samples/mwp-dbus-loc.rb also provides introspection.
 $ samples/mwp-dbus-test.sh introspect
