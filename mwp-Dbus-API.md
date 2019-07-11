@@ -109,6 +109,17 @@ void GetPolarCoordinates(out uint32 range, out uint32 direction, out uint32 azim
   <arg type="u" name="azimuth" direction="out"/>
 </method>
 ```
+### GetWaypointNumber
+Returns the next WP number (en-route to) or -1 if not flying WPs.
+
+```
+int GetWaypointNumber()
+```
+```
+<method name="GetWaypointNumber">
+  <arg type="i" name="result" direction="out"/>
+</method>
+```
 ## Flight status and geo-location signals
 A number of signals (asynchronous event by event notifications) are issues for changes in state and location. This avoids applications having to poll for changes. In general, the data returned is that for the eponymous Get* methods.
 
@@ -186,6 +197,17 @@ signal void SatsChanged(uint8 nsats, uint8 fix)
 <signal name="SatsChanged">
   <arg type="y" name="nsats"/>
   <arg type="y" name="fix"/>
+</signal>
+```
+### WaypointChanged
+Notifies that the current WP number has changed.
+
+```
+signal void WaypointChanged(int32 wp)
+```
+```
+<signal name="WaypointChanged">
+  <arg type="i" name="wp"/>
 </signal>
 ```
 ## Application Status
