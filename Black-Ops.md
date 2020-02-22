@@ -70,3 +70,7 @@ So a minimal `~/.config/mwp/sources.json` looks like:
 }
 ```
 On starting **mwp** you should see a new map option "Black Tiles".
+
+![Black Map](images/black.png)
+
+
