@@ -46,7 +46,7 @@ Now we need to edit the file `~/.config/mwp/sources.json`, there is a sample fil
  "projection": "MERCATOR",
  "uri_format": "http://localhost:21319/doo/#Z#/#X#/#Y#.png",
  "spawn" : "bproxy 21319",
- "warning" : "The only user changeable part of the uri is the port number (21305) which must be consistent"
+ "warning" : "The only user changeable part of the uri is the port number (21319) which must be consistent"
 }
 ```
 So a minimal `~/.config/mwp/sources.json` looks like:
@@ -64,7 +64,7 @@ So a minimal `~/.config/mwp/sources.json` looks like:
          "projection": "MERCATOR",
          "uri_format": "http://localhost:21319/doo/#Z#/#X#/#Y#.png",
          "spawn" : "bproxy 21319",
-         "warning" : "The only user changeable part of the uri is the port number (21305) which must be consistent"
+         "warning" : "The only user changeable part of the uri is the port number (21319) which must be consistent"
        }
    ]
 }
