@@ -69,6 +69,8 @@ The **`mwp-plot-elevations.rb`** script has **NO** dependency on mwp or Linux/Fr
 $ apt install ruby-nokogiri
 ### or ###
 > gem install nokogiri
+## mwp Windows / Cygwin
+$ cyg-apt install ruby-nokogiri
 ```
 Using the package manager is recommended for non-proprietary operating systems.
 
