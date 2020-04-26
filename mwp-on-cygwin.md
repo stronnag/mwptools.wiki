@@ -65,9 +65,6 @@ It's convenient to set the following in `.bashrc`
 export DISPLAY=:0
 export NO_AT_BRIDGE=1
 export LIBGL_ALWAYS_INDIRECT=Y
-if test -z "$DBUS_SESSION_BUS_ADDRESS" ; then
-  exec dbus-run-session -- bash
-fi
 ```
 The X server (VcXsrv) must be running, it may be convenient to start this automatically from the Windows Startup directory.
 
