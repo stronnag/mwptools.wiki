@@ -110,13 +110,14 @@ The screenshot shows it replaying a blackbox log.
 
 # Limitations
 
+* Bugs in WSL/Ubuntu (that are not in native Ubuntu), causing frequent crashes
 * Interaction with the UI sucks, in particular resizing dock panels is a bit 'hit and miss'
 * Auto-detection of serial devices is unlikely to work.
-* If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- yes, it works (sort of).
+* If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- it works (sort of).
 
 # Summary
 
-* Compared to native Linux (or even a Linux guest VM in a Windows host or Cygwin), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc. 
-* Ultimately, interesting experiment, but not really usable for anything serious.
+* Compared to native Linux (or even a Linux guest VM in a Windows host or Cygwin), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc.
+* Ultimately, interesting experiment, but not usable for anything serious.
 * [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a better solution for running mwp in Windows.
 
