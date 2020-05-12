@@ -17,3 +17,4 @@
   - [[mwp DBus API|mwp-Dbus-API]]
   - [[replay_bbox_ltm.rb additional-settings|https://github.com/stronnag/mwptools/wiki/replay_bbox_ltm.rb-additional-settings]]
   - [[Black Maps|Black-Ops]]
+  - [[mwp Radar View|mwp_Radar_View]]
