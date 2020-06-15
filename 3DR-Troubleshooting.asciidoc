@@ -25,10 +25,10 @@ So many places for something to go wrong:
 
 The numbers in the diagram represent points at which we easily check that things are working using a serial terminal. Some examples:
 
-* Linux: cliterm (part of mwptools), minicom, picocom, screen, cu and many others
+* Linux / FreeBSD: cliterm (part of mwptools), minicom, picocom, screen, cu and many others
 * Windows: putty
-* MacOS:  as Linux probably
-* Android: DroidTerm (untested)
+* MacOS:  somewhat as Linux probably, less cliterm
+* Android: Serial Bluetooth
 
 In this example, I'm using `cliterm` on Linux. The Bluetooth device is bound as `/dev/rfcomm2` and has been configured for 9600 baud with `AT+BAUD4`. On the flight controller, a UART is configured for MSP and LTM at 9600, so all we need is to make sure all the bits in the middle are passing data.
 
@@ -48,9 +48,7 @@ least one of following is true:
 
 So much to go wrong before we even get beyond the ground radio.
 
-First, connect the serial terminal to the BT device. if you use a
-different terminal program or device name (e.g. putty, COM4), then
-you'll need to substitute your parameters.
+First, connect the serial terminal to the BT device. if you use a different terminal program or device name (e.g. putty, COM4), then you'll need to substitute your parameters.
 
 ----
 $ # -n means no other initialisation, otherwise cliterm will send '#'
@@ -58,12 +56,7 @@ $ # in order to enter the CLI
 $ cliterm -n /dev/rfcomm2 9600
 ----
 
-Nothing should be displayed in the terminal. Next, we're going to put
-the radio in command mode by typing `\+++`; this needs to be done
-without appreciable delay between the characters; the device will echo
-`OK`. Then we enter `ATI5⏎` to get the device settings. In the
-dialogue below, the items typed by the user are in *bold*, and
-`⏎` is the keyboard "Return" key.
+Nothing should be displayed in the terminal. Next, we're going to put the radio in command mode by typing `\+++`; this needs to be done without appreciable delay between the characters; the device will echo `OK`. Then we enter `ATI5⏎` to get the device settings. In the dialogue below, the items typed by the user are in *bold*, and `⏎` is the keyboard "Return" key.
 
 ["literal",subs="quotes"]
 ----
@@ -73,10 +66,10 @@ OK
 S0:FORMAT=25
 S1:SERIAL_SPEED=9
 S2:AIR_SPEED=24
-S3:NETID=69
+S3:NETID=17
 S4:TXPOWER=20
 S5:ECC=0
-S6:MAVLINK=1
+S6:MAVLINK=0
 S7:OPPRESEND=0
 S8:MIN_FREQ=433050
 S9:MAX_FREQ=434790
@@ -88,8 +81,7 @@ S14:RTSCTS=0
 S15:MAX_WINDOW=66
 ----
 
-If you get this far, congratulations, your computer / BT / radio link
-is working as far as the ground station. If not, check:
+If you get this far, congratulations, your computer / BT / radio link is working as far as the ground station. If not, check:
 
 * The BT device is correctly bound to the computer
 * The connections between the BT device and the radio are correct
@@ -100,8 +92,7 @@ Otherwise, we can move on to the air radio.
 
 === Stage 2, to the air radio
 
-In the terminal, now enter  `RTI5⏎` to get the remote device
-settings.
+In the terminal, now enter  `RTI5⏎` to get the remote device settings.
 
 ["literal",subs="quotes"]
 ----
@@ -109,10 +100,10 @@ settings.
 S0:FORMAT=25
 S1:SERIAL_SPEED=9
 S2:AIR_SPEED=24
-S3:NETID=69
+S3:NETID=17
 S4:TXPOWER=20
 S5:ECC=0
-S6:MAVLINK=1
+S6:MAVLINK=0
 S7:OPPRESEND=0
 S8:MIN_FREQ=433050
 S9:MAX_FREQ=434790
@@ -124,16 +115,13 @@ S14:RTSCTS=0
 S15:MAX_WINDOW=66
 ----
 
-Note that each paramter matches the ground side. If you don't get the
-remote response, then the radios are not set to a compatible
-configuration, and it will be necessary to connect each directly to a
-computer and reconfigure them so the paramters are the
-same. Otherwise, to the flight controller.
+Note that each paramter matches the ground side. If you don't get the remote response, then the radios are not set to a compatible configuration, and it will be necessary to connect each directly to a computer and reconfigure them so the paramters are the same. Otherwise, to the flight controller.
 
 === Stage 3, to the flight controller
 
-Now we will put the radio back into transparent pass-through mode with
-`ATO⏎` and type `#` to get to the flight controller CLI.
+Recall, we had already set the baud rate to 9600 for MSP and LTM; note also that faster that 9600 is pointless for LTM, as the maximum throughput is around 330 bytes/sec.
+
+Now we will put the radio back into transparent pass-through mode with `ATO⏎` and type `#` to get to the flight controller CLI.
 
 ["literal",subs="quotes"]
 ----
