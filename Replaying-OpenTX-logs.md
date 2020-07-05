@@ -27,3 +27,5 @@ otxlog --gpx my-flight.gpx MrFloaty-2020-07-05.csv
 ```
 
 There is no reason why this cannot be made to work for other RX type (e.g. Flysky, Crossfire); if you'd like to see this, please provide an OpenTX log file of reasonable duration and featuring as many flight modes as possible (PH, RTH, WP, Acro etc.), preferably via the github issue [#76](https://github.com/stronnag/mwptools/issues/76)
+
+And, as oxtlog is a golang application, it's easily built for other OS (MacOS, FreeBSD, Windows) if you want an easy way to convert OpenTX logs into GPX.
