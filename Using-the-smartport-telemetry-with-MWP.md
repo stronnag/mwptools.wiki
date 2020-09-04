@@ -23,7 +23,6 @@ $ mwp --smartport /dev/rfcomm42
 
 Note that if you first connect using MSP (e.g. to upload a mission, mwp will get the vehice type from the FC.
 
-
 If you always use the same device for smartport, you can add the command option to `~/.config/mwp/cmdopts`; in this case you can launch an installed mwp from a desktop icon.
 
 ```
@@ -40,6 +39,14 @@ If you always use the same device for smartport, you can add the command option 
 ```
 
 When you invoke `mwp` with `--smartport`, you will see a new device **\*SMARTPORT\*** in the serial device drop down. In order to use it, you must first close (disconnect) any MSP device, and open (Connect) to the `*SMARTPORT*` device.`mwp` is now taking telemetry from your Taranis serial port. 
+
+### Wired connection
+
+Using a wired (USB serial) connection (and possibly `/dev/rfcomm` BT) it may be necessary to specify the baud rate:
+
+```
+mwp --smartport /dev/ttyUSB0@57600 --force-type 8
+```
 
 ## Simulator / replay tools
 
