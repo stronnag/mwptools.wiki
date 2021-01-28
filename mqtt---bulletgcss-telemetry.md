@@ -28,7 +28,7 @@ Note:
 * port is the mqtt port (typically and by default 1883), not the websocket port.
 * if you want to use TLS, then the port will be different, often 8883, and you'll need to provide the broker's CA file. 
 
-MQTT loks like an incredibly elegant solution to long range telemetry.
+MQTT looks like an incredibly elegant solution to long range telemetry.
 
 More information on the [BulletGCSS website](https://bulletgcss.fpvsampa.com/) and [BulletGCSS wiki](https://github.com/danarrib/BulletGCSS/wiki)
 
