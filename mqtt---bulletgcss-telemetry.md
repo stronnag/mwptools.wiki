@@ -44,7 +44,7 @@ Note:
 
 The scheme part (`mqtt://`) in the example is interpreted as:
 
-* `ws://` - Websocket (vice TCP socket), ensure the websocket port is also specificed
+* `ws://` - Websocket (vice TCP socket), ensure the websocket port is also specificed, requires 'paho-mqtt' as the provider.
 * `wss://` - Encrypted websocket, ensure the TLS websocket port is also specificed. TLS validation is performed using the operating system. Not supported by `mosquitto` and not working with `paho-mqtt` 1.38 and earlier.
 * `mqtts://`,`ssl://` - Secure (TLS) TCP connection. Ensure the TLS port is specified. TLS validation is performed using the operating system, unless `cafile` is provided.
 * `mqtt://` - TCP connection. If `?cafile=file` is specified, then that is used for TLS validation (and the TLS port should be specified).
