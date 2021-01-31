@@ -3,8 +3,7 @@ mwp works with the web-based Ground Control Station [BulletGCSS](https://bulletg
 The MQTT component is build if either 'paho-mqtt' or `mosquitto` libraries is detected; `paho-mtqq` is preferred.
 ```
 ## Debian / Ubuntu ##
-
-## Debian only, alas ##
+### Debian testing / Ubuntu 20.10 + for paho ###
 sudo apt install libpaho-mqtt-dev
 # or #
 sudo apt install libmosquitto-dev
