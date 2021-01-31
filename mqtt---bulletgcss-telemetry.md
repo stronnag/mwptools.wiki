@@ -1,13 +1,27 @@
 mwp works with the web-based Ground Control Station [BulletGCSS](https://bulletgcss.fpvsampa.com/) MQTT protocol, tested with both a `fl2mqtt` simulation and a recorded live session.
 
-The MQTT component is build if `mosquitto` (a MQTT library) is detected.
+The MQTT component is build if either 'paho-mqtt' or `mosquitto` libraries is detected; 'paho-mtqq' is preferred.
 ```
 ## Debian / Ubuntu ##
+
+## Debian only, alas ##
+sudo apt install libpaho-mqtt-dev
+# or #
 sudo apt install libmosquitto-dev
 
 ## Arch ##
+
+yay -S paho-mqtt-c-git  ## or you favourite AUR helper
+# or #
 sudo pacman -S mosquitto
 ``` 
+
+if you have both `paho-mqtt` and `mosquitto` installed, then `paho-mqtt` is preferred, however the library may be forced by setting the make `MQTTLIB` variable, either on the make command line or in `local.mk`.
+```
+MQTTLIB=mosquitto
+#or
+MQTTLIB=paho
+```
 
 Then
 ```
@@ -28,6 +42,13 @@ Note:
 * port is the mqtt port (typically and by default 1883), not the websocket port.
 * if you want to use TLS, then the port will be different, often 8883, and you'll need to provide the broker's CA file. 
 * As mwp uses a pseudo-URL for the broker,topic etc, the topic should comply with rules for a URL rather than the more relaxed MQTT topic specification. This is a feature.
+
+The scheme part (`mqtt://`) in the example is interpreted as:
+
+* `ws://` - Websocket (vice TCP socket), ensure the websocket port is also specificed
+* `wss://` - Encrypted websocket, ensure the TLS websocket port is also specificed. TLS validation is performed using the operating system. Not supported by `mosquitto` and not working with `paho-mqtt` 1.38 and earlier.
+* `mqtts://`,`ssl://` - Secure (TLS) TCP connection. Ensure the TLS port is specified. TLS validation is performed using the operating system, unless `cafile` is provided.
+* `mqtt://` - TCP connection. If `?cafile=file` is specified, then that is used for TLS validation (and the TLS port should be specified).
 
 MQTT looks like an incredibly elegant solution to long range telemetry.
 
