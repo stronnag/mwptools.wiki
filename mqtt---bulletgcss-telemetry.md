@@ -19,6 +19,22 @@ sudo pacman -S mosquitto
 dnf install paho-c-devel
 # or #
 dnf install mosquitto-devel
+
+## FreeBSD ##
+
+## paho-mqtt
+# Clone github repo and build from source. Configure with cmake -DPAHO_WITH_SSL=true ..
+git clone https://github.com/eclipse/paho.mqtt.c.git
+cd paho.mqtt.c
+mkdir build
+cd build
+cmake -DPAHO_WITH_SSL=true ..
+make && sudo make install
+
+# or #
+sudo pkg install mosquitto
+
+
 ``` 
 
 if you have both `paho-mqtt` and `mosquitto` installed, then `paho-mqtt` is preferred, however the library may be forced by setting the make `MQTTLIB` variable, either on the make command line or in `local.mk`.
