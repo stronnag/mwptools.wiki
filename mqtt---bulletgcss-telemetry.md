@@ -13,6 +13,12 @@ sudo apt install libmosquitto-dev
 yay -S paho-mqtt-c-git  ## or you favourite AUR helper
 # or #
 sudo pacman -S mosquitto
+
+## Fedora ##
+
+dnf install paho-c-devel
+# or #
+dnf install mosquitto-devel
 ``` 
 
 if you have both `paho-mqtt` and `mosquitto` installed, then `paho-mqtt` is preferred, however the library may be forced by setting the make `MQTTLIB` variable, either on the make command line or in `local.mk`.
