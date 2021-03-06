@@ -76,4 +76,4 @@ MQTT looks like an incredibly elegant solution to long range telemetry.
 More information on the [BulletGCSS website](https://bulletgcss.fpvsampa.com/) and [BulletGCSS wiki](https://github.com/danarrib/BulletGCSS/wiki)
 
 
-![Screenshot-20210126180428-1547x909](https://user-images.githubusercontent.com/158229/105900626-37fef400-6014-11eb-9807-116f3198bc6b.png)
+![mqtt-image](images/mqtt-replay.png)
