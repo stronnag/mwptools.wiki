@@ -12,7 +12,7 @@ The VM came with WSL / Ubuntu 18.04-2 already installed. The installation / invo
 
 ## Windows / WSL Pre-requisites
 
-As mwp requires a X server, it is necessary to install a Windows' X server. [MobaXterm](https://mobaxterm.mobatek.net/) is the preferred solution; [Vcxsvr](https://sourceforge.net/projects/vcxsrv/) is a less stable solution. 
+As mwp requires a X server, it is necessary to install a Windows' X server. [MobaXterm](https://mobaxterm.mobatek.net/) or [Vcxsvr](https://sourceforge.net/projects/vcxsrv/). 
 
 For this experiment:
 
@@ -71,7 +71,7 @@ There are a couple of things that are necessary, either a one-off or on each res
 Set the DISPLAY (you can add this to `.bashrc`).
 
 ```
-export DISPLAY=:0
+export DISPLAY=WINDOWS_HOST_IP:0
 ```
 It appears necessary to manually start the `dbus` service:
 
@@ -111,7 +111,7 @@ The screenshot shows it replaying a blackbox log.
 
 # Limitations
 
-* Bugs in WSL/Ubuntu (that are not in native Ubuntu), causing frequent crashes
+* Bugs in WSL/Ubuntu (that are not in native Ubuntu), causing frequent crashes, essentially unusable.
 * Interaction with the UI sucks, in particular resizing dock panels is a bit 'hit and miss'
 * Auto-detection of serial devices is unlikely to work.
 * If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- it works (sort of).
@@ -119,6 +119,6 @@ The screenshot shows it replaying a blackbox log.
 # Summary
 
 * Compared to native Linux (or even a Linux guest VM in a Windows host or Cygwin), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc.
-* Ultimately, interesting experiment, but not usable for anything serious.
-* [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a better solution for running mwp in Windows.
+* Ultimately, interesting experiment, but **not usable** for anything serious.
+* [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a far better solution for running mwp in Windows.
 
