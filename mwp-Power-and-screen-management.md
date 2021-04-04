@@ -23,6 +23,5 @@ The final case applies only when mwp is receiving push telemetry (LTM, Mavlink, 
 gsettings set org.gnome.settings-daemon.plugins.power.sleep-inactive-battery-timeout 0
 gsettings set org.gnome.settings-daemon.plugins.power.idle-dim false
 gsettings set org.gnome.desktop.screensaver.idle-activation-enabled false
-
 ```
 The user's default preferences are restored when the telemetry stops, the port is closed or the application closes.
