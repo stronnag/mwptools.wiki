@@ -1,6 +1,6 @@
 mwp works with the web-based Ground Control Station [BulletGCSS](https://bulletgcss.fpvsampa.com/) MQTT protocol, tested with both a `fl2mqtt` simulation and a recorded live session.
 
-The MQTT component is build if either 'paho-mqtt' or `mosquitto` libraries is detected; `paho-mtqq` is preferred.
+The MQTT component is build if either `paho-mqtt` or `mosquitto` libraries are detected; `paho-mtqq` is preferred.
 ```
 ## Debian / Ubuntu ##
 ### Debian testing / Ubuntu 20.10 + for paho ###
@@ -51,7 +51,7 @@ git pull
 make && sudo make install
 ```
 
-Once built with the mosquitto MQTT library, you can use an MQTT URL as a device name, for example for the demo that runs every other hour (00:00, 02:00 .. 22:00) UTC on `broker.emqx.io` with topic `org/mwptools/mqtt/otxplayer`, the mqtt URI for mwp would be:
+Once built with a MQTT library, you can use an MQTT URL as a device name, for example for the demo that runs every other hour (00:00, 02:00 .. 22:00) UTC on `broker.emqx.io` with topic `org/mwptools/mqtt/otxplayer`, the mqtt URI for mwp would be:
 ```
 mqtt://broker.emqx.io/org/mwptools/mqtt/otxplayer
 ```
