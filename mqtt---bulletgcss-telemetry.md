@@ -61,7 +61,7 @@ mqtt://[user[:pass]@]broker[:port]/topic[?cafile=file]
 ```
 Note:
 * port is the mqtt port (typically and by default 1883), not the websocket port.
-* if you want to use TLS, then the port will be different, often 8883, and you'll need to provide the broker's CA file. 
+* if you want to use TLS, then the port will be different, often 8883, and you might need to provide the broker's CA file. 
 * As mwp uses a pseudo-URL for the broker,topic etc, the topic should comply with rules for a URL rather than the more relaxed MQTT topic specification. This is a feature.
 
 The scheme part (`mqtt://`) in the example is interpreted as:
@@ -75,5 +75,6 @@ MQTT looks like an incredibly elegant solution to long range telemetry.
 
 More information on the [BulletGCSS website](https://bulletgcss.fpvsampa.com/) and [BulletGCSS wiki](https://github.com/danarrib/BulletGCSS/wiki)
 
+See also [fl2mqtt](https://github.com/stronnag/bbl2kml), a tool to replay Blackbox and OpenTx logs as MQTT and [my mosquitto hosting guide](https://github.com/stronnag/bbl2kml/wiki/Self-Hosting-a-MQTT-server-(e.g.-for-fl2mqtt-&--BulletGCSS)) for hosting your own MQTT broker.
 
 ![mqtt-image](images/mqtt-replay.png)
