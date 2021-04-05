@@ -17,11 +17,4 @@ gsettings set org.mwptools.planner manage-power true
 
 In the first two cases, the setting is somewhat coarse, either requiring the user to click on something and applying to the whole mwp session.
 
-The final case applies only when mwp is receiving push telemetry (LTM, Mavlink, MQTT). It specifically sets, via system API, the equivalent of:
-
-```
-gsettings set org.gnome.settings-daemon.plugins.power.sleep-inactive-battery-timeout 0
-gsettings set org.gnome.settings-daemon.plugins.power.idle-dim false
-gsettings set org.gnome.desktop.screensaver.idle-activation-enabled false
-```
-The user's default preferences are restored when the telemetry stops, the port is closed or the application closes.
+The final case applies only when mwp is receiving push telemetry (LTM, Mavlink, MQTT). Inhibiting IDLE and SUSPEND is performed using the GTK inhibit() API and will thus work with most window managers.
