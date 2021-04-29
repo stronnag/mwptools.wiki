@@ -2,6 +2,7 @@ The users using mwp (inav-configurator etc.) must be members of a group that has
 
 * On Arch (and derivatives) `uucp`
 * Most other distos `dialout`
+* FreeBSD `dialer`
 
 e.g.
 ```
