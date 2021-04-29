@@ -1,0 +1,23 @@
+The users using mwp (inav-configurator etc.) must be members of a group that has read/write access to the serial ports.
+
+* On Arch (and derivatives) `uucp`
+* Most other distos `dialout`
+
+e.g.
+```
+sudo usermod -aG dialout user_name
+# or             uucp on Arch
+# user must log out and log in again
+```
+This fixes about 99% of serial issues. 
+
+Other points:
+
+* ModemManager (possibly older versions only) may interfere with the port. Either disable it or write a udev rule to avoid it
+  ```
+  sudo systemctl disable ModemManager
+  sudo systemctl stop ModemManager
+  ```
+  Note this may prevent USB Mobile internet modems from working correctly
+
+* Some machines / distros / BIOS may cause USB autosuspend to be set. This may prevent communications with the FC. See [this stackoverflow article](https://unix.stackexchange.com/questions/165447/turning-off-power-to-usb-port-or-turn-off-power-to-entire-usb-subsystem/166601#166601) for solutions
