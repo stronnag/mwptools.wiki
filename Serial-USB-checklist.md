@@ -20,4 +20,18 @@ Other points:
   ```
   Note this may prevent USB Mobile internet modems from working correctly
 
-* Some machines / distros / BIOS may cause USB autosuspend to be set. This may prevent communications with the FC. See [this stackoverflow article](https://unix.stackexchange.com/questions/165447/turning-off-power-to-usb-port-or-turn-off-power-to-entire-usb-subsystem/166601#166601) for solutions
+* Some machines / distros / BIOS may cause USB autosuspend to be set. This may prevent communications with the FC. See [this stackoverflow article](https://unix.stackexchange.com/questions/165447/turning-off-power-to-usb-port-or-turn-off-power-to-entire-usb-subsystem/166601#166601) for solutions. The following script will check for this issue:
+  ```
+  #!/bin/bash
+  for D in /sys/bus/usb/devices/usb*
+  do
+    FN=$D/power/autosuspend
+    if [ -e $FN ] ; then
+      susp=$(<$FN)
+      if [ $susp != 0 ] ; then
+        echo "Autosuspend set for $FN"
+      fi
+    fi
+  done
+  ```
+
