@@ -22,3 +22,4 @@
   - [[inav Safe Home editor|mwp-safehomes-editor]]
   - [[BulletGCSS / MQTT telemetry|mqtt---bulletgcss-telemetry]]
   - [[Power and screen management|mwp-Power-and-screen-management]]
+  - [[USB serial devices, troubleshooting, checklist|Serial-USB-checklist]]
