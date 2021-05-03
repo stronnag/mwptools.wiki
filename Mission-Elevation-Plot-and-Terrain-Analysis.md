@@ -2,14 +2,25 @@
 
 ## Overview
 
-iNav mission altitudes are relative to the HOME (arming) location, which is not part of a mission definition. As a result, the pilot has to be ensure by some other means that the mission will clear any raised elevations on the mission path.
+Prior to inav 3.0, mission altitudes are relative to the HOME (arming) location, which is not part of a mission definition. As a result, the pilot has to be ensure by some other means that the mission will clear any raised elevations on the mission path. For inav 3.0, missions may be either relative to home or absolute (AMSL).
 
-**`mwptools/samples`** includes a platform independent script, [`mwp-plot-elevations.rb`](https://raw.githubusercontent.com/stronnag/mwptools/master/samples/mwp-plot-elevations.rb), which given a mission file and a home location, will plot the terrain / elevation profile. This uses the Bing Maps online elevation service, so one needs to have an internet connection to perform the analysis. Note that prior to 2018-12-06, the `mwp-plot-elevations.rb` script was called `plot-elevations.rb`
+**mwp** includes a `mwp-plot-elevations` tool that performs mission and terrain analysis.
+Prior to 2021-05-03, this was provided by a ruby script in `mwptools/samples`; since 2021-05-03 there is a Go program (in `mwptools/mwp-plot-elevations`) which is an enhanced version, and supports inav 3.0 absolute altitude missions. If you're running an older version of **mwp**, or you haven't installed the Go compiler, you can use the older, less functional ruby version, but the Go version is recommended as:
 
-In addtion, [`mwp-plot-elevations.rb`](https://raw.githubusercontent.com/stronnag/mwptools/master/samples/mwp-plot-elevations.rb) can rewrite the mission file with new elevations to provide a specified ground clearance.
+* It supports inav 3.0 absolute altitude waypoints
+* It can update LAND waypoints to offset the difference between the home ground elevation and the LAND WP ground elevation.
+* It's much faster
+* Its usage is compatible with the deprecated ruby version.
+
+Both the ruby application and the Go application are platform independent and can be used without WP for mission terrain analysis.
+
+Note that prior to 2021-05, the ruby version was installed as `mwp-plot-elevations.rb`; now it's installed as plain `mwp-plot-elevations` in order that the superior Go version is a drop in replacement.
+
+`mwp-plot-elevations` can rewrite the mission file with new elevations to provide a specified ground clearance.
+
 ## Video Tutorial & UI integration
 
-As of 2018-12-06, `mwp-plot-elevations.rb` is integrated into the `mwp` application. There is a [video tutorial](https://youtu.be/oE3t5Asqhio)
+From of 2018-12-06, `mwp-plot-elevations` is integrated into the `mwp` application. There is a [video tutorial](https://youtu.be/oE3t5Asqhio). Note this uses the older ruby application, but that doesn't really affect basic functionality.
 
 ![mwp integration](images/mwp-ta.png)
 
@@ -21,17 +32,17 @@ and knowing that the land rises to the north and west, we can check that we do i
 
 ```
 # for decimal '.' locales
-$ mwp-plot-elevations.rb -h 50.9104826,-1.5350745 -p profile.svg  west_field.mission
+$ mwp-plot-elevations -- home 50.9104826,-1.5350745 --plotfile profile.svg  west_field.mission
 # for decimal ',' locales
-$ mwp-plot-elevations.rb -h "50,9104826 -1,5350745" -p profile.svg  west_field.mission
+$ mwp-plot-elevations --home "50,9104826 -1,5350745" --plotfile profile.svg  west_field.mission
 ```
 where:
 
-* `west_field.mission` is the MW-XML mission file (via [mwp](https://github.com/stronnag/mwptools), ezgui, mission planner for iNav or [impload](https://github.com/stronnag/impload))
-* the `-h lat,lon` option defines the home position (which may also be set by the environment variable `MWP_HOME`), the command line having preference.
-* The graphical output is `profile.svg`, via the `-p` option.
+* `west_field.mission` is the MW-XML mission file (via [mwp](https://github.com/stronnag/mwptools), ezgui, mission planner for inav or [impload](https://github.com/stronnag/impload))
+* the `--home lat,lon` option defines the home position (which may also be set by the environment variable `MWP_HOME`), the command line having preference.
+* The graphical output is `profile.svg`, via the `--plotfile` option.
 
-The result from this command is an SVG file, which can be displayed with common image tools (`eog`, ImageMagick `display` et al). It can also be converted to a raster image using e.g. `rsvg-convert`); and is shown below:
+The result from this command is an SVG file, which can be displayed with common image tools (`eog`, ImageMagick `display` et al). It can also be converted to a raster image using e.g. `rsvg-convert`); a sample is shown below:
 
 ![Mission Elevation](images/mission-elev.svg)
 
@@ -50,13 +61,19 @@ It is also possible (see command line options below) to write out a new mission 
 Note that the original mission elevations are still taken into account. We can also ignore these, so we end up the absolute clearance distance above the terrain.
 
 ```
-$ mwp-plot-elevations.rb nm_west_field.mission -o /tmp/p1.mission --no-mission-alts
+$ mwp-plot-elevations nm_west_field.mission --output /tmp/p1.mission --no-mission-alts
 ```
 ![Absolute Clearance](images/abs.svg)
 
 ## Dependencies
 
-The **`mwp-plot-elevations.rb`** script has **NO** dependency on mwp or Linux/FreeBSD, it can just as easily be run on MacOS or even MS Windows. It does however has some dependencies:
+The **`mwp-plot-elevations`** has **NO** dependency on mwp or Linux/FreeBSD, it can just as easily be run on MacOS or even MS Windows. It does however has some dependencies:
+
+### Go version
+
+* Go compiler (1.13 or later)
+
+### Ruby version
 
 * ruby (2.0 or later)
 * ruby 'gems' (libraries)
@@ -88,32 +105,35 @@ On all operating systems, the terrain graph is also plotted interactively, regar
 ## Command line help and options
 
 ```
-$ mwp-plot-elevations.rb --help
-Usage: plot-elevations.rb [options] mission_file
-
-mwp-plot-evelations.rb plots a  iNav/ MW XML mission file (as generated by "mwp", "ezgui", "mission planner for iNav" and recent versions of the iNav Configurator) against terrain elevation data.
-
-In order to do this, you must have an internet connection, as the elevation data is obtained from the Bing Maps elevation service. You should provide a home location (so home -> WP1 and RTH can then be modelled).
-
-Graphical output is a SVG file and requires "gnuplot" be installed. The output can also be output as a CSV file. If neither a plot file nor an output file is provided, CSV is written to standard output.
-
-The environment variable MWP_HOME if defined, is also consulted for a home location (the -h option takes preference). Setting may also be read from a configuration file; $HOME/.config/mwp/elev-plot, ./.elev-plot.rc or $HOME/.elev-plot.rc.
-
-Options:
-    -p, --plotfile=FILE              Plot file (SVG)
-    -h, --home=LOCATION              Home location as lat,long (or "lat long")
-    -o, --output=FILE                Revised mission
-    -r, --rth-alt=ALT                RTH altitude
-    -m, --margin=M                   Clearance Margin (m)
-        --no-plotting                Don't plot anything, at all
-        --no-mission-alts            Don't use extant mission altitudes
+$ mwp-plot-elevations --help
+Usage of mwp-plot-elevations [options] missionfile
+  -dump
+    	Dump  internal data,exit
+  -home string
+    	home as DD.dddd,DDD.dddd (default "50.910476,-1.535038")
+  -margin int
+    	Clearance margin (m) (default 16)
+  -no-mission-alts
+    	Ignore extant mission altitudes
+  -no-plot
+    	No interactive plot
+  -output string
+    	Revised mission file
+  -plotfile string
+    	SVG graph file
+  -rth-alt int
+    	RTH altitude (m) (default 25)
+  -upland
+    	Update landing elevation offset
 ```
+
+Note that Go considers `-foo` and `--foo` to the equivalent. The ruby script requires the `--` notation.
 
 ## Configuration File
 
 As well as specifying options such as home location, clearance margin and RTH altitude on the command line (or as an environment variable), some or all of these options may be set in a configuration file.
 
-[`mwp-plot-elevations.rb`](https://raw.githubusercontent.com/stronnag/mwptools/master/samples/mwp-plot-elevations.rb) looks for options in one of the following (in order) `$HOME/.config/mwp/elev-plot`, `./.elev-plot.rc` (i.e. current directory) and `$HOME/.elev-plot.rc`. The configuration file is a simple text file containing `key=value` pairs. Blank lines and lines beginning with `#` are ignored; the following example illustrates the recognised keys.
+[`mwp-plot-elevations.rb`](https://raw.githubusercontent.com/stronnag/mwptools/master/samples/mwp-plot-elevations.rb) looks for options in one of the following (in order) `./.elev-plot.rc` (i.e. current directory), `$HOME/.config/mwp/elev-plot`,  and `$HOME/.elev-plot.rc`. The configuration file is a simple text file containing `key=value` pairs. Blank lines and lines beginning with `#` are ignored; the following example illustrates the recognised keys.
 
 ```
 # settings for mwp-plot-elevation.rb
@@ -129,20 +149,20 @@ sanity = 200
 ## Usage Examples
 ```
 # Interactive plot, using the above configuration file:
-$ mwp-plot-elevations.rb nm_west_field.mission
+$ mwp-plot-elevations nm_west_field.mission
 
 # Interactive plot. save SVG file
-$ mwp-plot-elevations.rb -p /tmp/mission.svg nm_west_field.mission
+$ mwp-plot-elevations --plotfile /tmp/mission.svg nm_west_field.mission
 
 # Interactive plot. save SVG file, rewrite mission file
-$ mwp-plot-elevations.rb -p /tmp/mission.svg -o new_west_field.mission nm_west_field.mission
+$ mwp-plot-elevations --plotfile /tmp/mission.svg --output new_west_field.mission nm_west_field.mission
 
 # Interactive plot. save SVG file, rewrite mission file, override clearance margin (20m)
-$ mwp-plot-elevations.rb -p /tmp/mission.svg -o new_west_field.mission -m 20 nm_west_field.mission
+$ mwp-plot-elevationsb --plotfile /tmp/mission.svg --outout new_west_field.mission --margin 20 nm_west_field.mission
 
 # Interactive plot. save SVG file, rewrite mission file,
 # override clearance margin (20m), reduce RTH altitude (22m)
-$ mwp-plot-elevations.rb -p /tmp/mission.svg -o new_west_field.mission -m 20 -r 22 nm_west_field.mission
+$ mwp-plot-elevations --plotfile /tmp/mission.svg --output new_west_field.mission --margin 20 --rth-alt 22 nm_west_field.mission
 ```
 
 Another contrived example ... create a mission in Google Earth (tied to ground), save as KMZ, convert to MWXML mission file with [impload](https://github.com/stronnag/impload) (0 altitude). Use `mwp-plot-elevations.rb` to calculate a safe mission.
@@ -164,10 +184,10 @@ $ mwp-plot-elevations.rb -h  54.068826,-4.735472   -m 40 /tmp/perwick.mission
 
 Looks OK (well, apart from the flying through the hill, due to impload's default altitude of 20m).
 
-If we specify that a new mission file be generated (`-o`), the updated mission is also plotted, and we can see that this clears the hill.
+If we specify that a new mission file be generated (`--output`), the updated mission is also plotted, and we can see that this clears the hill.
 
 ```
-mwp-plot-elevations.rb -h  54.068826,-4.735472   -m 40 -o /tmp/perwick-ok.mission /tmp/perwick.mission
+mwp-plot-elevations --home  54.068826,-4.735472 --margin 40 --output /tmp/perwick-ok.mission /tmp/perwick.mission
 ```
 
 ![Elevations verified](images/perwick-m1.svg)
