@@ -86,3 +86,32 @@ Local manned aircraft view over Florida (May 2020).
 Simulated inav radar view
 
 ![inav-radar-sim](images/mwp-inav-radar.png)
+
+## Simulators
+
+There are simulators for both inav-radar and MAVLink 'Traffic Report' (e.g. uAvionix PingRX) in the `mwptools/samples/radar` directory. 
+
+### Protocol documentation
+
+####  MAVLink 'Traffic Report' (e.g. uAvionix PingRX)
+
+The MAVLink implementation is comprehensively documented by the vendor.
+
+#### inav radar
+
+The inav radar protocol is not documented, as of 2021-05, the following is required by a device wished to act as a ground node (it must masquerade as an inav FC)
+
+* Receive and respond to the following MSP data requests:
+  * MSP_STATUS
+  * MSP_BOXIDS
+  * MSP_NAME
+  * MSP_RAW_GPS
+  * MSP_FC_VARIANT
+  * MSP_FC_VERSION
+
+* Receive unsolicited 
+  * MSP2_COMMON_SET_RADAR_POS
+
+Note that the device firmware is not particularly robust; exceeding the minimal buffer size will crash the device).
+
+
