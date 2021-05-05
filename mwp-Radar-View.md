@@ -2,7 +2,7 @@
 
 mwp since 2020-05-11 supports the display of "radar" contacts. This provides a view of adjacent aircraft obtained via a number of interfaces:
 
-* [inav-radar](https://www.rcgroups.com/forums/showthread.php?3304673-iNav-Radar-ESP32-LoRa-modems). inav radar works in conjunction with [inav](https://github.com/iNavFlight/inav) flight controllers to broadcast the location of UAS fitted with an ESP32 LoRa module. mwp can listen to one of these modems in ground station mode to display the positions of the rest of the 'swarm' (up to 4 UAS). **Note** As of 2021-05, it is reported that `inav-radar` do longer works in purely passive mode, so it won't work anymore, alas.
+* [inav-radar](https://www.rcgroups.com/forums/showthread.php?3304673-iNav-Radar-ESP32-LoRa-modems). inav radar works in conjunction with [inav](https://github.com/iNavFlight/inav) flight controllers to broadcast the location of UAS fitted with an ESP32 LoRa module. mwp can listen to one of these modems in ground station mode to display the positions of the rest of the 'swarm' (up to 4 UAS). **Note** As of 2021-05, it is reported that `inav-radar` no longer works in purely passive mode, so it won't work anymore, see ongoing [#90](https://github.com/stronnag/mwptools/issues/90) for work to remedy this.
 
 * **Full size aircraft** reported by the MAVLink 'Traffic Report' message. An example is the [uAvionix PingRX](https://uavionix.com/products/pingrx/), a compact device that receives ADS-B location data from full sized airecraft and publishes the locatsion as MAVLink. For a ground based installation, this device has around a 40Km detection radius.
 
