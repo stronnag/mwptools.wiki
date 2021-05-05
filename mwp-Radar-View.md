@@ -99,19 +99,19 @@ The MAVLink implementation is comprehensively documented by the vendor.
 
 #### inav radar
 
-The inav radar protocol is not documented, as of 2021-05, the following is required by a device wished to act as a ground node (it must masquerade as an inav FC)
+The inav radar protocol is not documented, as of 2021-05, from the source code, the following is required by a device wishing to act as a ground node (it must masquerade as an inav FC)
 
 * Receive and respond to the following MSP data requests:
   * MSP_STATUS
   * MSP_BOXIDS
   * MSP_NAME
   * MSP_RAW_GPS
-  * MSP_FC_VARIANT
+  * MSP_FC_VARIANT (`INAV` works, in future there will be `GCS` for generic ground control stations).
   * MSP_FC_VERSION
 
 * Receive unsolicited 
   * MSP2_COMMON_SET_RADAR_POS
 
-Note that the device firmware is not particularly robust; exceeding the minimal buffer size will crash the device).
+Note that the device firmware is not overly robust; exceeding the expected message buffer size may crash the device (mea culpa).
 
 
