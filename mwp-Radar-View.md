@@ -8,10 +8,10 @@ mwp since 2020-05-11 supports the display of "radar" contacts. This provides a v
 
 # mwp Configuration
 
-mwp can receive the 'radar' data over two connections, either of both may be active, and mwp can receive and display 'own vehicle' telemetry (MSP, LTM or Smartpost), 'inav-radar' and 'MAVlink Traffic' data simulanteously. Radar data may be received over:
+mwp can receive the 'radar' data over one or two connections, either of both may be active, and mwp can receive and display 'own vehicle' telemetry (MSP, LTM or Smartpost), 'inav-radar' and 'MAVlink Traffic' data simulanteously. Radar data may be received over:
 
-* The main serial port device;
-* a device defined by the `radar-device` CLI or configuration parameter.
+* The main serial port device (MAVLink Traffic)
+* a device defined by the `radar-device` CLI or configuration parameter (MAVLink Traffic, inav-radar)
 
 The device is defined by the standard mwp naming scheme:
 
@@ -71,7 +71,6 @@ The number displayed after the status text is:
 | inav-radar | The link quality |
 | Traffic Report | Time since last communication in seconds |
 
-
 # Examples
 
 * Live and stale aircraft
@@ -112,6 +111,6 @@ The inav radar protocol is not documented, as of 2021-05, from the source code, 
 * Receive unsolicited 
   * MSP2_COMMON_SET_RADAR_POS
 
-Note that the device firmware is not overly robust; exceeding the expected message buffer size may crash the device (mea culpa).
+Note that the device firmware assumes that MSP buffer sizes are "as specification"; exceeding the expected message buffer size may crash the device (mea culpa).
 
 
