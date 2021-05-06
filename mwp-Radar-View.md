@@ -2,7 +2,7 @@
 
 mwp since 2020-05-11 supports the display of "radar" contacts. This provides a view of adjacent aircraft obtained via a number of interfaces:
 
-* [inav-radar](https://www.rcgroups.com/forums/showthread.php?3304673-iNav-Radar-ESP32-LoRa-modems). inav radar works in conjunction with [inav](https://github.com/iNavFlight/inav) flight controllers to broadcast the location of UAS fitted with an ESP32 LoRa module. mwp can listen to one of these modems in ground station mode to display the positions of the rest of the 'swarm' (up to 4 UAS). **Note** As of 2021-05, it is reported that `inav-radar` no longer works in purely passive mode, so it won't work anymore, see ongoing [#90](https://github.com/stronnag/mwptools/issues/90) for work to remedy this.
+* [inav-radar](https://www.rcgroups.com/forums/showthread.php?3304673-iNav-Radar-ESP32-LoRa-modems). inav radar works in conjunction with [inav](https://github.com/iNavFlight/inav) flight controllers to broadcast the location of UAS fitted with an ESP32 LoRa module. mwp can listen to one of these modems in ground station mode to display the positions of the rest of the 'swarm' (up to 4 UAS).
 
 * **Full size aircraft** reported by the MAVLink 'Traffic Report' message. An example is the [uAvionix PingRX](https://uavionix.com/products/pingrx/), a compact device that receives ADS-B location data from full sized airecraft and publishes the locatsion as MAVLink. For a ground based installation, this device has around a 40Km detection radius.
 
@@ -17,6 +17,7 @@ The device is defined by the standard mwp naming scheme:
 
 * A serial device node, with optional baud rate, e.g.:
   * `/dev/ttyACM0`, `/dev/ttyUSB4@567600`, `/dev/rfcomm3`
+  * Serial defaults to 115200 baud, but may be set in the device name (@baudrate)
 * A Bluetooth address (for BT bridges)
   * `00:0B:0D:87:13:A2`
 * An IP address, e.g. for simulation, recording replays or serial multiplexer.
@@ -98,19 +99,17 @@ The MAVLink implementation is comprehensively documented by the vendor.
 
 #### inav radar
 
-The inav radar protocol is not documented, as of 2021-05, from the source code, the following is required by a device wishing to act as a ground node (it must masquerade as an inav FC)
+The following is required by a device wishing to act as a ground node (it either masquerades as an inav FC, or declares itself a GCS)
 
 * Receive and respond to the following MSP data requests:
-  * MSP_STATUS
-  * MSP_BOXIDS
-  * MSP_NAME
-  * MSP_RAW_GPS
-  * MSP_FC_VARIANT (`INAV` works, in future there will be `GCS` for generic ground control stations).
-  * MSP_FC_VERSION
+  * MSP_FC_VARIANT (`INAV` or from 2021/06 `GCS` for generic ground control stations).
+  * MSP_FC_VERSION ('INAV` and `GCS` modes)
+  * MSP_STATUS ('INAV` and `GCS` modes)
+  * MSP_BOXIDS ('INAV` mode)
+  * MSP_NAME ('INAV` and `GCS` modes)
+  * MSP_RAW_GPS ('INAV` mode)
 
 * Receive unsolicited 
   * MSP2_COMMON_SET_RADAR_POS
 
 Note that the device firmware assumes that MSP buffer sizes are "as specification"; exceeding the expected message buffer size may crash the device (mea culpa).
-
-
