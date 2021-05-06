@@ -10,7 +10,7 @@ mwp since 2020-05-11 supports the display of "radar" contacts. This provides a v
 
 mwp can receive the 'radar' data over one or two connections, either of both may be active, and mwp can receive and display 'own vehicle' telemetry (MSP, LTM or Smartpost), 'inav-radar' and 'MAVlink Traffic' data simulanteously. Radar data may be received over:
 
-* The main serial port device (MAVLink Traffic)
+* The main serial port device (MAVLink Traffic only)
 * a device defined by the `radar-device` CLI or configuration parameter (MAVLink Traffic, inav-radar)
 
 The device is defined by the standard mwp naming scheme:
@@ -33,6 +33,7 @@ The specific (not shared with the main serial port) radar device may be defined 
       # using udev rule to associate a specifc USB-TTL adaptor to a name
 	  --radar-device=/dev/pingRX@57600
 ```
+The `radar-device` is started automatically on startup (or when it shows up). It is not managed via the serial `Connect` button.
 
 # Usage
 
