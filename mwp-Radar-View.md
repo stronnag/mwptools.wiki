@@ -106,8 +106,8 @@ The following is required by a device wishing to act as a ground node (it either
   * MSP_FC_VARIANT (reponding as `INAV` or (from 2021/05/06) `GCS` for generic ground control stations).
   * MSP_FC_VERSION (in `INAV` and `GCS` modes)
   * MSP_NAME (in `INAV` and `GCS` modes)
-  * MSP_STATUS (in `INAV` and (bizarrely) `GCS` modes)
-  * MSP_ANALOG (in `INAV` and (bizarrely) `GCS` modes)
+  * MSP_STATUS (in `INAV` and (strangely) `GCS` modes)
+  * MSP_ANALOG (in `INAV` and (strangely) `GCS` modes)
   * MSP_BOXIDS (in `INAV` mode)
   * MSP_RAW_GPS (in `INAV` mode)
 
