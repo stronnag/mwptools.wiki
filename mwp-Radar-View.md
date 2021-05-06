@@ -103,13 +103,13 @@ The MAVLink implementation is comprehensively documented by the vendor.
 The following is required by a device wishing to act as a ground node (it either masquerades as an inav FC, or declares itself a GCS)
 
 * Receive and respond to the following MSP data requests:
-  * MSP_FC_VARIANT (`INAV` or (from 2021/05/06) `GCS` for generic ground control stations).
-  * MSP_FC_VERSION (`INAV` and `GCS` modes)
-  * MSP_NAME (`INAV` and `GCS` modes)
-  * MSP_STATUS (`INAV` and (bizarrely) `GCS` modes)
-  * MSP_ANALOG (`INAV` and (bizarrely) `GCS` modes)
-  * MSP_BOXIDS (`INAV` mode)
-  * MSP_RAW_GPS (`INAV` mode)
+  * MSP_FC_VARIANT (reponding as `INAV` or (from 2021/05/06) `GCS` for generic ground control stations).
+  * MSP_FC_VERSION (in `INAV` and `GCS` modes)
+  * MSP_NAME (in `INAV` and `GCS` modes)
+  * MSP_STATUS (in `INAV` and (bizarrely) `GCS` modes)
+  * MSP_ANALOG (in `INAV` and (bizarrely) `GCS` modes)
+  * MSP_BOXIDS (in `INAV` mode)
+  * MSP_RAW_GPS (in `INAV` mode)
 
 * Receive unsolicited 
   * MSP2_COMMON_SET_RADAR_POS
