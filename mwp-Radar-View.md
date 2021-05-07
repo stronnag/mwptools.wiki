@@ -10,7 +10,7 @@ mwp since 2020-05-11 supports the display of "radar" contacts. This provides a v
 
 mwp can receive the 'radar' data over one or two connections, either of both may be active, and mwp can receive and display 'own vehicle' telemetry (MSP, LTM or Smartpost), 'inav-radar' and 'MAVlink Traffic' data simulanteously. Radar data may be received over:
 
-* The main serial port device (MAVLink Traffic only)
+* The main serial port device (see [caveat](#using_the_main_serial_port) for inav-radar)
 * a device defined by the `radar-device` CLI or configuration parameter (MAVLink Traffic, inav-radar)
 
 The device is defined by the standard mwp naming scheme:
@@ -34,6 +34,16 @@ The specific (not shared with the main serial port) radar device may be defined 
 	  --radar-device=/dev/pingRX@57600
 ```
 The `radar-device` is started automatically on startup (or when it shows up). It is not managed via the serial `Connect` button.
+
+## Using the main serial port
+
+The main serial port may be used for MavLink Traffic without any further configuration. For inav-radar, to use the main msp port for inav-radar (vice using `--radar-device`), it is still necessary to add a command option to mwp; it needs to told to relax the default inbound msp direction check.
+
+This is enabled as 
+```
+mwp --relaxed-msp
+```
+which should be 'mainly harmless' for normal operations. It's entirely acceptable to put this in `~/config/mwp/cmdopts` to make it the default, as the protocol check dilution is very mild.
 
 # Usage
 
