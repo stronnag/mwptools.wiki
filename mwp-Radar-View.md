@@ -39,7 +39,7 @@ The `radar-device` is started automatically on startup (or when it shows up). It
 
 The main serial port may be used for MavLink Traffic without any further configuration. For inav-radar, to use the main msp port for inav-radar (vice using `--radar-device`), it is still necessary to add a command option to mwp; it needs to told to relax the default inbound msp direction check.
 
-This is enabled as 
+This is enabled as
 ```
 mwp --relaxed-msp
 ```
@@ -100,7 +100,29 @@ Simulated inav radar view
 
 ## Simulators
 
-There are simulators for both inav-radar and MAVLink 'Traffic Report' (e.g. uAvionix PingRX) in the `mwptools/samples/radar` directory. 
+There are simulators for both inav-radar and MAVLink 'Traffic Report' (e.g. uAvionix PingRX) in the `mwptools/samples/radar` directory.
+
+## Changing the Radar Symbols
+
+Any map symbol used by mwp can be changed by the user; in the image above, the inav radar node symbol has been changed from the default stylised inav multirotor to a smaller version of the mission replay "paper plane" symbol as follows:
+
+* All the default mwp icons / map symbols can be found in `/usr/share/mwp/pixmaps/` (`/usr/local` on FreeBSD).
+* Create your own icon with the equivalent name in `~/config/mwp/pixmaps/`.
+
+The icons in `~/config/mwp/pixmaps/` are found before the defaults.
+
+```
+mkdir -p `~/config/mwp/pixmaps
+# copy the preview image
+cp /usr/share/mwp/pixmaps/preview.png  ~/config/mwp/pixmaps/
+# (optionally) resize it to 32x32 pixels
+mogrify -resize 80% ~/config/mwp/pixmaps/preview.png
+# and rename it, mwp doesn't care about the 'extension', this is not MSDOS:)
+mv  ~/config/mwp/pixmaps/preview.png  ~/config/mwp/pixmaps/inav-radar.svg
+# and verify ... perfect
+file ~/.config/mwp/pixmaps/inav-radar.svg
+/home/jrh/.config/mwp/pixmaps/inav-radar.svg: PNG image data, 32 x 32, 8-bit/color RGBA, non-interlaced
+```
 
 ### Protocol documentation
 
@@ -116,12 +138,12 @@ The following is required by a device wishing to act as a ground node (it either
   * MSP_FC_VARIANT (reponding as `INAV` or (from 2021/05/06) `GCS` for generic ground control stations).
   * MSP_FC_VERSION (in `INAV` and `GCS` modes)
   * MSP_NAME (in `INAV` and `GCS` modes)
-  * MSP_STATUS (in `INAV` and (strangely) `GCS` modes)
-  * MSP_ANALOG (in `INAV` and (strangely) `GCS` modes)
+  * MSP_STATUS (in `INAV` mode)
+  * MSP_ANALOG (in `INAV` mode)
   * MSP_BOXIDS (in `INAV` mode)
   * MSP_RAW_GPS (in `INAV` mode)
 
-* Receive unsolicited 
+* Receive unsolicited
   * MSP2_COMMON_SET_RADAR_POS
 
 Note that the device firmware assumes that MSP buffer sizes are "as specification"; exceeding the expected message buffer size may crash the device (mea culpa).
