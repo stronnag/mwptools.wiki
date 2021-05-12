@@ -18,7 +18,7 @@ From 2015-12-30, it is possible to build and run pretty much all of the mwptools
 
 Once the dependencies are installed, mwp is easily built from the cygwin shell:
 
-* Clone the repository
+* Clone the repository `git clone https://github.com/stronnag/mwptools`
 * `make && make install`
 
 
