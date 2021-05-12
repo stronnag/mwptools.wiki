@@ -12,7 +12,7 @@ From 2015-12-30, it is possible to build and run pretty much all of the mwptools
   `cygwin-example-packages.txt.gz` is taken from a cygwin installation
   that is capable of building and running mwp. Note that while this seems like a large list, many of the items are automagically installed as dependencies of other items. See also [Automation Hints](#automation-hints) below.
 
-* At run time, you need to have started the a X server. [MobaXterm](https://mobaxterm.mobatek.net) is recommended for its stability and performance (and OpenGL hardware suport). VcXsrv is a less stable alternative.
+* At run time, you need to have started the a X server. [MobaXterm](https://mobaxterm.mobatek.net) is recommended for its stability and performance (and OpenGL hardware suport). VcXsrv works well too and maybe a better option if MobaXterm has taken to listening on some strange address (vice localhost).
 
 * Serial devices must be prefixed /dev/ and are zero indexed, e.g. `COM3:` => `/dev/ttyS2`
 
