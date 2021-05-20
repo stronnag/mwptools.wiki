@@ -1,7 +1,5 @@
 ## Overview
 
-** Note: This article refers to under-development features **
-
 The **mwptools** suite is built using the [meson](https://mesonbuild.com/SimpleStart.html) and [ninja](https://ninja-build.org/) toolchain. For most users these will be automatically provided by a `build-essentials` type of package transparently to the user.
 
 Prior to late May 2021, the build system used a convoluted `Makefile`.
@@ -12,6 +10,15 @@ In it's early days, `make` was a suitable build tool. As **mwptools** has gained
 The migration to `meson` and `ninja` solves this problem and allows the project structure to be rationalised.
 
 ## Usage
+
+### Migration
+
+Please ensure your extant mwptools instance does not have untracked files:
+
+```
+git clean -fd -fx
+git pull
+```
 
 ### First time
 
