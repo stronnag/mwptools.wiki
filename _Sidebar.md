@@ -1,5 +1,6 @@
 * Home
   - [[inav 3.0 new WP features support|Support-for-inav-3.0-WP-features]]
+  - [[Build environment|Building-with-meson-and-ninja]]
   - [3DR Troubleshooting](https://github.com/stronnag/mwptools/wiki/3DR-Troubleshooting)
   - [Using-LoRa-for-iNav-Telemetry](https://github.com/stronnag/mwptools/wiki/Using-LoRa-for-iNav-Telemetry)
   - [Contributed install instructions for Linux neophytes](https://github.com/stronnag/mwptools/wiki/Install-mwp-on-a-Windows-computer-for-Linux-noobs)
