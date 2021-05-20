@@ -6,4 +6,25 @@ Prior to late May 2021, the build system used a convoluted `Makefile`.
 
 ## Rationale
 
-In it's early days, `make` was a suitable build tool. As **mwptools** has gained in features and functionality, 
+In it's early days, `make` was a suitable build tool. As **mwptools** has gained in features and functionality, this has become un-maintainable.
+The migration to `meson` and `ninja` solves this problem and allows the project structure to be rationalised.
+
+## Usage
+
+### First time
+
+Set up the `meson` build system from the top level:
+
+```
+meson build --buildtype=release --strip [--prefix /usr]
+```
+* For most Linux users, set `--prefix /usr`
+* For FreeBSD (*BSD), don't set `--prefix` as the default (`/usr/local`) is needed
+* For a user / non-system install, set `--prefix $HOME/.local`
+  - This will install the binaries in `$HOME/.local/bin`, which should be added to `$PATH` as required. 
+
+
+
+
+
+
