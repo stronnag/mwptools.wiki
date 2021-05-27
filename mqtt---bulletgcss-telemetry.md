@@ -35,7 +35,7 @@ make && sudo make install
 sudo pkg install mosquitto
 
 
-``` 
+```
 
 if you have both `paho-mqtt` and `mosquitto` installed, then `paho-mqtt` is preferred, however the library may be forced by setting the make `MQTTLIB` variable, either on the make command line or in `local.mk`.
 ```
@@ -61,13 +61,13 @@ mqtt://[user[:pass]@]broker[:port]/topic[?cafile=file]
 ```
 Note:
 * port is the mqtt port (typically and by default 1883), not the websocket port.
-* if you want to use TLS, then the port will be different, often 8883, and you might need to provide the broker's CA file. 
+* if you want to use TLS, then the port will be different, often 8883, and you might need to provide the broker's CA file.
 * As mwp uses a pseudo-URL for the broker,topic etc, the topic should comply with rules for a URL rather than the more relaxed MQTT topic specification. This is a feature.
 
 The scheme part (`mqtt://`) in the example is interpreted as:
 
 * `ws://` - Websocket (vice TCP socket), ensure the websocket port is also specificed, requires 'paho-mqtt' as the provider.
-* `wss://` - Encrypted websocket, ensure the TLS websocket port is also specificed. TLS validation is performed using the operating system. Not supported by `mosquitto` and not working with `paho-mqtt` 1.38 and earlier.
+* `wss://` - Encrypted websocket, ensure the TLS websocket port is also specificed. TLS validation is performed using the operating system. Not supported by `mosquitto`; requires `paho-mqtt` 1.39 or later.
 * `mqtts://`,`ssl://` - Secure (TLS) TCP connection. Ensure the TLS port is specified. TLS validation is performed using the operating system, unless `cafile` is provided.
 * `mqtt://` - TCP connection. If `?cafile=file` is specified, then that is used for TLS validation (and the TLS port should be specified).
 
