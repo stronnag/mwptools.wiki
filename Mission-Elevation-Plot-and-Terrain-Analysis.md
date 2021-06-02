@@ -194,9 +194,9 @@ mwp-plot-elevations --home  54.068826,-4.735472 --margin 40 --output /tmp/perwic
 
 It's not yet perfect, we could be more aggressive in reaching just the clearance altitude, but we clear the hill!.
 
-## Climb and Dive Angles
+## Climb and Dive Angle Report
 
-As of 2021-06, it's also possible to get climb and dive angles for the calculated mission. Beofre I added the WP12 => WP7 jump in the mission, it was almost OK; below the desired clearance in a couple of places and just failing to clear the hill at WP15. After adding the JUMP, it hits the terrain pretty conclusively between WP12 and WP7. The modified mission is interesting, as it has to adjust the WPs within the JUMP for the worst case (so the WP7, the second pass is definitive).
+As of 2021-06, it's also possible to get climb and dive angles for the calculated mission. Before I added the WP12 => WP7 jump in the mission shown below, it was almost OK; below the desired clearance in a couple of places and just failing to clear the hill at WP15. After adding the JUMP, it hits the terrain pretty conclusively between WP12 and WP7. The modified mission is interesting, as it has to adjust the WPs within the JUMP for the worst case (so the WP7, the second pass is definitive).
 
 The final result:
 
