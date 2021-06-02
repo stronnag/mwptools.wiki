@@ -193,3 +193,41 @@ mwp-plot-elevations --home  54.068826,-4.735472 --margin 40 --output /tmp/perwic
 ![Elevations verified](images/perwick-m1.svg)
 
 It's not yet perfect, we could be more aggressive in reaching just the clearance altitude, but we clear the hill!.
+
+## Climb and Dive Angles
+
+As of 2021-06, it's also possible to get climb and dive angles for the calculated mission. Beofre I added the WP12 => WP7 jump in the mission, it was almost OK; below the desired clearance in a couple of places and just failing to clear the hill at WP15. After adding the JUMP, it hits the terrain pretty conclusively between WP12 and WP7. The modified mission is interesting, as it has to adjust the WPs within the JUMP for the worst case (so the WP7, the second pass is definitive).
+
+The final result:
+
+![jump mission](images/mwp-plot-elevations-jump.png)
+
+We also get a climb / dive report, currently to STDOUT and `$TMP/mwpmission-angles.txt` (tab separated for easy analysis).
+
+```
+$ mwp-plot-elevations --margin 25 -no-mission-alts --output /tmp/n.mission \
+ --home 54.125205,-4.730322 -rth-alt 40 mwp/missions/IoM/barrule-jump.mission
+HOME -  WP1	 21.3°	(climb)
+ WP1 -  WP2	-13.9°	(dive)
+ WP2 -  WP3	 16.2°	(climb)
+ WP3 -  WP4	 -8.1°	(dive)
+ WP4 -  WP5	 11.4°	(climb)
+ WP5 -  WP6	  4.9°	(climb)
+ WP6 -  WP7	 -6.6°	(dive)
+ WP7 -  WP8	 -8.9°	(dive)
+ WP8 -  WP9	  1.3°	(climb)
+ WP9 - WP10	  7.0°	(climb)
+WP10 - WP11	  4.4°	(climb)
+WP11 - WP12	-11.9°	(dive)
+WP12 -  WP7	  0.3°	(climb)
+ WP7 -  WP8	 -8.9°	(dive)
+ WP8 -  WP9	  1.3°	(climb)
+ WP9 - WP10	  7.0°	(climb)
+WP10 - WP11	  4.4°	(climb)
+WP11 - WP12	-11.9°	(dive)
+WP12 - WP14	  2.5°	(climb)
+WP14 - WP15	 -5.2°	(dive)
+WP15 -  RTH	 -3.6°	(dive)
+```
+
+At some stage this will be inegrated into the **mwp** UI.
