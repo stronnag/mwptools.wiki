@@ -230,7 +230,9 @@ WP14 - WP15	 -5.2°	(dive)
 WP15 -  RTH	 -3.6°	(dive)
 ```
 
-At some stage this will be inegrated into the **mwp** UI.
+If you run **mwp-plot-elevations** via **mwp**, the information is presented in a separate window.
+
+![cd-analysist](images/mwp-elev-cd-analysis.png)
 
 ## Finally ....
 
