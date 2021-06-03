@@ -231,3 +231,7 @@ WP15 -  RTH	 -3.6°	(dive)
 ```
 
 At some stage this will be inegrated into the **mwp** UI.
+
+## Finally ....
+
+![win10 plot](images/mwp-plot-elev-win10.png)
