@@ -237,3 +237,5 @@ If you run **mwp-plot-elevations** via **mwp**, the information is presented in 
 ## Finally ....
 
 ![win10 plot](images/mwp-plot-elev-win10.png)
+
+Probably need to have the Windows `gnuplot`, vice cygwin version.
