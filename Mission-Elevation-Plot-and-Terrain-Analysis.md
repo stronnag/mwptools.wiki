@@ -234,6 +234,10 @@ If you run **mwp-plot-elevations** via **mwp**, the information is presented in 
 
 ![cd-analysist](images/mwp-elev-cd-analysis.png)
 
+**mwp** can highlight any legs that exceed user-defined (not 0) climb and dive angle limits.
+
+![cd-limits](images/climb-dive-indicators.png)
+
 ## Finally ....
 
 ![win10 plot](images/mwp-plot-elev-win10.png)
