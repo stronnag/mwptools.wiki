@@ -1,6 +1,7 @@
 * Home
   - [[inav 3.0 new WP features support|Support-for-inav-3.0-WP-features]]
   - [[Build environment|Building-with-meson-and-ninja]]
+  - [[Mission Elevation Plot and Terrain Analysis|Mission-Elevation-Plot-and-Terrain-Analysis]]
   - [3DR Troubleshooting](https://github.com/stronnag/mwptools/wiki/3DR-Troubleshooting)
   - [Using-LoRa-for-iNav-Telemetry](https://github.com/stronnag/mwptools/wiki/Using-LoRa-for-iNav-Telemetry)
   - [Contributed install instructions for Linux neophytes](https://github.com/stronnag/mwptools/wiki/Install-mwp-on-a-Windows-computer-for-Linux-noobs)
@@ -11,7 +12,6 @@
   - [[Blackbox logs, iNav 2.0.0 and mwp|mwp,-iNav-2.0.0-and-Blackbox-logs]]
   - [[Accessing development and other branches|Accessing-development-and-other-branches]]
   - [[mwp Configuration|mwp-Configuration]]
-  - [[Mission Elevation Plot and Terrain Analysis|Mission-Elevation-Plot-and-Terrain-Analysis]]
   - [[Using Smartport telemetry|Using-the-smartport-telemetry-with-MWP]]
     - [[Building a BT adaptor for smartport/mwp|Building-a-bluetooth-adapter-for-Taranis-S-port-telemetry-for-MWP]]
   - [[Installing mwp in Windows 10 / WSL|mwp-in-WSL]]
