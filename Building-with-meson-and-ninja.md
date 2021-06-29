@@ -37,7 +37,7 @@ meson build --buildtype=release --strip [--prefix /usr]
 ```
 cd build
 ninja && sudo ninja install 
-# or for a local install
+# or for a local install (and cygwin)
 ninja && ninja install 
 ``` 
 ### Legacy
