@@ -36,7 +36,9 @@ meson build --buildtype=release --strip [--prefix /usr]
 
 ```
 cd build
-ninja && ninja install
+ninja && sudo ninja install 
+# or for a local install
+ninja && ninja install 
 ``` 
 ### Legacy
 
