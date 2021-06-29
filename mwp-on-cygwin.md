@@ -20,7 +20,9 @@ Once the dependencies are installed, mwp is easily built from the cygwin shell:
 
 * Clone the repository `git clone https://github.com/stronnag/mwptools`
 * `cd mwptools`
-* `make && make install`
+* one off : `meson build --buildtype=release --strip --prefix /usr`
+* `cd build`
+* `ninja && ninja install`
 
 ### Automation hints
 
@@ -44,17 +46,23 @@ It's quite easy to install the dependencies as follows:
   git clone --depth 1 https://github.com/stronnag/mwptools
   ```
 
-* Install all the dependencies in one hit:
+* Install most of the dependencies in one hit:
 
   ```
   apt-cyg install $(zcat mwptools/docs/cygwin-example-packages.txt.gz)
   ```
 
+* Install `ninja`
+
 * Build mwp
 
   ```
   cd mwptools
-  make && make install # no sudo in cygwin
+  # one off 
+  meson build --buildtype=release --strip --prefix /usr
+  # each build
+  cd build
+  ninja && ninja install
   ```
 
 # Runtime
