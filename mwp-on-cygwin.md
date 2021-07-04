@@ -52,7 +52,7 @@ It's quite easy to install the dependencies as follows:
   apt-cyg install $(zcat mwptools/docs/cygwin-example-packages.txt.gz)
   ```
 
-* Install `ninja` and `meson`
+* Install `ninja` and `meson` (now done by the above package list)
 
 * Build mwp
 
