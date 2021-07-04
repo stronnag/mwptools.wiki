@@ -113,12 +113,13 @@ The screenshot shows it replaying a blackbox log.
 
 * Bugs in WSL/Ubuntu (that are not in native Ubuntu), causing frequent crashes, essentially unusable.
 * Interaction with the UI sucks, in particular resizing dock panels is a bit 'hit and miss'
-* Auto-detection of serial devices is unlikely to work.
+* Auto-detection of serial devices is unlikely to work; in WSL2 even using a serial port may not be possible.
 * If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- it works (sort of).
 
 # Summary
 
 * Compared to native Linux (or even a Linux guest VM in a Windows host or Cygwin), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc.
-* Ultimately, interesting experiment, but **not usable** for anything serious.
+* Ultimately, interesting experiment, but **not usable** for anything serious; if anything, WSL1 worked better than WSL2.
 * [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a far better solution for running mwp in Windows.
+* Maybe the anticipated WSLg will be better .... 
 
