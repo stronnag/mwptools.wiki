@@ -4,11 +4,11 @@ mwp since 2020-05-11 supports the display of "radar" contacts. This provides a v
 
 * [inav-radar](https://www.rcgroups.com/forums/showthread.php?3304673-iNav-Radar-ESP32-LoRa-modems). inav radar works in conjunction with [inav](https://github.com/iNavFlight/inav) flight controllers to broadcast the location of UAS fitted with an ESP32 LoRa module. mwp can listen to one of these modems in ground station mode to display the positions of the rest of the 'swarm' (up to 4 UAS); [technical / MSP details](#inav-radar).
 
-* **Full size aircraft** reported by the MAVLink 'Traffic Report' message. An example is the [uAvionix PingRX](https://uavionix.com/products/pingrx/), a compact device that receives ADS-B location data from full sized airecraft and publishes the locatsion as MAVLink. For a ground based installation, this device has around a 40Km detection radius.
+* **Full size aircraft** reported by the MAVLink 'Traffic Report' message. An example is the [uAvionix PingRX](https://uavionix.com/products/pingrx/), a compact device that receives ADS-B location data from full sized aircraft and publishes the locations as MAVLink. For a ground based installation, this device has around a 40Km detection radius.
 
 # mwp Configuration
 
-mwp can receive the 'radar' data over one or two connections, either of both may be active, and mwp can receive and display 'own vehicle' telemetry (MSP, LTM or Smartpost), 'inav-radar' and 'MAVlink Traffic' data simulanteously. Radar data may be received over:
+mwp can receive the 'radar' data over one or two connections, either of both may be active, and mwp can receive and display 'own vehicle' telemetry (MSP, LTM or Smartpost), 'inav-radar' and 'MAVlink Traffic' data simultaneously. Radar data may be received over:
 
 * The main serial port device (see [caveat](#using-the-main-serial-port) for inav-radar)
 * a device defined by the `radar-device` CLI or configuration parameter (MAVLink Traffic, inav-radar)
@@ -135,7 +135,7 @@ The MAVLink implementation is comprehensively documented by the vendor.
 The following is required by a device wishing to act as a ground node (it either masquerades as an inav FC, or declares itself a GCS)
 
 * Receive and respond to the following MSP data requests:
-  * MSP_FC_VARIANT (reponding as `INAV` or (from 2021/05/06) `GCS` for generic ground control stations).
+  * MSP_FC_VARIANT (responding as `INAV` or (from 2021/05/06) `GCS` for generic ground control stations).
   * MSP_FC_VERSION (in `INAV` and `GCS` modes)
   * MSP_NAME (in `INAV` and `GCS` modes)
   * MSP_STATUS (in `INAV` mode)
