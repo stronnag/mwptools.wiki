@@ -6,8 +6,6 @@ Welcome to the mwp wiki
 
 mwp is designed for contemporary Linux (e.g. Arch, Debian, Fedora, Ubuntu) and FreeBSD. mwp can also be used on MS Windows.
 
-If you're new to Linux (or just new to mwp), please start with https://github.com/stronnag/mwptools/wiki/Install-mwp-on-a-Windows-computer-for-Linux-noobs[wilco1967's easy install wiki page], which describes installing to an Ubuntu VM using VirtualBox hosted on a Windows computer.
-
 If you really want to run mwp on Windows, you have the following options:
 
 * https://www.cygwin.com[Cygwin] (preferred). https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin[mwp instructions]
