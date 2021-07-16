@@ -1,8 +1,9 @@
 * Home
   - [[inav 3.1 Fly By Home waypoints|Fly-By-Home-waypoints-(inav-3.1-new-feature)]]
   - [[inav 3.0 new WP features support|Support-for-inav-3.0-WP-features]]
-  - [[Build environment|Building-with-meson-and-ninja]]
+  - [[mwp (new) Build environment|Building-with-meson-and-ninja]]
   - [[Mission Elevation Plot and Terrain Analysis|Mission-Elevation-Plot-and-Terrain-Analysis]]
+  - [[Serial USB RAQ|Serial-USB-RAQ]]
   - [3DR Troubleshooting](https://github.com/stronnag/mwptools/wiki/3DR-Troubleshooting)
   - [Using-LoRa-for-iNav-Telemetry](https://github.com/stronnag/mwptools/wiki/Using-LoRa-for-iNav-Telemetry)
   - [mwptools in the clouds](https://github.com/stronnag/mwptools/wiki/mwptools-in-the-cloud)
