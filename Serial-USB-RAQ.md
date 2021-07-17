@@ -108,6 +108,18 @@ Fortunately, the user has the skill, experience and persistence to search for a 
 
 After some further research, the user followed [another stock overflow solution](https://unix.stackexchange.com/questions/63199/how-to-disable-usb-devices-based-on-vendor-id-in-linux-environment) to disable the finger-print reader. This solved the problem permanently.
 
+### DFU Mode
+
+If the device is in DFU (flashing) mode, it will appear in `dmesg` in manner of:
+```
+[640142.075534] usb 3-4.2: new full-speed USB device number 63 using xhci_hcd
+[640142.166785] usb 3-4.2: New USB device found, idVendor=0483, idProduct=df11, bcdDevice=22.00
+[640142.166789] usb 3-4.2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[640142.166790] usb 3-4.2: Product: STM32  BOOTLOADER
+[640142.166791] usb 3-4.2: Manufacturer: STMicroelectronics
+[640142.166792] usb 3-4.2: SerialNumber: 3274337E3337
+```
+
 ## Summary
 
 * Serial USB issues on Linux are comparatively rare
