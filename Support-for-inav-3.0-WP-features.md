@@ -66,7 +66,7 @@ In the image below, WP14 has been moved down the valley:
 
 ![Update LAND elevation](images/mwp-inav-3_3.png)
 
-When this is applied, the WP14 value (parameter 2, "Elv" in the cell headers), should decrease, which it does, from 183m to 175m AMSL.
+When this is applied, the WP14 value (parameter 2, "Elv" in the cell headers), should decrease, which it does, from 183m to 175m (WGS84 ellipsoid).
 
 ![Post update LAND elevation](images/mwp-inav-3_4.png)
 
@@ -84,7 +84,7 @@ The user can select the following altitude modes:
 
 * Mission - use the altitude mode from the mission
 * Relative to home
-* Absolute (AMSL)
+* Absolute (WGS84 ellipsoid).
 
 ## Attribute editing
 
