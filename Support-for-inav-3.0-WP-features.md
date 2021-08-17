@@ -11,9 +11,9 @@ inav 3.0 adds a couple of changes to inav mission planning:
 
 For Multiwii and inav prior to 3.0, waypoint altitudes were always relative to the arming location. If you always fly in a flat area, or always arm at the same point, this wasn't really an issue; you could always use [mwp's terrain analysis](Mission-Elevation-Plot-and-Terrain-Analysis.md) to check that you'd clear any obstructions.
 
-However, if you armed some (vertical) distance from the arming point assumed when the plan was created, the absolute, AMSL (Above Mean Sea Level) elevation of the WP would differ by the ground difference between the assumed arming point at planning time and the actual arming point at take off. In the worst case (arming at an AMSL well below the 'assumed at planning time' location), this could result in automated flight into terrain, which is generally undesirable.
+However, if you armed some (vertical) distance from the arming point assumed when the plan was created, the absolute, (above WGS84 ellipsoid) elevation of the WP would differ by the ground difference between the assumed arming point at planning time and the actual arming point at take off. In the worst case (arming at an 'zero' absolute elevation well below the 'assumed at planning time' location), this could result in automated flight into terrain, which is generally undesirable.
 
-Absolute mission altitudes addresses this issue, as the AMSL elevation of the WP is fixed and does not depend on arming location.
+Absolute mission altitudes addresses this issue, as the WGS84 elevation of the WP is fixed and does not depend on arming location.
 
 ### Land WP ground elevation setting
 
@@ -22,7 +22,7 @@ A similar issue existed prior to inav 3.0 for the LAND WP; the initial implement
 The required land elevation uses the `P2` WP parameter, **in metres.**
 
 * If LAND is a relative altitude WP, then this is the altitude difference between the assumed home and the LAND location.
-* If LAND is an absolute altitude WP, then this is the absolute (AMSL) altitude of the LAND location.
+* If LAND is an absolute altitude WP, then this is the absolute (WGS84 ellipsoid) altitude of the LAND location.
 
 ## mwp support for 3.0 features
 
@@ -92,7 +92,7 @@ Of course, it's not necessary to use the new dialogues to set or change the new 
 
 * The `parameter3` value sets the altitude mode 0 = relative to home (legacy default), 1 = Absolute.
 * The `altitude` value is interpreted according to `parameter3`
-* For a LAND WP `parameter2` defines the LAND WP ground elevation; if `parameter3` is 0, then it's relative to home, if `parameter3` is 1, then it's absolute (AMSL).
+* For a LAND WP `parameter2` defines the LAND WP ground elevation; if `parameter3` is 0, then it's relative to home, if `parameter3` is 1, then it's absolute (WGS84).
 
 ## Further reading
 
