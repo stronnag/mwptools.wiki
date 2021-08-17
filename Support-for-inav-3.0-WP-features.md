@@ -33,7 +33,7 @@ The required land elevation uses the `P2` WP parameter, **in metres.**
 The mission editor gains two new context message options:
 
 * Convert Altitudes (selection, inet)
-* "Update LAND offset (selected, inet)
+* Update LAND offset (selected, inet)
 
 The text in parentheses indicating that a selection of point and an internet connection is potentially needed.
 
