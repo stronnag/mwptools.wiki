@@ -2,7 +2,7 @@
 
 ## Overview
 
-Prior to inav 3.0, mission altitudes are relative to the HOME (arming) location, which is not part of a mission definition. As a result, the pilot has to be ensure by some other means that the mission will clear any raised elevations on the mission path. For inav 3.0, missions may be either relative to home or absolute (WGS84 ellipsoid).
+Prior to inav 3.0, mission altitudes are relative to the HOME (arming) location, which is not part of a mission definition. As a result, the pilot has to be ensure by some other means that the mission will clear any raised elevations on the mission path. For inav 3.0, missions may be either relative to home or absolute (above a [datum, see below](#datums)).
 
 **mwp** includes a `mwp-plot-elevations` tool that performs mission and terrain analysis.
 Prior to 2021-05-03, this was provided by a ruby script in `mwptools/samples`; since 2021-05-03 there is a Go program (in `mwptools/mwp-plot-elevations`) which is an enhanced version, and supports inav 3.0 absolute altitude missions. If you're running an older version of **mwp**, or you haven't installed the Go compiler, you can use the older, less functional ruby version, but the Go version is recommended as:
@@ -102,6 +102,19 @@ On all operating systems, the terrain graph is also plotted interactively, regar
 * The tool does not faithfully model the vehicle motion. As multi-rotor and fixed-wing have different climb behaviours, this would be quite complex.
 * RTH altitude has to specificed if you wish to model it, and assumes 'AT LEAST' behaviour.
 
+## Datums
+
+Most digital elevation services use the WGS84 Ellipsoid; survey maps typically use AMSL (Above Mean Sea Level); GPS can report either or both of WGS Ellipsoid and AMSL, Goole Earth uses the WGS84 Ellipsoid. Caveat User.
+
+* mwp currently uses the WGS84 Ellipsoid to obtain elevations. The user should apply a suitable margin.
+* The inav configurator uses Bing's AMSL values.
+
+Due to the granularity of the AMSL grid used by GPS, there may be a significant difference between ASML, WGS and Survey heights, for example, for a test point of  54.149461 -4.669315 (summit of South Barrule, Isle of Man):
+
+* Bing & Google Earth : 470m
+* OS Map (survey): 483m
+* Bing AMSL: 526m
+ 
 ## Command line help and options
 
 ```
