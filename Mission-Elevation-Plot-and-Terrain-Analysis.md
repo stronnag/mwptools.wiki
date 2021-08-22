@@ -104,7 +104,7 @@ On all operating systems, the terrain graph is also plotted interactively, regar
 
 ## Datums
 
-Digital elevation services can use the WGS84 Ellipsoid or "sea level"; survey maps typically use AMSL (Above Mean Sea Level); GPS can report either or both of WGS Ellipsoid and above MSL (mean sea level). The "sea level" used by Bing Elevations is computed from a magnetic anomaly / gravity database and may not be the same as the AMSL "sea level" used by the survey.  ** Caveat User **.
+Digital elevation services can use the WGS84 Ellipsoid or "sea level"; survey maps typically use AMSL (Above Mean Sea Level); GPS can report either or both of WGS Ellipsoid and above MSL (mean sea level). The "sea level" used by Bing Elevations is computed from a magnetic anomaly / gravity database and may not be the same as the AMSL "sea level" used by the survey.  **Caveat User**.
 
 * mwp currently uses Bing "Sea level" to obtain elevations. The user should apply a suitable margin.
 * The inav configurator uses Bing's Ellipsoid values.
