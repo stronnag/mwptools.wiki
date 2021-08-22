@@ -104,16 +104,17 @@ On all operating systems, the terrain graph is also plotted interactively, regar
 
 ## Datums
 
-Most digital elevation services use the WGS84 Ellipsoid; survey maps typically use AMSL (Above Mean Sea Level); GPS can report either or both of WGS Ellipsoid and AMSL, Goole Earth uses the WGS84 Ellipsoid. Caveat User.
+Digital elevation services can use the WGS84 Ellipsoid or "sea level"; survey maps typically use AMSL (Above Mean Sea Level); GPS can report either or both of WGS Ellipsoid and AMSL. The "sea level" used by Bing Elevations is computed from a magnetic anomaly / gravity database as is not the same as the AMSL "sea level" used by the survey.  Caveat User.
 
-* mwp currently uses the WGS84 Ellipsoid to obtain elevations. The user should apply a suitable margin.
-* The inav configurator uses Bing's AMSL values.
+* mwp currently uses the "Sea level" to obtain elevations. The user should apply a suitable margin.
+* The inav configurator uses Bing's Ellipsoid values.
 
 Due to the granularity of the AMSL grid used by GPS, there may be a significant difference between ASML, WGS and Survey heights, for example, for a test point of  54.149461 -4.669315 (summit of South Barrule, Isle of Man):
 
-* Bing & Google Earth : 470m
+* Google Earth : 470m
 * OS Map (survey): 483m
-* Bing AMSL: 526m
+* Bing Ellipsoid (Configurator): 526m
+* Bing "Sea Level" (mwp): 470m
  
 ## Command line help and options
 
