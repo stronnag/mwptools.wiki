@@ -112,9 +112,17 @@ Digital elevation services can use the WGS84 Ellipsoid or "sea level"; survey ma
 Due to the granularity of the AMSL grid used by GPS and the gravity based Bing Sea Level, there may be a significant difference between ASML, "sea level", WGS84 Ellipsoid and Survey heights, for example, for a test point of  54.149461 -4.669315 (summit of South Barrule, Isle of Man):
 
 * Google Earth : 470m
-* OS Map (official survey): 483m
+* Ordnance Survey (OS) Map (official survey): 483m
 * Bing Ellipsoid (Configurator): 526m
 * Bing "Sea Level" (mwp): 470m
+
+## So who's right?
+
+Many years ago, I took a GPS up South Barrule. 
+
+![barrule](https://user-images.githubusercontent.com/158229/129704384-a91904b9-becc-435d-9c38-9bc0fa31563d.png)
+
+It reads 485m, this pretty much agrees with the OS (Survey) height (AMSL). So the real issue is with the DEM available online (either Bing or Google). The 'sealevel" height DEM reports **for this location** is c. 13m below Ordnance Survey AMSL value whilst the WGS84 ellipsoid value is 43m above the OS AMSL value.
  
 ## Command line help and options
 
