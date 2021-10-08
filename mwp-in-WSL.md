@@ -2,7 +2,8 @@
 
 As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52)), here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can.
 
-**NOTE** This article refers to Win10/WSL2. It is reported that mwp works well in Win11/WSL-G.
+**NOTE** This article refers to Win10/WSL2. 
+mwp may also be installed in Win11/WSL-G. It works, sort of. With no serial port emulation / pass-through it's really not much use and Cygwin is still a better bet, alas. Verdict: somewhat disappointing.
 
 # Environment
 
