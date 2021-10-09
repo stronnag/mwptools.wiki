@@ -134,4 +134,4 @@ Finally, in mwp, set the serial device to `udp://172.23.128.1:17071` (where 1707
 
 ### Blackbox replay
 
-![BBL](images/win11-b.png)
+![BBL](images/win11-c.png)
