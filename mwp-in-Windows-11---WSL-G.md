@@ -9,7 +9,7 @@ Windows 11 VM hosted on Arch Linux.
 # WSL Installation
 
 * Installed default Ubuntu
-* Note that serial ports **still** don't appear to work in WSL
+* Note that serial ports **still** don't appear to work in WSL (workaround described below)
 
 ## Windows / WSL Pre-requisites
 
@@ -36,20 +36,20 @@ chmod +x /tmp/u.sh
 sudo /tmp/u.sh Y # 'Y' bypasses interactive query / responses
 ```
 
-Then build and install mwp and optionally the blackbox tools (as `mwptools/doc/ubuntu-deps.txt`).
+Then build and install mwp and optionally the blackbox tools (as `mwptools/doc/ubuntu-deps.txt`). [Build documentation](https://github.com/stronnag/mwptools/wiki/Building-with-meson-and-ninja).
 
 For the optimal blackbox replay, install the [flightlog2x](https://github.com/stronnag/bbl2kml) tools, either from the Github release or build from source in Linux/WSL.
 
 # Running mwp
 
-There is no longer any need to mess around the `DISPLAY` or `udev` settings.
+There is no longer any need to mess around the `DISPLAY` or `udev` settings. No 3rd party X-server, Windows handles all the GUI.
 
 ## One off changes
 
-* If you wish to replay blackbox logs, it is necessary to have an IPv6 definition of `localhost`; WSL's '/etc/hosts` does not provide this:
+* If you wish to replay blackbox logs, it is necessary to have an IPv6 definition of `localhost`; WSL's `/etc/hosts` does not provide this:
 
   ```
-  # in /etc/hosts
+  # updated in /etc/hosts for ipv6
   ::1   localhost ip6-localhost ip6-loopback
   ```
 
@@ -76,7 +76,7 @@ There are a number of existing solutions that may work; **mwp** provides a `ser2
 
 On the **Linux/WSL side**:
 
-* `cd mwptools/src/s2n`
+* `cd mwptools/src/samples/s2n`
 * `make ser2udp.exe`
 * copy `ser2udp.exe` to the ~dark~ Windows side
 
