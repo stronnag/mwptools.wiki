@@ -127,6 +127,7 @@ Finally, in mwp, set the serial device to `udp://172.23.128.1:17071` (where 1707
 ### Connection via `ser2udp` bridge
 
 ![Connected](images/win11-a.png)
+Note: Older version of `ser2udp` that defaulted to port 7071.
 
 ### Terrain / elevation analysis
 
@@ -135,3 +136,4 @@ Finally, in mwp, set the serial device to `udp://172.23.128.1:17071` (where 1707
 ### Blackbox replay
 
 ![BBL](images/win11-c.png)
+Note: The user's compass seems good enough for navigation functions (top right widget comparing GPS CoG v. compass heading).
