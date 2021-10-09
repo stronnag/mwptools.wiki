@@ -1,4 +1,5 @@
 * Home
+  - [[mwp in Windows 11 / WSL-G|mwp-in-Windows-11---WSL-G]]
   - [[inav 3.1 Fly By Home waypoints|Fly-By-Home-waypoints-(inav-3.1-new-feature)]]
   - [[inav 3.0 new WP features support|Support-for-inav-3.0-WP-features]]
   - [[mwp (new) Build environment|Building-with-meson-and-ninja]]
