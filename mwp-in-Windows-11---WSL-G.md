@@ -126,8 +126,8 @@ Finally, in mwp, set the serial device to `udp://172.23.128.1:17071` (where 1707
 
 ### Connection via `ser2udp` bridge
 
-![images/win11-a.png]
+![Connected](images/win11-a.png)
 
 ### Terrain / elevation analysis
 
-![images/win11-b.png]
+![Terrain](images/win11-b.png)
