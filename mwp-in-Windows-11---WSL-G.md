@@ -1,0 +1,125 @@
+# Intro
+
+As a result of user interest in running mwp on Windows 11 / WSL-G, here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can.
+
+# Environment
+
+Windows 11 VM hosted on Arch Linux.
+
+# WSL Installation
+
+* Installed default Ubuntu
+* Note that serial ports **still** don't appear to work in WSL
+
+## Windows / WSL Pre-requisites
+
+None other than the serial port issue, Wayland (GUI) and sound just work.
+The serial port problem can be mitigated by a "serial to IP" solution; mwptools provides `ser2udp` for this purpose.
+
+# mwp Installation
+
+If `git` is not pre-installed in WSL, then it will be necessary to install it.
+
+```
+sudo apt update && sudo apt upgrade
+sudo apt install git
+```
+
+Note: `/etc/sudoers` (via `visudo`) was edited to allows the WSL user to run commands as root without asking for a password.
+
+Then it was just a case of cloning the mwp repository and following mwp's instructions (`mwptools/doc/ubuntu-deps.txt`), to install the dependencies, thusly:
+
+```
+cp mwptools/doc/ubuntu-deps.txt /tmp/u.sh
+chmod +x /tmp/u.sh
+# edit /tmp/u.sh for any optional items ...
+sudo /tmp/u.sh Y # 'Y' bypasses interactive query / responses
+```
+
+Then build and install mwp and optionally the blackbox tools (as `mwptools/doc/ubuntu-deps.txt`).
+
+For the optimal blackbox replay, install the [flightlog2x](https://github.com/stronnag/bbl2kml) tools, either from the Github release or build from source in Linux/WSL.
+
+# Running mwp
+
+There is no longer any need to mess around the `DISPLAY` or `udev` settings.
+
+## One off changes
+
+* If you wish to replay blackbox logs, it is necessary to have an IPv6 definition of `localhost`; WSL's '/etc/hosts` does not provide this:
+
+  ```
+  # in /etc/hosts
+  ::1   localhost ip6-localhost ip6-loopback
+  ```
+
+* Due font differences, it is may be necessary to reduce the font scaling in the mwp 'Flight View' docklet.
+
+  ```
+  gsettings set org.mwptools.planner font-fv 10
+  # if you still have resizing problems, try 9 ....
+  ```
+
+Then you are ready to run mwp.
+
+```
+mwp
+```
+
+# Serial devices
+
+In order to use a serial device, it is necessary to run a "serial to IP" bridge on the Windows side. This application will need to be white-listed in the Windows firewall.
+
+There are a number of existing solutions that may work; **mwp** provides a `ser2udp` tool that works well.
+
+## Building mwp's `ser2udp`
+
+On the **Linux/WSL side**:
+
+* `cd mwptools/src/s2n`
+* `make ser2udp.exe`
+* copy `ser2udp.exe` to the ~dark~ Windows side
+
+On the Windows side:
+
+* Use the Windows firewall settings to allow `ser2udp.exe` to accept UDP traffic.
+* Run `ser2udp.exe COMx` where COMx is your serial port. By default this listens on UDP port 17071, you can change this by supplying a second parameter, e.g., to use port 34567
+  ```
+  ser2udp.exe COM3 :34567
+  ```
+  The colon is required.
+* `ser2udp` will survive removal of USB devices and attempt to re-connect (e.g. if the FC is rebooted).
+* You need to kill (^C) `ser2udp` when you're done with it
+
+## Using `ser2udp` in mwp
+
+* You need to know the IP address (or have a hostname for) the Windows WSL endpoint. For my VM, in Windows, `ipconfig` shows:
+
+  ```
+  Windows IP Configuration
+
+
+  Ethernet adapter Ethernet Instance 0:
+
+   Connection-specific DNS Suffix  . : daria.co.uk
+   Link-local IPv6 Address . . . . . : fe80::9c90:ac85:9a24:4d7%7
+   IPv4 Address. . . . . . . . . . . : 172.31.0.211
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 172.31.0.252
+
+  Ethernet adapter vEthernet (WSL):
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::408b:8018:7a91:d096%17
+   IPv4 Address. . . . . . . . . . . : 172.23.128.1
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . :
+  ```
+
+So the address I need to use on the Linux side is `172.23.128.1`
+
+Finally, in mwp, set the serial device to `udp://172.23.128.1:17071` (where 17071 is the port used by `ser2udp.exe`). Now mwp should communicate with the FC via the Windows COM port.
+
+# Summary
+
+* Better than the prior WSL instances, pity about the lack of support for serial ports (still).
