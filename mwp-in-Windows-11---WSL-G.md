@@ -131,3 +131,7 @@ Finally, in mwp, set the serial device to `udp://172.23.128.1:17071` (where 1707
 ### Terrain / elevation analysis
 
 ![Terrain](images/win11-b.png)
+
+### Blackbox replay
+
+![BBL](images/win11-b.png)
