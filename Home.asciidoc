@@ -11,6 +11,7 @@ If you really want to run mwp on Windows, you have the following options:
 * https://www.cygwin.com[Cygwin] (preferred). https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin[mwp instructions]
 * Within a virtual machine (Linux / FreeBSD guest OS)
 * For Windows 10 users, it is also possible to https://github.com/stronnag/mwptools/wiki/mwp-in-WSL[install and run mwp with WSL]
+* For Windows 11, you can https://github.com/stronnag/mwptools/wiki/mwp-in-Windows-11---WSL-G[install and run mwp in WSL-g]. This is by far the best Windows  option, as it provides almost the same user-experience as Linux or FreeBSD.
 
 ## Tutorial Videos
 
