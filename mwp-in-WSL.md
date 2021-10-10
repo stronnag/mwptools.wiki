@@ -3,7 +3,9 @@
 As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52)), here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can.
 
 **NOTE** This article refers to Win10/WSL2. 
-mwp may also be installed in Win11/WSL-G. It works, sort of. With no serial port emulation / pass-through it's really not much use and Cygwin is still a better bet, alas. Verdict: somewhat disappointing.
+mwp may also be installed in [Win11/WSL-G](https://github.com/stronnag/mwptools/wiki/mwp-in-Windows-11---WSL-G). 
+
+* Win11/WSL-g is a much better solution, if you can meet the Win11 hardware requirements. Pretty much everything works in Win11/WSL-g without the limitations listed below.
 
 # Environment
 
@@ -116,13 +118,13 @@ The screenshot shows it replaying a blackbox log.
 
 * Bugs in WSL/Ubuntu (that are not in native Ubuntu), causing frequent crashes, essentially unusable.
 * Interaction with the UI sucks, in particular resizing dock panels is a bit 'hit and miss'
-* Auto-detection of serial devices is unlikely to work; in WSL2 even using a serial port may not be possible.
+* Auto-detection of serial devices is unlikely to work; in WSL2 even using a serial port may not be possible. See the [mwp Win11/WSL-g installation article](https://github.com/stronnag/mwptools/wiki/mwp-in-Windows-11---WSL-G) for the `ser2udp` workaround. This should work in Win10 as well. 
 * If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- it works (sort of).
 
 # Summary
 
 * Compared to native Linux (or even a Linux guest VM in a Windows host or Cygwin), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc.
 * Ultimately, interesting experiment, but **not usable** for anything serious; if anything, WSL1 worked better than WSL2.
-* [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a far better solution for running mwp in Windows.
-* Maybe the anticipated WSLg will be better .... 
+* [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a far better solution for running mwp in Windows 10.
+* Maybe the anticipated WSL-g will be better ....  yes it is!!
 
