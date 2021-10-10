@@ -83,9 +83,13 @@ On the **Linux/WSL side**:
 On the Windows side:
 
 * Use the Windows firewall settings to allow `ser2udp.exe` to accept UDP traffic.
-* Run `ser2udp.exe COMx` where COMx is your serial port. By default this listens on UDP port 17071, you can change this by supplying a second parameter, e.g., to use port 34567
+* Run `ser2udp.exe` ; it will autodetect your serial port. By default this listens on UDP port 17071, you can change this by supplying a second parameter, e.g., to use port 34567. In this case, either define the serial port or use `auto` (auto-detect).
   ```
-  ser2udp.exe COM3 :34567
+  > ser2udp.exe auto :34567
+  ## or just let ser2udp autodetect
+  > ser2udp.exe
+  External address: fe80::1439:d6de:efcb:97e1%7
+  External address: 172.29.32.1
   ```
   The colon is required.
 * `ser2udp` will survive removal of USB devices and attempt to re-connect (e.g. if the FC is rebooted).
@@ -97,7 +101,6 @@ On the Windows side:
 
   ```
   Windows IP Configuration
-
 
   Ethernet adapter Ethernet Instance 0:
 
@@ -116,9 +119,11 @@ On the Windows side:
    Default Gateway . . . . . . . . . :
   ```
 
-So the address I need to use on the Linux side is `172.23.128.1`
+So the address needed on the Linux side is `172.23.128.1`.
 
-Finally, in mwp, set the serial device to `udp://172.23.128.1:17071` (where 17071 is the port used by `ser2udp.exe`). Now mwp should communicate with the FC via the Windows COM port.
+`ser2udp` will tell you this, so you don't need to mess around with `ipconfig`. It is probably necessary to have started the WSLg Linux layer before you run `ser2udp`.
+
+Finally, in mwp, set the serial device to `udp://a.b.c.d:17071` (where a.b.c.d is the WSL vEthernet address and 17071 is the port used by `ser2udp.exe`). Now mwp should communicate with the FC via the Windows COM port.
 
 # Summary
 
