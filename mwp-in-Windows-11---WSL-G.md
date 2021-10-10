@@ -125,6 +125,24 @@ So the address needed on the Linux side is `172.23.128.1`.
 
 Finally, in mwp, set the serial device to `udp://a.b.c.d:17071` (where a.b.c.d is the WSL vEthernet address and 17071 is the port used by `ser2udp.exe`). Now mwp should communicate with the FC via the Windows COM port.
 
+### Example
+
+```
+PS C:\Users\win11> .\ser2udp.exe -verbose 1
+External address: fe80::68:186f:f6a4:af3c
+External address: 172.24.128.1
+2021/10/10 20:39:54 Listening on :17071
+2021/10/10 20:39:54 Opened COM4
+2021/10/10 20:41:33 Closed serial
+2021/10/10 20:42:01 Opened COM3
+```
+
+* `-verbose 1` causes the serial detection be shown
+* First FC device uses 'COM4'
+* FC disconnection is detected
+* A different FC is detected on `COM3`
+* The FC serial (USB) device may be accessed in WSLg/Linux using `udp://172.24.128.1:17071` (IPv4) or `udp://[fe80::68:186f:f6a4:af3c]:17071` (IPv6).
+
 # Summary
 
 * Better than the prior WSL instances, pity about the lack of support for serial ports (still).
