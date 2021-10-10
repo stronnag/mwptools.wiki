@@ -143,6 +143,25 @@ External address: 172.24.128.1
 * A different FC is detected on `COM3`
 * The FC serial (USB) device may be accessed in WSLg/Linux using `udp://172.24.128.1:17071` (IPv4) or `udp://[fe80::68:186f:f6a4:af3c]:17071` (IPv6).
 
+## Automating it
+
+Seems we don't need all that nonsense. We can run `ser2udp.exe` on the Windows side without having started WSL, and when we do, we can determine the WSL address automatically as it's the Linux default gateway. So create a little Linux script like:
+
+```
+#!/bin/bash
+
+# The WSL is also the default gateway
+# Assumes you're running `ser2udp` on the Windows side.
+WSLIP=$(ip route show 0.0.0.0/0  | cut -d\  -f3)
+exec mwp -d udp://${WSLIP}:17071 $@
+```
+
+save it as `~/run-mwp-wsl.sh`, make it executable `chmod +x /run-mwp-wsl.sh`. Then you can run mwp with:
+```
+~/run-mwp-wsl.sh
+```
+And if `ser2udp.exe` is running on the Windows side, you'll have access to any plugged in FC.
+
 # Summary
 
 * Better than the prior WSL instances, pity about the lack of support for serial ports (still).
