@@ -97,70 +97,28 @@ On the Windows side:
 
 ## Using `ser2udp` in mwp
 
-* You need to know the IP address (or have a hostname for) the Windows WSL endpoint. For my VM, in Windows, `ipconfig` shows:
+* We need to know the IP address (or have a hostname for) the Windows WSL endpoint. Fortunately happens to be the Linux default gateway, so we can handle it fairly transparently.
 
-  ```
-  Windows IP Configuration
-
-  Ethernet adapter Ethernet Instance 0:
-
-   Connection-specific DNS Suffix  . : daria.co.uk
-   Link-local IPv6 Address . . . . . : fe80::9c90:ac85:9a24:4d7%7
-   IPv4 Address. . . . . . . . . . . : 172.31.0.211
-   Subnet Mask . . . . . . . . . . . : 255.255.255.0
-   Default Gateway . . . . . . . . . : 172.31.0.252
-
-  Ethernet adapter vEthernet (WSL):
-
-   Connection-specific DNS Suffix  . :
-   Link-local IPv6 Address . . . . . : fe80::408b:8018:7a91:d096%17
-   IPv4 Address. . . . . . . . . . . : 172.23.128.1
-   Subnet Mask . . . . . . . . . . . : 255.255.240.0
-   Default Gateway . . . . . . . . . :
-  ```
-
-So the address needed on the Linux side is `172.23.128.1`.
-
-`ser2udp` will tell you this, so you don't need to mess around with `ipconfig`. It is probably necessary to have started the WSLg Linux layer before you run `ser2udp`.
-
-Finally, in mwp, set the serial device to `udp://a.b.c.d:17071` (where a.b.c.d is the WSL vEthernet address and 17071 is the port used by `ser2udp.exe`). Now mwp should communicate with the FC via the Windows COM port.
-
-### Example
+It is easily automated by using the magic `__MWP_SERIAL_HOST` name in the serial device.
 
 ```
-PS C:\Users\win11> .\ser2udp.exe -verbose 1
-External address: fe80::68:186f:f6a4:af3c
-External address: 172.24.128.1
-2021/10/10 20:39:54 Listening on :17071
-2021/10/10 20:39:54 Opened COM4
-2021/10/10 20:41:33 Closed serial
-2021/10/10 20:42:01 Opened COM3
+mwp -d udp://__MWP_SERIAL_HOST:17071
+# recognised by other tools as well ...
+cliterm udp://__MWP_SERIAL_HOST:17071
 ```
 
-* `-verbose 1` causes the serial detection be shown
-* First FC device uses 'COM4'
-* FC disconnection is detected
-* A different FC is detected on `COM3`
-* The FC serial (USB) device may be accessed in WSLg/Linux using `udp://172.24.128.1:17071` (IPv4) or `udp://[fe80::68:186f:f6a4:af3c]:17071` (IPv6).
+`__MWP_SERIAL_HOST` is resolved as:
 
-## Automating it
+* If an enviroment variable `$MWP_SERIAL_HOST` exists, it is used; else
+* The default gateway (which on WSL in the Windows host IP) is used; else
+* It will fail, as the literal name is unlikely to exist as a resolvable host name (not even a RFC legal host name).
 
-Seems we don't need all that nonsense. We can run `ser2udp.exe` on the Windows side without having started WSL, and when we do, we can determine the WSL address automatically as it's the Linux default gateway. So create a little Linux script like:
+Thus:
 
-```
-#!/bin/bash
+* For WSL and `ser2udp`, in mwp preferences, set the serial device to `udp://__MWP_SERIAL_HOST:17071`
+* Or in the shell, for some other scenario, `export MWP_SERIAL_HOST=foobox.org` in the event that you have a valid use case
 
-# The WSL IP is also the default gateway
-# Assumes you're running `ser2udp` on the Windows side.
-WSLIP=$(ip route show 0.0.0.0/0  | cut -d\  -f3)
-exec mwp -d udp://${WSLIP}:17071 $@
-```
-
-save it as `~/run-mwp-wsl.sh`, make it executable `chmod +x /run-mwp-wsl.sh`. Then you can run mwp with:
-```
-~/run-mwp-wsl.sh
-```
-And if `ser2udp.exe` is running on the Windows side, you'll have access to any plugged in FC.
+ 
 
 # Summary
 
