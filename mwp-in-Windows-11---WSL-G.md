@@ -1,10 +1,12 @@
 # Intro
 
-As a result of user interest in running mwp on Windows 11 / WSL-G, here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can.
+As a result of user interest in running mwp on Windows 11 / WSL-G, here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can. 
+
+There is also an excellent [you-tube video tutorial](https://www.youtube.com/watch?v=VvnBzQR7aE8) from Marc Hoffmann (in English and German).
 
 # Environment
 
-Windows 11 VM hosted on Arch Linux.
+Tested with Windows 11 VM hosted on Arch Linux.
 
 # WSL Installation
 
@@ -129,7 +131,7 @@ Thus:
  
 # Summary
 
-* Better than the prior WSL instances, pity about the lack of support for serial ports (still).
+* Much, much better than the prior WSL instances, pity about the lack of support for serial ports (still). Overall, the seamless WSL-g experience is impressive.
 
 ### Connection via `ser2udp` bridge
 
