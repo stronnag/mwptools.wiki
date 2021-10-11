@@ -97,7 +97,7 @@ On the Windows side:
 
 ## Using `ser2udp` in mwp
 
-* We need to know the IP address (or have a hostname for) the Windows WSL endpoint. Fortunately happens to be the Linux default gateway, so we can handle it fairly transparently.
+* We need to know the IP address (or have a hostname for) the Windows WSL endpoint. Fortunately this happens to be the Linux default gateway, so we can handle it fairly transparently.
 
 It is easily automated by using the magic `__MWP_SERIAL_HOST` name in the serial device.
 
