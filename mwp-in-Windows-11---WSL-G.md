@@ -91,7 +91,8 @@ On the Windows side:
   External address: fe80::1439:d6de:efcb:97e1%7
   External address: 172.29.32.1
   ```
-  The colon is required.
+  The colon is required to define an alternative port.
+
 * `ser2udp` will survive removal of USB devices and attempt to re-connect (e.g. if the FC is rebooted).
 * You need to kill (^C) `ser2udp` when you're done with it
 
@@ -118,8 +119,14 @@ Thus:
 * For WSL and `ser2udp`, in mwp preferences, set the serial device to `udp://__MWP_SERIAL_HOST:17071`
 * Or in the shell, for some other scenario, `export MWP_SERIAL_HOST=foobox.org` in the event that you have a valid use case
 
- 
+# Other packages for additional functionality.
 
+* To replay blackbox logs, you need
+  * [inav blackbox tools](https://github.com/iNavFlight/blackbox-tools), mandatory
+  * [flightlog2x / bbl2kml](https://github.com/stronnag/bbl2kml) optional. Provides a much better blackbox replayer than the default shipped with mwp (and you can generate really pretty Google Earth files from blackbox / opentx / bulletgcss logs).
+* Terrain Analysis
+  * Gnuplot. Check the installer script that it's enabled.
+ 
 # Summary
 
 * Better than the prior WSL instances, pity about the lack of support for serial ports (still).
