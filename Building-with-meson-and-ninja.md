@@ -32,6 +32,8 @@ meson build --buildtype=release --strip [--prefix /usr]
 * For a user / non-system install, set `--prefix $HOME/.local`
   - This will install the binaries in `$HOME/.local/bin`, which should be added to `$PATH` as required. 
 
+Unless you need a multi-user setup, a local install is preferable, as you don't need `sudo` to install.
+
 ### Build and update
 
 ```
