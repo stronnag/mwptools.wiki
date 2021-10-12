@@ -1,6 +1,6 @@
 # Intro
 
-As a result of user interest in running mwp on Windows 11 / WSL-G, here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can. 
+As a result of user interest in running mwp on Windows 11 / WSL-G, here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can.
 
 There is also an excellent [you-tube video tutorial](https://www.youtube.com/watch?v=VvnBzQR7aE8) from Marc Hoffmann (in English and German).
 
@@ -29,16 +29,16 @@ sudo apt install git
 
 Note: `/etc/sudoers` (via `visudo`) was edited to allows the WSL user to run commands as root without asking for a password.
 
-Then it was just a case of cloning the mwp repository and following mwp's instructions (`mwptools/doc/ubuntu-deps.txt`), to install the dependencies, thusly:
+Then it was just a case of cloning the mwp repository and following mwp's instructions (`mwptools/docs/debian-ubuntu-dependencies.txt`), to install the dependencies, thusly:
 
 ```
-cp mwptools/doc/ubuntu-deps.txt /tmp/u.sh
+cp mwptools/docs/debian-ubuntu-dependencies.txt /tmp/u.sh
 chmod +x /tmp/u.sh
 # edit /tmp/u.sh for any optional items ...
 sudo /tmp/u.sh Y # 'Y' bypasses interactive query / responses
 ```
 
-Then build and install mwp and optionally the blackbox tools (as `mwptools/doc/ubuntu-deps.txt`). [Build documentation](https://github.com/stronnag/mwptools/wiki/Building-with-meson-and-ninja).
+Then build and install mwp and optionally the blackbox tools (as `mwptools/docs/debian-ubuntu-dependencies.txt`). [Build documentation](https://github.com/stronnag/mwptools/wiki/Building-with-meson-and-ninja).
 
 For the optimal blackbox replay, install the [flightlog2x](https://github.com/stronnag/bbl2kml) tools, either from the Github release or build from source in Linux/WSL.
 
@@ -122,7 +122,7 @@ Thus:
 * Or in the shell, for some other scenario, `export MWP_SERIAL_HOST=foobox.org` in the event that you have a valid use case
 
 ## Launch ser2udp and MWP in one go
-* Create a new `txt` file in the same folder where `ser2udp.exe` is located and copy the following lines into that file: 
+* Create a new `txt` file in the same folder where `ser2udp.exe` is located and copy the following lines into that file:
 ```
 @echo off
 echo Launching MWP Mission Planner
@@ -144,7 +144,7 @@ exit
   * [flightlog2x / bbl2kml](https://github.com/stronnag/bbl2kml) optional. Provides a much better blackbox replayer than the default shipped with mwp (and you can generate really pretty Google Earth files from blackbox / opentx / bulletgcss logs).
 * Terrain Analysis
   * Gnuplot. Check the installer script that it's enabled.
- 
+
 # Summary
 
 * Much, much better than the prior WSL instances, pity about the lack of support for serial ports (still). Overall, the seamless WSL-g experience is impressive.

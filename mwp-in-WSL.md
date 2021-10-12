@@ -2,8 +2,8 @@
 
 As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52)), here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can.
 
-**NOTE** This article refers to Win10/WSL2. 
-mwp may also be installed in [Win11/WSL-G](https://github.com/stronnag/mwptools/wiki/mwp-in-Windows-11---WSL-G). 
+**NOTE** This article refers to Win10/WSL2.
+mwp may also be installed in [Win11/WSL-G](https://github.com/stronnag/mwptools/wiki/mwp-in-Windows-11---WSL-G).
 
 * Win11/WSL-g is a much better solution, if you can meet the Win11 hardware requirements. Pretty much everything works in Win11/WSL-g without the limitations listed below.
 
@@ -17,7 +17,7 @@ The VM came with WSL / Ubuntu 18.04-2 already installed. The installation / invo
 
 ## Windows / WSL Pre-requisites
 
-As mwp requires a X server, it is necessary to install a Windows' X server. [MobaXterm](https://mobaxterm.mobatek.net/) or [Vcxsvr](https://sourceforge.net/projects/vcxsrv/). 
+As mwp requires a X server, it is necessary to install a Windows' X server. [MobaXterm](https://mobaxterm.mobatek.net/) or [Vcxsvr](https://sourceforge.net/projects/vcxsrv/).
 
 For this experiment:
 
@@ -36,7 +36,7 @@ sudo apt install mesa-utils
 ```
 
 (note: this may or may not be the best solution)
-  
+
 ## WSL / Linux pre-requisites
 
 In order to address some issues of WSL v. a native / VM Linux install, the following packages were installed in WSL/Linux:
@@ -51,21 +51,21 @@ sudo apt install libxml2-utils
 The Microsoft VM had `git` pre-installed in WSL, if this is not the case, then it will be necessary to install it.
 
 ```
-sudo apt install git 
+sudo apt install git
 ```
 
 Note: `/etc/sudoers` (via `visudo`) was edited to allows the WSL user to run commands as root without asking for a password.
 
-Then it was just a case of cloning the mwp repository and following mwp's instructions (`mwptools/doc/ubuntu-deps.txt`), to install the dependencies, thusly:
+Then it was just a case of cloning the mwp repository and following mwp's instructions (`mwptools/docs/debian-ubuntu-dependencies.txt`), to install the dependencies, thusly:
 
 ```
-cp mwptools/doc/ubuntu-deps.txt /tmp/u.sh
+cp mwptools/docs/debian-ubuntu-dependencies.txt /tmp/u.sh
 chmod +x /tmp/u.sh
 # edit /tmp/u.sh for any optional items ...
 sudo /tmp/u.sh Y # 'Y' bypasses interactive query / responses
 ```
 
-Then build and install mwp and optionally the blackbox tools (as `mwptools/doc/ubuntu-deps.txt`).
+Then build and install mwp and optionally the blackbox tools (as `mwptools/docs/debian-ubuntu-dependencies.txts.txt`).
 
 # Running mwp
 
@@ -103,10 +103,10 @@ It is probably also wise to remove the NetworkManager dependency:
 gsettings  set org.mwptools.planner ignore-nm  true
 ```
 
-Then you can run mwp. 
+Then you can run mwp.
 
 ```
-mwp 
+mwp
 ```
 
 The screenshot shows it replaying a blackbox log.
@@ -118,7 +118,7 @@ The screenshot shows it replaying a blackbox log.
 
 * Bugs in WSL/Ubuntu (that are not in native Ubuntu), causing frequent crashes, essentially unusable.
 * Interaction with the UI sucks, in particular resizing dock panels is a bit 'hit and miss'
-* Auto-detection of serial devices is unlikely to work; in WSL2 even using a serial port may not be possible. See the [mwp Win11/WSL-g installation article](https://github.com/stronnag/mwptools/wiki/mwp-in-Windows-11---WSL-G) for the `ser2udp` workaround. This should work in Win10 as well. 
+* Auto-detection of serial devices is unlikely to work; in WSL2 even using a serial port may not be possible. See the [mwp Win11/WSL-g installation article](https://github.com/stronnag/mwptools/wiki/mwp-in-Windows-11---WSL-G) for the `ser2udp` workaround. This should work in Win10 as well.
 * If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- it works (sort of).
 
 # Summary
@@ -127,4 +127,3 @@ The screenshot shows it replaying a blackbox log.
 * Ultimately, interesting experiment, but **not usable** for anything serious; if anything, WSL1 worked better than WSL2.
 * [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a far better solution for running mwp in Windows 10.
 * Maybe the anticipated WSL-g will be better ....  yes it is!!
-

@@ -4,7 +4,7 @@
 for instructions, see https://www.lifewire.com/install-ubuntu-linux-windows-10-steps-2202108
 
 recommend at least 15GB virtual harddisk size, for the rest, just use the defaults.
- 
+
 once you can log into Ubuntu, it's time to install mwptools
 
 
@@ -32,11 +32,11 @@ change into mwptools directory
 > cd mwptools/
 
 and run the script (this will take some time). Answer Y on all questions.
-> sudo bash docs/ubuntu-deps.txt
+> sudo bash docs/debian-ubuntu-dependencies.txt
 
 if you'd rather not have the interactive questions (post 2019-03-30)
 
-> sudo bash docs/ubuntu-deps.txt Y
+> sudo bash  Y docs/debian-ubuntu-dependencies.txt
 
 search for current version of libvala
 > apt search libvala.\*-dev
@@ -71,7 +71,7 @@ now, when opening mwp, it should allow you to connect using the cable as well.
 Using the bluetooth dongle, I didn't need to set any permissions. However, when directly connected using a USB cable, I first need to set permissions.
 
 Please note: in VirtualBox, it may be required to connect the bluetooth module (from the laptop) or the USB cable, to the virtual machine (Ubuntu) first (rather then to Windows), before you can connect any bluetooth / usb devices. Just find it in Devices menu (of VM VirtualBox), and enable it.
- 
+
 
 ### Blackbox logs
 when you want to review blackbox logs, the following steps are also required (from the terminal)
@@ -90,7 +90,6 @@ now, when opening mwp, the replay blackbox log and load blackbox log menu items 
 ###  Updating mwptools
 whenever a new version is available on github, updating mwp is as follows (from terminal)
 
-> cd ~/Projects/mwptools 
+> cd ~/Projects/mwptools
 
 > git pull && make && sudo make install
-

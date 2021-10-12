@@ -117,7 +117,7 @@ sudo ninja install
 | `src/samples/area-tool/mwp_area_icon.svg` | `$prefix/share/icons/hicolor/scalable/apps/` | Desktop icon |
 | `src/samples/area-tool/mwp-area-planner.desktop` | `$prefix/share/applications/` | Desktop launcher |
 | `docs/mwptools.pdf` | `$prefix/share/doc/mwp/` | (Obsolete) manual |
-| `docs/debian-deps.txt` | `$prefix/share/doc/mwp/` | Debian / Ubuntu dependencies |
+| `docs/debian-ubuntu-dependencies.txt` | `$prefix/share/doc/mwp/` | Debian / Ubuntu dependencies |
 | `docs/fedora.txt` | `$prefix/share/doc/mwp/` | Fedora dependencies |
 
 ### Troubleshooting and Hints
