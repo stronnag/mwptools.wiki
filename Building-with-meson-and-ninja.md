@@ -30,18 +30,20 @@ meson build --buildtype=release --strip [--prefix /usr]
 * For a Linux system wide install, set `--prefix /usr`
 * For FreeBSD (*BSD), don't set `--prefix` as the default (`/usr/local`) is suitable
 * For a user / non-system install, set `--prefix $HOME/.local`
-  - This will install the binaries in `$HOME/.local/bin`, which should be added to `$PATH` as required. 
+  - This will install the binaries in `$HOME/.local/bin`, which should be added to `$PATH` as required.
 
-Unless you need a multi-user setup, a local install is preferable, as you don't need `sudo` to install.
+Unless you need a multi-user setup, a local install is preferable, as you don't need `sudo` to install, and you'll not risk messing up build permissions.
 
 ### Build and update
 
 ```
 cd build
-ninja && sudo ninja install 
-# or for a local install (and cygwin)
-ninja && ninja install 
-``` 
+# for a local install (and cygwin)
+ninja install
+# for system install
+ninja && sudo ninja install
+```
+
 ### Legacy
 
 For now, the legacy `Makefiles` remain, and can be used similar to before, e.g. :
@@ -117,3 +119,21 @@ sudo ninja install
 | `docs/mwptools.pdf` | `$prefix/share/doc/mwp/` | (Obsolete) manual |
 | `docs/debian-deps.txt` | `$prefix/share/doc/mwp/` | Debian / Ubuntu dependencies |
 | `docs/fedora.txt` | `$prefix/share/doc/mwp/` | Fedora dependencies |
+
+### Troubleshooting and Hints
+
+#### Migrate from a system install to a user install
+
+```
+cd build
+sudo ninja uninstall
+meson --reconfigure --prefix=$HOME/.local
+ninja install
+```
+
+#### Fixing build permissions
+
+If you install to system locations, it is possible that `sudo ninja install` will write as `root` to some of the install files, and they become non-writable to the normal user.
+
+* In the `build` directory, run `sudo chown -R $USER .`
+* Consider migrating to a local install
