@@ -121,6 +121,22 @@ Thus:
 * For WSL and `ser2udp`, in mwp preferences, set the serial device to `udp://__MWP_SERIAL_HOST:17071`
 * Or in the shell, for some other scenario, `export MWP_SERIAL_HOST=foobox.org` in the event that you have a valid use case
 
+## Launch ser2udp and MWP in one go
+* Create a new `txt` file in the same folder where `ser2udp.exe` is located and copy the following lines into that file: 
+```
+@echo off
+echo Launching MWP Mission Planner
+start wslg.exe -d Ubuntu mwp
+echo Waiting for WSL System to boot up
+timeout 5
+echo Launching Serial to UDP Tool
+start "Serial2UDP" cmd /c ser2udp.exe -verbose 1
+exit
+```
+* rename the file with any name and change the extension to `.cmd`
+* Create a shortcut anywhere on your PC or in `C:\Users\<username>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs` to pin it to your Start Menu
+* Replace the shortcut symbol with the MWP icon [from here](https://github.com/stronnag/mwptools/raw/master/src/common/mwp_icon.ico)
+
 # Other packages for additional functionality.
 
 * To replay blackbox logs, you need
