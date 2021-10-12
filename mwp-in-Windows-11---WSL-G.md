@@ -127,8 +127,6 @@ Thus:
 @echo off
 echo Launching MWP Mission Planner
 start wslg.exe -d Ubuntu mwp
-echo Waiting for WSL System to boot up
-timeout 5
 echo Launching Serial to UDP Tool
 start "Serial2UDP" cmd /c ser2udp.exe -verbose 1
 exit
