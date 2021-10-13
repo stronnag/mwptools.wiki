@@ -48,6 +48,11 @@ There is no longer any need to mess around the `DISPLAY` or `udev` settings. No 
 
 ## One off changes
 
+* WSL installs a very cut down icon theme that does not provide the all the system / standard icons used by mwp. Fix this by:
+  ```
+  sudo apt install adwaita-icon-theme-full
+  ```
+
 * If you wish to replay blackbox logs, it is necessary to have an IPv6 definition of `localhost`; WSL's `/etc/hosts` does not provide this:
 
   ```
