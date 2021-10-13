@@ -55,6 +55,7 @@ There is no longer any need to mess around the `DISPLAY` or `udev` settings. No 
   ::1   localhost ip6-localhost ip6-loopback
   ```
 
+* Then tell WSL not to break your `hosts` file again
 * Due font differences, it is may be necessary to reduce the font scaling in the mwp 'Flight View' docklet.
 
   ```
@@ -137,6 +138,10 @@ exit
 * Create a shortcut anywhere on your PC or in `C:\Users\<username>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs` to pin it to your Start Menu
 * Replace the shortcut symbol with the MWP icon [from here](https://github.com/stronnag/mwptools/raw/master/src/common/mwp_icon.ico)
 
+### BATch file considerations
+
+* The `timeout` value may need changing (or not be needed at all). YMMV.
+* Consider adding the `/min' to `cmd` to minimise the `ser2udp` window on startup.
 # Other packages for additional functionality.
 
 * To replay blackbox logs, you need
