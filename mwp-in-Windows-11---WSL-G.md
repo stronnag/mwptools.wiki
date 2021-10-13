@@ -167,7 +167,7 @@ exit
 ### Connection via `ser2udp` bridge
 
 ![Connected](images/win11-a.png)
-Note: Older version of `ser2udp` that defaulted to port 7071.
+Dark theme, [correct system icons installed](#one-off-changes), connected to FC via `ser2udp`.
 
 ### Terrain / elevation analysis
 
