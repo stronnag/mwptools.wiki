@@ -16,7 +16,7 @@ Tested with Windows 11 VM hosted on Arch Linux.
 ## Windows / WSL Pre-requisites
 
 None other than the serial port issue, Wayland (GUI) and sound just work.
-The serial port problem can be mitigated by a "serial to IP" solution; mwptools provides [`ser2udp`](#serial_devices) for this purpose.
+The serial port problem can be mitigated by a "serial to IP" solution; mwptools provides [`ser2udp`](#serial-devices) for this purpose.
 
 # mwp Installation
 
