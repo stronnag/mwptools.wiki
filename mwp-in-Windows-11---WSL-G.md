@@ -151,7 +151,7 @@ exit
 ### BATch file considerations
 
 * The `timeout` value may need changing (or not be needed at all). YMMV.
-* Consider adding the `/min' to `cmd` to minimise the `ser2udp` window on startup.
+* Consider adding the `/min` to `cmd` to minimise the `ser2udp` window on startup.
 # Other packages for additional functionality.
 
 * To replay blackbox logs, you need
