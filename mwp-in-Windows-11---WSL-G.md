@@ -61,6 +61,11 @@ There is no longer any need to mess around the `DISPLAY` or `udev` settings. No 
   ```
 
 * Then tell WSL not to break your `hosts` file again
+  ```
+  ### Add the following entry to /etc/wsl.conf:
+  [network]
+  generateHosts = false
+  ```
 * Due font differences, it is may be necessary to reduce the font scaling in the mwp 'Flight View' docklet.
 
   ```
