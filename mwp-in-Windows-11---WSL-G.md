@@ -20,14 +20,25 @@ The serial port problem can be mitigated by a "serial to IP" solution; mwptools 
 
 # mwp Installation
 
-Install the [current release from github](https://github.com/stronnag/mwptools/releases/latest).
+Use one of the following:
+## (a) Install the [current release from github](https://github.com/stronnag/mwptools/releases/latest).
 
 * Down load the `.deb` file
 * `cd ` to where ever you saved the `.deb` file 
 * In the wsl terminal
   ```sudo apt install mwptools_0.0.0-1_amd64.deb```
 
-Otherwise, build and install from source:
+## Build and install from source:
+
+### (b) Unified first-time build script
+
+For the inital install, there is a unified / simplified install / build / install script: [Instructions](https://github.com/stronnag/mwptools/wiki/Building-with-meson-and-ninja/_edit#easy-first-time-install-on-debian-and-ubuntu)
+
+This install mwptools and blackbox-tools-inav to `$HOME/.local/bin`.
+
+### (c) Tradition build process
+
+If you want more control over build options.
 
 If `git` is not pre-installed in WSL, then it will be necessary to install it.
 
