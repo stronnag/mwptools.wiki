@@ -20,11 +20,12 @@ The serial port problem can be mitigated by a "serial to IP" solution; mwptools 
 
 # mwp Installation
 
-In theory, you can install the [current release from github](https://github.com/stronnag/mwptools/releases/latest).
+Install the [current release from github](https://github.com/stronnag/mwptools/releases/latest).
 
 * Down load the `.deb` file
 * `cd ` to where ever you saved the `.deb` file 
-* In the wsl terminal `sudo apt install mwptools_0.0.0-1_amd64.deb`
+* In the wsl terminal
+  ```sudo apt install mwptools_0.0.0-1_amd64.deb```
 
 Otherwise, build and install from source:
 
