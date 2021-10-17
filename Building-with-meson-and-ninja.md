@@ -137,3 +137,13 @@ If you install to system locations, it is possible that `sudo ninja install` wil
 
 * In the `build` directory, run `sudo chown -R $USER .`
 * Consider migrating to a local install
+
+### Easy first-time install on Debian and Ubuntu
+
+* Download the [first time build script](https://raw.githubusercontent.com/stronnag/mwptools/master/docs/deb-install.sh)
+* Make it executable `chmod +x deb-install.sh`
+* Run it `./deb-install.sh Y`
+* Note that the script may ask for a password to install system packages
+* The resulting executables are in `~/.local/bin`. Ensure this exists on `$PATH`
+
+
