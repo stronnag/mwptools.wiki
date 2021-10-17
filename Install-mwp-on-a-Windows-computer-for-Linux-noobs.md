@@ -7,6 +7,7 @@ recommend at least 15GB virtual harddisk size, for the rest, just use the defaul
 
 once you can log into Ubuntu, it's time to install mwptools
 
+**Note: The rest of this contributed article is now obsolete. Once you've installed VirtualBox, please follow the [mwp build instructions](https://github.com/stronnag/mwptools/wiki/Building-with-meson-and-ninja)** 
 
 ### Install mwptools
 see also https://vimeo.com/256052320
