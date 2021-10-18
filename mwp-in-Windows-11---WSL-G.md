@@ -32,7 +32,7 @@ Use one of the following:
 
 ### (b) Unified first-time build script
 
-For the inital install, there is a unified / simplified install / build / install script: [Instructions](https://github.com/stronnag/mwptools/wiki/Building-with-meson-and-ninja/_edit#easy-first-time-install-on-debian-and-ubuntu)
+For the inital install, there is a unified / simplified install / build / install script: [Instructions](https://github.com/stronnag/mwptools/wiki/Building-with-meson-and-ninja/#easy-first-time-install-on-debian-and-ubuntu)
 
 This install mwptools and blackbox-tools-inav to `$HOME/.local/bin`.
 
