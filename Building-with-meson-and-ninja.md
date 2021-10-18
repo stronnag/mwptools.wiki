@@ -46,13 +46,13 @@ ninja && sudo ninja install
 
 ### Legacy
 
-For now, the legacy `Makefiles` remain, and can be used similar to before, e.g. :
+For now, some of the legacy `Makefiles` remain, and can be used similar to before, e.g. :
 
 ```
-cd mwptools/src
+cd mwptools/src/mwp
 make && sudo make install
 ```
-At some stage, at least the top level Makefile will be removed.
+At some stage, more of the Makefiles will be removed.
 
 ## Files built / installed
 
@@ -145,5 +145,6 @@ If you install to system locations, it is possible that `sudo ninja install` wil
 * Run it `./deb-install.sh Y`
 * Note that the script may ask for a password to install system packages
 * The resulting executables are in `~/.local/bin`. Ensure this exists on `$PATH`
+* If you're using an old OS (e.g. Debian 10), you may also need `export XDG_DATA_DIRS=/usr/share:$HOME/.local/share`
 
 
