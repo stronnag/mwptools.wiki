@@ -13,8 +13,11 @@ For MWP to receive the S-port telemetry, you will first need S-port telemetry wo
 On the laptop, we'll need to setup MWP [https://github.com/stronnag/mwptools](https://github.com/stronnag/mwptools)
 
 ### For Windows users:
-Please be aware that MWP is a Linux program. It won't run directly on Windows. 
-You will have to get Linux running on your computer first. 
+Please be aware that MWP is a Linux program. It won't run directly on Windows.
+
+** Since this article was contributed, it is simple to install mwp in Windows 11 / WSLG ** [Documentation](mwp-in-Windows-11---WSL-G)
+
+Otherwise, you will have to get Linux running on your computer first.
 To install Ubuntu (a Linux variant), and install MWP, please see:
 https://github.com/stronnag/mwptools/wiki/Install-mwp-on-a-Windows-computer-for-Linux-noobs
 
@@ -80,7 +83,7 @@ also enable CR+LF
 
 On the HC-06 you don't need to do anything special for it to be in configuration mode.
 
-Just make sure the HC-06 is not connected to any other bluetooth device when trying to configure. 
+Just make sure the HC-06 is not connected to any other bluetooth device when trying to configure.
 The red led has to blink (it stops blinking if it is connected via bluetooth)
 
 To test if we are talking, open the com port in putty at 9600 baud, 8N1, CR+LF
@@ -109,7 +112,7 @@ if that doesn't work, try AT+BAUD7
 
 (this is because different software versions exist... hopefully one of them should work.
 
-If you get an OK, it will switch to 57600. 
+If you get an OK, it will switch to 57600.
 
 To be able to talk to it again, you need to switch Putty to 57600 as well...
 
@@ -144,7 +147,7 @@ However, this way, it would only work with the R9M module, and not when using th
 https://github.com/stronnag/mwptools/wiki/Install-mwp-on-a-Windows-computer-for-Linux-noobs
 
 ### starting MWP in S-port mode
-https://github.com/stronnag/mwptools/wiki/Using-the-smartport-telemetry-with-MWP 
+https://github.com/stronnag/mwptools/wiki/Using-the-smartport-telemetry-with-MWP
 
 You will need to start the MWP program from the terminal window.
 
@@ -154,5 +157,4 @@ replace the MAC code (00:21....) with the code of your bluetooth adapter.
 After you bound it to Linux, you can find the code in the connect window on the top right of MWP (where it says 'SMARTPORT'), when you try to connect it directly....
 Please be aware, it will not work if you connect directly to the BT adapter
 You have to select SMARTPORT, and then press connect.'
-Make sure your Radio is powered, and also the plane is powered, and sending telemetry. 
-
+Make sure your Radio is powered, and also the plane is powered, and sending telemetry.

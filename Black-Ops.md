@@ -1,7 +1,7 @@
 **mwp** povides a pseudo-map proxy that just gives you a black map. This may be useful for a number of use-cases:
 
 * privacy
-* generral obstinacy
+* general obstinacy
 * clarity of display
 
 This proxy is not build by default, it is necessary to build, install and configure the proxy manually.
@@ -13,8 +13,8 @@ make bproxy
 sudo cp broxy /usr/local/bin
 # or
 sudo cp broxy /usr/bin
-# or, if ~/bin is on $PATH
-cp bproxy ~/bin/
+# or, if ~/.local/bin is on $PATH
+cp bproxy ~/.local/bin/
 ```
 
 That was the easy bit! Now it is necessary to tell **mwp** where to find the proxy. This involves a setting and a configuration file.
@@ -72,5 +72,3 @@ So a minimal `~/.config/mwp/sources.json` looks like:
 On starting **mwp** you should see a new map option "Black Tiles".
 
 ![Black Map](images/black.png)
-
-

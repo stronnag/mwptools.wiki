@@ -37,21 +37,9 @@ sudo pkg install mosquitto
 
 ```
 
-if you have both `paho-mqtt` and `mosquitto` installed, then `paho-mqtt` is preferred, however the library may be forced by setting the make `MQTTLIB` variable, either on the make command line or in `local.mk`.
-```
-MQTTLIB=mosquitto
-#or
-MQTTLIB=paho
-```
+If you have both `paho-mqtt` and `mosquitto` installed, then `paho-mqtt` is preferred.
 
-Then
-```
-cd mwptools
-git pull
-make && sudo make install
-```
-
-Once built with a MQTT library, you can use an MQTT URL as a device name, for example for the demo that runs every other hour (00:00, 02:00 .. 22:00) UTC on `broker.emqx.io` with topic `org/mwptools/mqtt/otxplayer`, the mqtt URI for mwp would be:
+Once mwp is built with a MQTT library, you can use an MQTT URL as a device name, for example for the demo that runs every other hour (00:00, 02:00 .. 22:00) UTC on `broker.emqx.io` with topic `org/mwptools/mqtt/otxplayer`, the mqtt URI for mwp would be:
 ```
 mqtt://broker.emqx.io/org/mwptools/mqtt/otxplayer
 ```

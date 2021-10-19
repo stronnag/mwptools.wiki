@@ -34,6 +34,8 @@ meson build --buildtype=release --strip [--prefix /usr]
 
 Unless you need a multi-user setup, a local install is preferable, as you don't need `sudo` to install, and you'll not risk messing up build permissions.
 
+* If you're using a really old OS (e.g. Debian 10), you may also need `export XDG_DATA_DIRS=/usr/share:$HOME/.local/share` for a local install.
+
 ### Build and update
 
 ```
@@ -146,5 +148,3 @@ If you install to system locations, it is possible that `sudo ninja install` wil
 * Note that the script may ask for a password to install system packages
 * The resulting executables are in `~/.local/bin`. Ensure this exists on `$PATH`
 * If you're using an old OS (e.g. Debian 10), you may also need `export XDG_DATA_DIRS=/usr/share:$HOME/.local/share`
-
-
