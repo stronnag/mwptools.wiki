@@ -4,13 +4,13 @@ The **mwptools** suite is built using the [meson](https://mesonbuild.com/SimpleS
 
 Prior to late May 2021, the build system used a convoluted `Makefile`.
 
-For Debian and derivatives (Ubuntu, WSL etc.) there is a simple ["one stop" installation script](#easy-first-time-install-on-debian-and-ubuntu), as well as an x86_64 "Release" .deb archive.
+For Debian and derivatives (Ubuntu, WSL etc.) there is a simple ["one stop" installation script](#easy-first-time-install-on-debian-and-ubuntu), as well as a x86_64 "Release" .deb archive.
 
 For Arch Linux, you can install using the AUR package `mwptools-git`
 
 ## Rationale
 
-In it's early days, `make` was a suitable build tool. As **mwptools** has gained in features and functionality, this has become un-maintainable.
+In its early days, `make` was a suitable build tool. As **mwptools** has gained in features and functionality, this has become un-maintainable.
 The migration to `meson` and `ninja` solves this problem and allows the project structure to be rationalised.
 
 ## Usage
