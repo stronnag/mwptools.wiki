@@ -31,10 +31,10 @@ Set up the `meson` build system from the top level:
 ```
 meson build --buildtype=release --strip [--prefix /usr]
 ```
-* For a Linux system wide install, set `--prefix /usr`
-* For FreeBSD (*BSD), don't set `--prefix` as the default (`/usr/local`) is suitable
 * For a user / non-system install, set `--prefix $HOME/.local`
   - This will install the binaries in `$HOME/.local/bin`, which should be added to `$PATH` as required.
+* For a Linux system wide install, set `--prefix /usr`
+* For FreeBSD (*BSD), don't set `--prefix` as the default (`/usr/local`) is suitable
 
 Unless you need a multi-user setup, a local install is preferable, as you don't need `sudo` to install, and you'll not risk messing up build permissions.
 
