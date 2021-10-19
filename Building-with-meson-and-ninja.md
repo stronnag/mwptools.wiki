@@ -151,5 +151,5 @@ If you install to system locations, it is possible that `sudo ninja install` wil
 * Run it `./deb-install.sh Y`
 * Note that the script may ask for a password to install system packages
 * The resulting executables are in `~/.local/bin`. Ensure this exists on `$PATH`
-* If you're using an old OS (e.g. Debian 10) and you get messages like `Removing /home/$USER/.config/mwp/.layout.xml 0` and `Failed to save layout, remains in /tmp/.mwp.xxxxxx.xml` you may also need `export XDG_DATA_DIRS=/usr/share:$HOME/.local/share`; however this should no longer happen.
+* If you're using an old (unsupported) OS (e.g. Debian 10) and you get messages like `Removing /home/$USER/.config/mwp/.layout.xml 0` and `Failed to save layout, remains in /tmp/.mwp.xxxxxx.xml` you may also need `export XDG_DATA_DIRS=/usr/share:$HOME/.local/share`; however this should no longer happen.
  
