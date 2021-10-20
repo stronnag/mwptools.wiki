@@ -3,3 +3,5 @@ Since mwptools 4.288.519 of 2021-10-16, it is possible to replay Ardupilot logs 
 * It is necesasry to install an Ardupilot tool to decode the logs [mavlogdump.py](https://github.com/ArduPilot/pymavlink).
 
 As the author does not have any (useful) AP logs, contributions are welcome.
+
+![Menu](images/mwp-aplog.png)
