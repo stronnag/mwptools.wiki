@@ -73,14 +73,15 @@ There is no longer any need to mess around the `DISPLAY` or `udev` settings. No 
   sudo apt install adwaita-icon-theme-full
   ```
 
-* If you wish to replay blackbox logs, it is necessary to have an IPv6 definition of `localhost`; WSL's `/etc/hosts` does not provide this:
+* If you wish to replay blackbox / OTX / BulletGCSS logs, it is necessary to have an IPv6 definition of `localhost`; WSL's `/etc/hosts` does not provide this:
 
   ```
   # updated in /etc/hosts for ipv6
   ::1   localhost ip6-localhost ip6-loopback
   ```
+  Note: This is caused by an unnecessary assumption in [flightlog2x](https://github.com/stronnag/bbl2kml)'s `fl2ltm` which will be corrected in a future [flightlog2x](https://github.com/stronnag/bbl2kml) release (> 0.11.0)
 
-* Then tell WSL not to break your `hosts` file again
+* Then tell WSL to please not break your `hosts` file again
   ```
   ### Add the following entry to /etc/wsl.conf:
   [network]
@@ -127,11 +128,12 @@ On the Windows side:
   The colon is required to define an alternative port.
 
 * `ser2udp` will survive removal of USB devices and attempt to re-connect (e.g. if the FC is rebooted).
-* You need to kill (^C) `ser2udp` when you're done with it
+* `ser2udp` will only attempt to acquire STM32 USB devices (0483:5740 vid:pid)
+* You need to terminate `ser2udp` when you're done with it (e.g. to use the inav configurator in Windows).
 
 ## Using `ser2udp` in mwp
 
-* We need to know the IP address (or have a hostname for) the Windows WSL endpoint. Fortunately this happens to be the Linux default gateway, so we can handle it fairly transparently.
+* We need to know the IP address (or have a hostname for) the Windows WSL endpoint. Fortunately this happens to be Linux's default gateway, so we can handle it fairly transparently.
 
 It is easily automated by using the magic `__MWP_SERIAL_HOST` name in the serial device.
 
@@ -172,11 +174,12 @@ exit
 
 * The `timeout` value may need changing (or not be needed at all). YMMV.
 * Consider adding the `/min` to `cmd` to minimise the `ser2udp` window on startup.
+
 # Other packages for additional functionality.
 
 * To replay blackbox logs, you need
   * [inav blackbox tools](https://github.com/iNavFlight/blackbox-tools), mandatory
-  * [flightlog2x / bbl2kml](https://github.com/stronnag/bbl2kml) optional. Provides a much better blackbox replayer than the default shipped with mwp (and you can generate really pretty Google Earth files from blackbox / opentx / bulletgcss logs).
+  * [flightlog2x / bbl2kml](https://github.com/stronnag/bbl2kml). Provides a much better blackbox replayer than the default shipped with mwp (and you can generate really pretty Google Earth files from blackbox / opentx / bulletgcss logs).
 * Terrain Analysis
   * Gnuplot. Check the installer script that it's enabled.
 
