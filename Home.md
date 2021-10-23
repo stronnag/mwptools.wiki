@@ -13,7 +13,7 @@ mwp can also be used on MS Windows. To run mwp on Windows, you have the followin
 
 There are a number of tutorial videos on mwp and its usage:
 
-* [Installation Guide](https://vimeo.com/256052320). Somewhat obsolete, use in conjunction with the wiki [Installation Guide](Building-with-meson-and-ninja).
+* [Installation Video](https://vimeo.com/256052320). Somewhat obsolete, use in conjunction with the wiki [Installation Guide](Building-with-meson-and-ninja).
 
 The following video guides may also help. They are quite old but should be reasonably accurate.
 
