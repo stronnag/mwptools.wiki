@@ -1,5 +1,7 @@
 ## This will install mwptools on Ubuntu (a Linux variant) in a virtual machine using VM VirtualBox on a windows computer. All is freeware or open source software.
 
+**Note: This contributed guide is outdated. In addition, there are credible reports of VirtualBox not providing sufficiently robust OpenGL to support the mapping library used by mwp. This may result in blank or corrupted maps, or mwp crashes.** 
+
 ### freshly install Ubuntu on VM virtualBox
 for instructions, see https://www.lifewire.com/install-ubuntu-linux-windows-10-steps-2202108
 
