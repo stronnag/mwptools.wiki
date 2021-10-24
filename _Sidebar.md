@@ -1,6 +1,7 @@
 * Home
   - [[mwp Build and Installation|Building-with-meson-and-ninja]]
   - [[mwp in Windows 11 / WSL-G|mwp-in-Windows-11---WSL-G]]
+  - [[mwp Radar View|mwp-Radar-View]]
   - [[inav 4 Fly By Home waypoints|Fly-By-Home-waypoints-(inav-4-new-feature)]]
   - [[Replaying Ardupliot logs in mwp|Replaying-Ardupilot-logs]]
   - [[inav 3.0 new WP features support|Support-for-inav-3.0-WP-features]]
@@ -21,7 +22,6 @@
   - [[mwp DBus API|mwp-Dbus-API]]
   - [[replay_bbox_ltm.rb additional-settings|https://github.com/stronnag/mwptools/wiki/replay_bbox_ltm.rb-additional-settings]]
   - [[Black Maps|Black-Ops]]
-  - [[mwp Radar View|mwp-Radar-View]]
   - [[Replaying OpenTX logs|Replaying-OpenTX-logs]]
   - [[inav Safe Home editor|mwp-safehomes-editor]]
   - [[BulletGCSS / MQTT telemetry|mqtt---bulletgcss-telemetry]]
