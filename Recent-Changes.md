@@ -6,7 +6,7 @@ As mwptools does not really make releases (though there is a somewhat current `.
 
 * Removal / replacement of obsolete tools (otxlog et al).
 
-`otxlog` has morphed into one of the [flightlog2x](https://github.com/stronnag/bbl2kml) tools (and btw this projects provides binary releases). As the command line options are different, the older stuff which was not maintained is removed.
+`otxlog` has morphed into one of the [flightlog2x](https://github.com/stronnag/bbl2kml) tools (this projects provides binary releases). As the command line options are different, the older stuff which was not maintained is removed.
 This now means there is a single, consistent maintained toolset that replays Blackbox, OpenTX, BulletGCSS and Ardupilot `.bin` logs in a coherent manner  (as well as doing other things like generating beautiful KMLs from logs, log2mission etc.).
 
 The replay menu option is enabled by having  [fl2ltm](https://github.com/stronnag/bbl2kml) somewhere on `$PATH`; `fl2ltm` will enable BBL, OTX, Bullet and Ardupilot logs . The older BBL script remains for now, but is not maintained and will be removed at some stage. 
