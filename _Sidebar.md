@@ -1,4 +1,5 @@
 * Home
+  - [[Recent Changes|Recent-Changes]]
   - [[mwp Build and Installation|Building-with-meson-and-ninja]]
   - [[mwp in Windows 11 / WSL-G|mwp-in-Windows-11---WSL-G]]
   - [[mwp Radar View|mwp-Radar-View]]
