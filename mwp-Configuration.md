@@ -53,39 +53,20 @@ So here the only current, valid options are  `--rings 50,20 -dont-maximise`
 
 `vol.css` contains alternate CSS themeing for the battery voltage dock item that may work better on dark desktop themes. An example file is provided as `mwp/vcol.css` which can be copied into `.config/mwp/`.
 
-## `places` / `places.json`
+## `places`
 
-The `places` file is a CSV file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude and Longitude separated by a `,`,`|` or TAB. Note that locations are not localised and must use `.` as decimal separator, even in locales where `,` is the customary decimal separator. The JSON alternative contains the same fields, and is only consulted if `places` does not exist.
+The `places` file is a delimted (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a `TAB`,`|`,`:` or `;`. Note that positions may be localised the file and must NOT use `.` as a field separator.
 
 Example `places`
 
 ```
-# mwp places name,lat,lon
-Beaulieu,50.8047104,-1.4942621
-Gansey,54.083160,-4.728112
-Ballakillowey,54.094777,-4.7323538
-Netley Marsh,50.9103894,-1.53434157
+# mwp places name,lat,lon [,zoom]
+Beaulieu|50.8047104|-1.4942621|18
+Ballakillowey:54.094777:-4.7323538
+Netley Marsh;50.9103894;-1.53434157
 ```
 
-and, for completeness, `places.json`
-
-```{
-"places" : [
-    {
-	"name": "Beaulieu",
-	"lat": 50.8047104,
-	"lon": -1.4942621
-    },
-    {
-	"name": "Gansey",
-	"lat": 54.083160,
-	"lon": -4.728112
-    },
-]
-}
-```
-
-The user is required to maintain these files manually if used.
+The user may maintain these files manually if used, or use the graphic editor.
 
 ## Dconf / gsettings
 
