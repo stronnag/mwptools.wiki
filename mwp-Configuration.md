@@ -55,7 +55,7 @@ So here the only current, valid options are  `--rings 50,20 -dont-maximise`
 
 ## `places`
 
-The `places` (`~/.config/mwp/places`) file is a delimted (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a `TAB`,`|`,`:` or `;`. Note that positions may be localised in the file and thus `.`  is not recognised as a field separator.
+The `places` (`~/.config/mwp/places`) file is a delimted (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a `TAB`,`|`,`:` or `;`. Note that positions may be localised in the file and thus `.` is no longer recognised as a field separator.
 
 Example `places`
 
