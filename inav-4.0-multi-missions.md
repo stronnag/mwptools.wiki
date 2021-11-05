@@ -54,7 +54,7 @@ This is all quite novel and has required some significant changes in mwp; don't 
 <?xml version="1.0" encoding="utf-8"?>
 <mission>
   <!--mw planner 0.01-->
-  <version value="2.3-pre8"></version>
+  <version value="42"></version>
   <mwp save-date="2021-11-05T21:49:08+0000" zoom="14" cx="-3.2627249" cy="54.5710168" generator="mwp (mwptools)"><details><distance units="m" value="3130"></distance></details></mwp>
   <missionitem no="1" action="WAYPOINT" lat="54.5722109" lon="-3.2869291" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
   <missionitem no="2" action="WAYPOINT" lat="54.5708178" lon="-3.2642698" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
