@@ -35,7 +35,7 @@ The file open dialog has a preview pane that displays the missions in a multi-mi
 
 ## Upload / Download Menu Options
 
-The menu options reflect the new capability to upload all or the active mission. The Store option may also change to this pattern in future.
+The menu options reflect the new capability to upload all or the active mission. The "Save to EEPROM" option may also change to this pattern in future.
 
 ![load_menu](images/mm_menus.png)
 
