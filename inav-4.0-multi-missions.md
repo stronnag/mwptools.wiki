@@ -33,6 +33,13 @@ The file open dialog has a preview pane that displays the missions in a multi-mi
 
 ![open_file](images/mm_open.png)
 
+## Upload / Download Menu Options
+
+The menu options reflect the new capability to upload all or the active mission. The Store option may also change to this pattern in future.
+
+![load_menu](images/mm_menus.png)
+
+
 ### Multi-Mission Manager
 
 The **Edit** menu has a **Multi Mission Manager** option. This allows the user to delete one or more missions from a multi-mission scenario.
