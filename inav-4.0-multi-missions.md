@@ -34,10 +34,12 @@ The file open dialog has a preview pane that displays the missions in a multi-mi
 
 ### Save As Mission file
 
-The file "Save as" dialog has an option to exclude specific segments from a multi-mission.
+The file "Save as" dialog has an option to exclude specific segments from a multi-mission (via the **Remove Segments from file** button in the following image).
 Note that "Save" will always save all mission segments.
 
 ![open_file](images/mm_saveas.png)
+
+In this case, only segment 1 of the multi-mission would be saved.
 
 ## Upload / Download Menu Options
 
