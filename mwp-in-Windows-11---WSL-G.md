@@ -24,7 +24,7 @@ Use one of the following:
 ## (a) Install the [current release from github](https://github.com/stronnag/mwptools/releases/latest).
 
 * Down load the `.deb` file
-* `cd ` to where ever you saved the `.deb` file 
+* `cd ` to where ever you saved the `.deb` file
 * In the wsl terminal
   ```sudo apt install mwptools_0.0.0-1_amd64.deb```
 
@@ -168,7 +168,7 @@ exit
 ```
 * rename the file with any name and change the extension to `.cmd`
 * Create a shortcut anywhere on your PC or in `C:\Users\<username>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs` to pin it to your Start Menu
-* Replace the shortcut symbol with the MWP icon [from here](https://github.com/stronnag/mwptools/raw/master/src/common/mwp_icon.ico)
+* Replace the shortcut symbol with the MWP icon [from here](images/mwp_icon.ico)
 
 ### BATch file considerations
 

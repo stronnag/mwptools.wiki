@@ -18,7 +18,6 @@ When a "multi-mission" set is uploaded to the FC, mwp will set the active FC mis
 
 Until further notice, multi-mission support is only in the development branch.
 
-
 ## mwp changes
 
 ### Top Bar
@@ -32,6 +31,13 @@ The top bar how includes an "Active Mission" item. This always has mission 1 (th
 The file open dialog has a preview pane that displays the missions in a multi-mission file. The user can select the mission to be the active mission.
 
 ![open_file](images/mm_open.png)
+
+### Save As Mission file
+
+The file "Save as" dialog has an option to exclude specific segments from a multi-mission.
+Note that "Save" will always save all mission segments.
+
+![open_file](images/mm_saveas.png)
 
 ## Upload / Download Menu Options
 
