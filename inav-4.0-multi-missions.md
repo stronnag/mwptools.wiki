@@ -85,3 +85,5 @@ This is all quite novel and has required some significant changes in mwp; don't 
   <missionitem no="1" action="WAYPOINT" lat="54.5714148" lon="-3.2501936" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="165"></missionitem>
 </mission>
 ```
+
+[Download sample mission](assets/sample-multi.mission)
