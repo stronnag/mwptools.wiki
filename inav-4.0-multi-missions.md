@@ -32,6 +32,12 @@ The file open dialog has a preview pane that displays the missions in a multi-mi
 
 ![open_file](images/mm_open.png)
 
+### Apppend Mission File
+
+It is now possible to append an existing mission file (which may hold multiple missions) into a multi-mission set. This uses save dialog as [Open Mission File](#open-mission-file).
+
+![append](images/mm_append.png)
+
 ### Save As Mission file
 
 The file "Save as" dialog has an option to exclude specific segments from a multi-mission (via the **Remove Segments from file** button in the following image).
