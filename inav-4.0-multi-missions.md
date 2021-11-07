@@ -8,7 +8,7 @@ The mission to be executed may be set when the mission set is uploaded, or selec
 
 ## mwp support
 
-The means by which this function is provided by the FC is quite ugly but expedient; it's hard to see how else it could have been implemented.
+The means by which this function is provided by the FC is quite ugly (for the planner) but expedient; it's hard to see how else it could have been implemented.
 
 In general and in summary, the functionality allows multiple missions to exist in a single "mission file" and either one or all of those mission can be uploaded to the FC.
 
