@@ -16,8 +16,6 @@ When a "multi-mission" set is downloaded from the FC, mwp will set the active mi
 
 When a "multi-mission" set is uploaded to the FC, mwp will set the active FC mission to its active mission.
 
-Until further notice, multi-mission support is only in the development branch.
-
 ## mwp changes
 
 ### Top Bar
