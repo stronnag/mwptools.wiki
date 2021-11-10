@@ -34,7 +34,7 @@ The file open dialog has a preview pane that displays the missions in a multi-mi
 
 ### Apppend Mission File
 
-It is now possible to append an existing mission file (which may hold multiple missions) into a multi-mission set. This uses save dialog as [Open Mission File](#open-mission-file).
+It is now possible to append an existing mission file (which may hold multiple missions) into a multi-mission set. This uses same dialog as [Open Mission File](#open-mission-file).
 
 ![append](images/mm_append.png)
 
@@ -73,7 +73,7 @@ mwp still supports prior FC firmware, including MW. It is a bug if this is not t
 
 ## Caveat
 
-This is all quite novel and has required some significant changes in mwp; don't be suprised if stuff breaks;
+This is all quite novel and has required some significant changes in mwp; homwever it appears quite stable.
 
 ## Example XML multi-mission file
 
