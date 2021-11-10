@@ -8,13 +8,15 @@ The mission to be executed may be set when the mission set is uploaded, or selec
 
 ## mwp support
 
-The means by which this function is provided by the FC is quite ugly (for the planner) but expedient; it's hard to see how else it could have been implemented.
+The means by which this function is provided by the FC is a little inconvenient (for the planner) but expedient; it's hard to see how else it could have been implemented.
 
 In general and in summary, the functionality allows multiple missions to exist in a single "mission file" and either one or all of those mission can be uploaded to the FC.
 
 When a "multi-mission" set is downloaded from the FC, mwp will set the active mission to that set as active in the FC.
 
 When a "multi-mission" set is uploaded to the FC, mwp will set the active FC mission to its active mission.
+
+mwp "multi-mission" is merged into the "master" source tree, and there is a [Experimental release](https://github.com/stronnag/mwptools/releases) `.deb` for Debian / Ubuntu et al.
 
 ## mwp changes
 
@@ -79,20 +81,19 @@ This is all quite novel and has required some significant changes in mwp; don't 
 <?xml version="1.0" encoding="utf-8"?>
 <mission>
   <!--mw planner 0.01-->
-  <version value="42"></version>
-  <mwp save-date="2021-11-05T21:49:08+0000" zoom="14" cx="-3.2627249" cy="54.5710168" generator="mwp (mwptools)"><details><distance units="m" value="3130"></distance></details></mwp>
+  <mwp save-date="2021-11-09T22:07:58+0000" zoom="14" cx="-3.2627249" cy="54.5710168" generator="mwp (mwptools)"></mwp>
   <missionitem no="1" action="WAYPOINT" lat="54.5722109" lon="-3.2869291" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
   <missionitem no="2" action="WAYPOINT" lat="54.5708178" lon="-3.2642698" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
   <missionitem no="3" action="WAYPOINT" lat="54.5698227" lon="-3.2385206" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="165"></missionitem>
-  <mwp save-date="2021-11-05T21:49:08+0000" zoom="15" cx="-3.2778311" cy="54.5568837" generator="mwp (mwptools)"><details><distance units="m" value="9029"></distance><nav-speed units="m/s" value="10"></nav-speed><fly-time units="s" value="929"></fly-time><loiter-time units="s" value="0"></loiter-time></details></mwp>
-  <missionitem no="1" action="WAYPOINT" lat="54.5599696" lon="-3.2958555" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
-  <missionitem no="2" action="WAYPOINT" lat="54.5537978" lon="-3.2958555" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
-  <missionitem no="3" action="WAYPOINT" lat="54.5547933" lon="-3.2864141" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
-  <missionitem no="4" action="WAYPOINT" lat="54.5597705" lon="-3.2695913" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
-  <missionitem no="5" action="WAYPOINT" lat="54.5552910" lon="-3.2598066" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
+  <mwp save-date="2021-11-09T22:07:58+0000" zoom="15" cx="-3.2778311" cy="54.5568716" generator="mwp (mwptools)"><details><distance units="m" value="9029"></distance><nav-speed units="m/s" value="10"></nav-speed><fly-time units="s" value="929"></fly-time><loiter-time units="s" value="0"></loiter-time></details></mwp>
+  <missionitem no="1" action="WAYPOINT" lat="54.5599696" lon="-3.2958555" alt="55" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
+  <missionitem no="2" action="WAYPOINT" lat="54.5537978" lon="-3.2958555" alt="-47" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
+  <missionitem no="3" action="WAYPOINT" lat="54.5547933" lon="-3.2864141" alt="57" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
+  <missionitem no="4" action="WAYPOINT" lat="54.5597705" lon="-3.2695913" alt="386" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
+  <missionitem no="5" action="WAYPOINT" lat="54.5552910" lon="-3.2598066" alt="322" parameter1="0" parameter2="0" parameter3="0" flag="0"></missionitem>
   <missionitem no="6" action="JUMP" lat="0.0000000" lon="0.0000000" alt="0" parameter1="1" parameter2="1" parameter3="0" flag="165"></missionitem>
-  <mwp save-date="2021-11-05T21:49:08+0000" zoom="20" cx="-3.2501936" cy="54.5714148" generator="mwp (mwptools)"><details><distance units="m" value="0"></distance></details></mwp>
-  <missionitem no="1" action="WAYPOINT" lat="54.5714148" lon="-3.2501936" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="165"></missionitem>
+  <mwp save-date="2021-11-09T22:07:58+0000" zoom="20" cx="-3.2501935" cy="54.5714393" generator="mwp (mwptools)"></mwp>
+  <missionitem no="1" action="WAYPOINT" lat="54.5714148" lon="-3.2501935" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="165"></missionitem>
 </mission>
 ```
 
