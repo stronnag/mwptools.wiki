@@ -8,13 +8,15 @@ The mission to be executed may be set when the mission set is uploaded, or selec
 
 ## mwp support
 
-The means by which this function is provided by the FC is quite ugly (for the planner) but expedient; it's hard to see how else it could have been implemented.
+The means by which this function is provided by the FC is a little inconvenient (for the planner) but expedient; it's hard to see how else it could have been implemented.
 
 In general and in summary, the functionality allows multiple missions to exist in a single "mission file" and either one or all of those mission can be uploaded to the FC.
 
 When a "multi-mission" set is downloaded from the FC, mwp will set the active mission to that set as active in the FC.
 
 When a "multi-mission" set is uploaded to the FC, mwp will set the active FC mission to its active mission.
+
+mwp "multi-mission" is merged into the "master" source tree, and there is a [Experimental release](https://github.com/stronnag/mwptools/releases) `.deb` for Debian / Ubuntu et al.
 
 ## mwp changes
 
@@ -32,7 +34,7 @@ The file open dialog has a preview pane that displays the missions in a multi-mi
 
 ### Apppend Mission File
 
-It is now possible to append an existing mission file (which may hold multiple missions) into a multi-mission set. This uses save dialog as [Open Mission File](#open-mission-file).
+It is now possible to append an existing mission file (which may hold multiple missions) into a multi-mission set. This uses same dialog as [Open Mission File](#open-mission-file).
 
 ![append](images/mm_append.png)
 
@@ -71,7 +73,7 @@ mwp still supports prior FC firmware, including MW. It is a bug if this is not t
 
 ## Caveat
 
-This is all quite novel and has required some significant changes in mwp; don't be suprised if stuff breaks;
+This is all quite novel and has required some significant changes in mwp; homwever it appears quite stable.
 
 ## Example XML multi-mission file
 
