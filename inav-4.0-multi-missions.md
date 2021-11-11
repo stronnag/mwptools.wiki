@@ -4,7 +4,7 @@
 
 In inav 4.0, the FC will support "multi-missions", that is allowing the user to upload and store multiple missions.
 
-The mission to be executed may be set when the mission set is uploaded, or selected by OSD command.
+The mission to be executed may be set when the mission set is uploaded, or selected by OSD command (or stick command).
 
 ## mwp support
 
