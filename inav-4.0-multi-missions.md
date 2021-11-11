@@ -71,9 +71,10 @@ inav 4.0 limits the total number of waypoints to 120 and the number of mission s
 
 mwp still supports prior FC firmware, including MW. It is a bug if this is not the case.
 
-## Caveat
+## Caveats
 
-This is all quite novel and has required some significant changes in mwp; homwever it appears quite stable.
+* This is all quite novel and has required some significant changes in mwp; however it appears quite stable.
+* Multi-mission files may be written in the (IMO) ugly / confusing style equired by the configurator if the environment variable CFG_UGLY_XML is set (to any value). See the [schema definition](https://github.com/iNavFlight/inav/tree/master/docs/development/wp_mission_schema) for details. mwp can read either style.
 
 ## Example XML multi-mission file
 
