@@ -3,6 +3,10 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
+### 2021-11-08
+
+* Supports inav 4.0 [multi-mission](https://github.com/stronnag/mwptools/wiki/inav-4.0-multi-mission)
+
 ### 2021-10-31
 
 * "Favourite" places editor : The places file is a delimited (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a TAB,|,: or ;. Note that positions may be localised the file and must NOT use . as a field separator.
