@@ -106,7 +106,7 @@ The `pci_bus` message is probably not relevant, the `cdc_acm ... failed` is both
 
 Fortunately, the user has the skill, experience and persistence to search for a solution. The first clue came from [this stack overflow post](https://unix.stackexchange.com/a/166601). It appears that the dysfunctional finger-print driver enables USB auto-suspend, and this upset communications with the flight controller. Disabling auto-suspend fixed the issue.
 
-After some further research, the user followed [another stock overflow solution](https://unix.stackexchange.com/questions/63199/how-to-disable-usb-devices-based-on-vendor-id-in-linux-environment) to disable the finger-print reader. This solved the problem permanently.
+After some further research, the user followed [another stack overflow solution](https://unix.stackexchange.com/questions/63199/how-to-disable-usb-devices-based-on-vendor-id-in-linux-environment) to disable the finger-print reader. This solved the problem permanently.
 
 ### DFU Mode
 
