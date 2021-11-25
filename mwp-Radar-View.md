@@ -10,10 +10,10 @@ mwp since 2020-05-11 supports the display of "radar" contacts. This provides a v
 
 mwp can receive the 'radar' data over one or two connections, either of both may be active, and mwp can receive and display 'own vehicle' telemetry (MSP, LTM or Smartpost), 'inav-radar' and 'MAVlink Traffic' data simultaneously. Radar data may be received over:
 
-* The main serial port device (see [caveat](#using-the-main-serial-port) for inav-radar)
-* a device defined by the `radar-device` CLI or configuration parameter (MAVLink Traffic, inav-radar)
+* The main serial port device (see [caveat](#using-the-main-serial-port) for inav-radar) or
+* device(s) defined by the `radar-device` CLI or configuration parameter (MAVLink Traffic, inav-radar)
 
-The device is defined by the standard mwp naming scheme:
+The `radar-device` option is defined by the standard mwp naming scheme:
 
 * A serial device node, with optional baud rate, e.g.:
   * `/dev/ttyACM0`, `/dev/ttyUSB4@567600`, `/dev/rfcomm3`
@@ -23,7 +23,7 @@ The device is defined by the standard mwp naming scheme:
 * An IP address, e.g. for simulation, recording replays or serial multiplexer.
   * `udp://:30001` local UDP listener.
 
-The specific (not shared with the main serial port) radar device may be defined on the command line, or in the static command options file (`~/.config/mwp/cmdopts`):
+The specific (not shared with the main serial port) radar device(s) may be defined on the command line, or in the static command options file (`~/.config/mwp/cmdopts`):
 
  * `mwp --radar-device udp://:30001`
  * `$ cat ~/.config/mwp/cmdopts`
@@ -33,6 +33,8 @@ The specific (not shared with the main serial port) radar device may be defined 
       # using udev rule to associate a specifc USB-TTL adaptor to a name
 	  --radar-device=/dev/pingRX@57600
 ```
+Multiple devices may be defined, e.g. `--radar-device=/dev/pingRX@57600,/dev/inavradar@115200`
+
 The `radar-device` is started automatically on startup (or when it shows up). It is not managed via the serial `Connect` button.
 
 ## Using the main serial port
