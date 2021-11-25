@@ -16,7 +16,7 @@ When a "multi-mission" set is downloaded from the FC, mwp will set the active mi
 
 When a "multi-mission" set is uploaded to the FC, mwp will set the active FC mission to its active mission.
 
-mwp "multi-mission" is merged into the "master" source tree, and there is a [Experimental release](https://github.com/stronnag/mwptools/releases) `.deb` for Debian / Ubuntu et al.
+mwp "multi-mission" is merged into the "master" source tree.
 
 ## mwp changes
 
