@@ -7,7 +7,7 @@ If you want to see the gory details, Github provides a [formatted commit log](ht
 
 * Supports CRSF (Crossfire) telemetry
 * Supports MPM (Multi-Protocol-Module) telemetry (EdgeTX, OpenTX)
-* Improved protocol detection (see [wiki article](mwp-multi-procotol)
+* Improved protocol detection (see [wiki article](mwp-multi-procotol))
 * Improved Terrain Analyse mission generation (particularly for RTH).
 * Allow multiple radar devices (e.g. inav-radar and ADS-B device).
 * Provides `mwp-log-replay` (for logs captured by `mwp-serial-cap` or `mwp` raw logs).
