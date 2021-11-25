@@ -3,6 +3,15 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
+### 2021-11-25
+
+* Supports CRSF (Crossfire) telemetry
+* Supports MPM (Multi-Protocol-Module) telemetry (EdgeTX, OpenTX)
+* Improved protocol detection (see [wiki article](mwp-multi-procotol)
+* Improved Terrain Analyse mission generation (particularly for RTH).
+* Allow multiple radar devices (e.g. inav-radar and ADS-B device).
+* Provides `mwp-log-replay` (for logs captured by `mwp-serial-cap` or `mwp` raw logs).
+
 ### 2021-11-08
 
 * Supports inav 4.0 [multi-mission](https://github.com/stronnag/mwptools/wiki/inav-4.0-multi-mission)
