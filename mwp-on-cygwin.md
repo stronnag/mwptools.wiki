@@ -1,6 +1,6 @@
 # mwp on Cygwin
 
-From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://www.cygwin.com/). It is the best performing Windows option.
+From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://linkify.me/XKhF8tF). It is the best performing Windows option.
 
 * Runs from a desktop short cut
 * Audio works
@@ -28,7 +28,7 @@ Once the dependencies are installed, mwp is easily built from the cygwin shell:
 
 It's quite easy to install the dependencies as follows:
 
-* Install the base cygwin package using the graphical installer from [cygwin](https://www.cygwin.com/).
+* Install the base cygwin package using the graphical installer from [cygwin](https://linkify.me/XKhF8tF).
 
 * Install a few (additional) packages `git`, `wget` and `gzip`, using the graphical installer.
 
