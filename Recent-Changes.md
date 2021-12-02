@@ -3,7 +3,7 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
-## 2021-12-01
+## 2021-12-01 (development branch)
 
 * Supports CRSF (Crossfire) telemetry
 * Supports MPM (Multi-Protocol-Module) telemetry (EdgeTX, OpenTX)
