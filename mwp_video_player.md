@@ -1,0 +1,50 @@
+# Replaying Video in mwp
+
+To my surprise, there have been a few requests for a video replay function:
+
+* In ground station mode, in order to repeat the FPV feed to the mwp screen, presumably for the enjoyment of spectators;
+* During Blackbox replay, to show the FPV recorded video during the replay.
+
+mwp can now address both of these use cases.
+
+## New dependency
+
+teh video replay capabiliy requires a new dependency
+
+* Arch Linux `sudo pacman -S gst-plugins-base-libs`
+* Debian / Ubuntu `sudo apt install libgstreamer-plugins-base1.0-dev`
+* Other distro -- consult the package manager
+
+## Live stream replay
+
+There is now a **Video Stream** option under the view menu.
+
+![View Menu](images/mwp_vid_menu.png)
+
+Selecting this option opens the source selection dialogue. Devices offering a "video4linux" interface (i.e most webcams) will be auto-detected. There is also the option to enter a URI, which could be a http/https or rtsp or other standard streaming protocol, or even a file.
+
+![Chooser](images/mwp_vid_device_select.png)
+
+The selected source will then play in a separate window. This window will remain above the mwp application and can be resized, minimised and moved.
+
+In stream mode, there are minimal video controls; a play/pause button and volume control. Note the volume is that of the video, the overall volume is controlled by the system volume control.
+
+## Blackbox replay mode
+
+The Blackbox log replay chooser also offers a video replay option.
+
+![bblmode](images/mwp_vid_bbl.png)
+
+Here the user can select a media file and start options, i.e. whether and when to start the replay with respect to the start of the BB log replay.
+
+* In order for mwp to start the replay, the **Start** check-button must be selected. If it is:
+* The user can enter an optional time (minutes : seconds) that defines when the video starts relative to the start of the BB log:
+  * No time is entered, or the time is 0:00 : The video starts at the start of the BBL replay.
+  * The time is positive (e.g. 2:34.5 (two minutes, 34.5 seconds), as the example: Here the video would start when BB log starts, at an offset 2:34.5 into the video (i.e. the pilot started FPV recording 2m34.5s before arming the aircraft).
+  * If the time is negative (including "-0" minutes), then the start of the video is delayed by that amount; so -0:57 would delay the start of the video by 57 seconds relative to the start of BB log replay.
+
+When playing a file (vice a stream), the player gains a progress bar (which can be used to position the stream and "beginning" and "end" buttons.
+
+## Other OS
+
+* FreeBSD. FreeBSD offers a video4linux emulation that works with mwp. Cameras are not autodetected however the URI `v4l2:///dev/video0` (for example) can be used in streaming mode.

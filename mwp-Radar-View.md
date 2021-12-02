@@ -6,6 +6,8 @@ mwp since 2020-05-11 supports the display of "radar" contacts. This provides a v
 
 * **Full size aircraft** reported by the MAVLink 'Traffic Report' message. An example is the [uAvionix PingRX](https://uavionix.com/products/pingrx/), a compact device that receives ADS-B location data from full sized aircraft and publishes the locations as MAVLink. For a ground based installation, this device has around a 40Km detection radius.
 
+* Proximity alerts (visual and audible) for manned (ADS-B) aircraft, based on planned or actual home location.
+
 # mwp Configuration
 
 mwp can receive the 'radar' data over one or two connections, either of both may be active, and mwp can receive and display 'own vehicle' telemetry (MSP, LTM or Smartpost), 'inav-radar' and 'MAVlink Traffic' data simultaneously. Radar data may be received over:
@@ -47,11 +49,23 @@ mwp --relaxed-msp
 ```
 which should be 'mainly harmless' for normal operations. It's entirely acceptable to put this in `~/config/mwp/cmdopts` to make it the default, as the protocol check dilution is very mild.
 
+## Settings
+
+The following `dconf` setting affect the radar function:
+
+| Setting | Usage |
+| ------- | ----- |
+| `max-radar-altitude` | Maximum altitude (metres) to show targets in the radar list view; targets higher than this value will only show in the map view. Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid) |
+| `radar-alert-altitude` | Target altitude (metres) below which ADS-B proximity alerts may be generated. Requires that 'radar-alert-range' is also set (none zero). Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid). |
+| `radar-alert-range` | Target range (metres) below which ADS-B proximity alerts may be generated. Requires that 'radar-alert-altitude' is also set (none zero). Setting to 0 disables. |
+
+Note that proximity alerts require that both the `radar-alert-altitude` and `radar-alert-range` values are set, and that there is a planned or actual home location.
+
 # Usage
 
 Once the radar interface is open, radar tracks are displayed on the map and in a list available from the "View -> Radar View' menu option.
 
-* The list view is sortable on the `Id`, `Status` and `Last` (time) columns.
+* The list view is sort-able on the `Id`, `Status`, `Last` (time) and `Range` columns.
 * The map visualisation may be toggled by the `Hide Tracks` (`Show Tracks`) button.
 * List and map views are updated in (near) real time.
 * Preference for display units are used for positions, altitude and speed.
@@ -61,7 +75,7 @@ Once the radar interface is open, radar tracks are displayed on the map and in a
 | Type | Usage |
 | ---- | ----- |
 | inav-radar | Node Id (typically 'A' - 'D') |
-| Traffic Report | Callsign if reported, otherwise ICAO number |
+| Traffic Report | Callsign if reported, otherwise [ICAO number] |
 
 
 ## Status
@@ -87,16 +101,21 @@ The number displayed after the status text is:
 
 # Examples
 
+* Proximity Alerts
 * Live and stale aircraft
 * Aircraft tooltip
 * Mission Plan
 * List view
 
-Local manned aircraft view over Florida (May 2020).
+#### Live ADS-B and simulated inav targets, with proximity alerts (range < 3000m).
+
+![radar-alerts](images/mwp-radar-alert.png)
+
+#### Local manned aircraft view over Florida (May 2020).
 
 ![Florida-may-2020](images/florida-2020-05.png)
 
-Simulated inav radar view
+#### Simulated inav radar view
 
 ![inav-radar-sim](images/mwp-inav-radar.png)
 
@@ -125,12 +144,11 @@ mv  ~/config/mwp/pixmaps/preview.png  ~/config/mwp/pixmaps/inav-radar.svg
 file ~/.config/mwp/pixmaps/inav-radar.svg
 /home/jrh/.config/mwp/pixmaps/inav-radar.svg: PNG image data, 32 x 32, 8-bit/color RGBA, non-interlaced
 ```
-
 ### Protocol documentation
 
 ####  MAVLink 'Traffic Report' (e.g. uAvionix PingRX)
 
-The MAVLink implementation is comprehensively documented by the vendor.
+The MAVLink implementation is [comprehensively documented](https://uavionix.com/downloads/integration/uAvionix%20Ping%20Integration%20Guide.pdf) by the vendor.
 
 #### inav radar
 
