@@ -1,9 +1,9 @@
-## "Rolling" release note
+# "Rolling" release note
 
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
-### 2021-12-01
+## 2021-12-01
 
 * Supports CRSF (Crossfire) telemetry
 * Supports MPM (Multi-Protocol-Module) telemetry (EdgeTX, OpenTX)
@@ -14,17 +14,25 @@ If you want to see the gory details, Github provides a [formatted commit log](ht
 * Provides `mwp-log-replay` (for logs captured by `mwp-serial-cap` or `mwp` raw logs).
 * Supports streaming (FPV) or file / web (DVR) [video replay](mwp_video_player) in GCS and BBL replay modes.
 
-### 2021-11-08
+#### New dependency
+
+The video replay capability requires a new dependency
+
+* Arch Linux `sudo pacman -S gst-plugins-base-libs`
+* Debian / Ubuntu `sudo apt install libgstreamer-plugins-base1.0-dev`
+* Other distro -- consult the package manager
+
+## 2021-11-08
 
 * Supports inav 4.0 [multi-mission](inav-4.0-multi-mission)
 
-### 2021-10-31
+## 2021-10-31
 
 * "Favourite" places editor : The places file is a delimited (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a TAB,|,: or ;. Note that positions may be localised the file and must NOT use . as a field separator.
   There is now a graphical editor (via the  "View / Centre on Position ..." menu item); in addition, to properly support localisation `,` is no longer recognised as a field separator, so extant files will need updating (this is automated).
 * Bash completion files are correctly installed for local installs.
 
-### 2021-10-20
+## 2021-10-20
 
 * Removal / replacement of obsolete tools (otxlog et al).
 

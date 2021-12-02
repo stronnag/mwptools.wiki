@@ -9,7 +9,7 @@ mwp can now address both of these use cases.
 
 ## New dependency
 
-teh video replay capabiliy requires a new dependency
+The video replay capability requires a new dependency
 
 * Arch Linux `sudo pacman -S gst-plugins-base-libs`
 * Debian / Ubuntu `sudo apt install libgstreamer-plugins-base1.0-dev`
@@ -47,4 +47,6 @@ When playing a file (vice a stream), the player gains a progress bar (which can 
 
 ## Other OS
 
-* FreeBSD. FreeBSD offers a video4linux emulation that works with mwp. Cameras are not autodetected however the URI `v4l2:///dev/video0` (for example) can be used in streaming mode.
+* FreeBSD. FreeBSD offers a video4linux emulation that works with mwp. Cameras are not auto-detected however the URI `v4l2:///dev/video0` (for example) can be used in streaming mode.
+
+* Windows 11/ WSLG No support for cameras, probably works with files / URLs.
