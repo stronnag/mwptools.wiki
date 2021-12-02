@@ -14,6 +14,8 @@ If you want to see the gory details, Github provides a [formatted commit log](ht
 * Provides `mwp-log-replay` (for logs captured by `mwp-serial-cap` or `mwp` raw logs).
 * Supports streaming (FPV) or file / web (DVR) [video replay](mwp_video_player) in GCS and BBL replay modes.
 
+Please see the [video replay](mwp_video_player) article, as it decribes a couple of new dependencies.
+
 #### New dependency
 
 The video replay capability requires a new dependency
