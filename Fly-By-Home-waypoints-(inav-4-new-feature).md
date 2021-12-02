@@ -2,7 +2,7 @@
 
 ## Introduction
 
-For inav 3.1, courtesy of developer @breadoven, there will be a "FlyBy Home" (FBH) waypoint modifier.
+For inav 4.0, courtesy of developer @breadoven, there will be a "FlyBy Home" (FBH) waypoint modifier.
 
 This will set waypoints of types WAYPOINT, POSHOLD_TIME and LAND to execute at the arming home location (any safehome is ignored).
 
