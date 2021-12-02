@@ -9,10 +9,14 @@ mwp can now address both of these use cases.
 
 ## New dependency
 
-The video replay capability requires a new dependency
+The video replay capability requires a new dependency (or maybe be two).
 
 * Arch Linux `sudo pacman -S gst-plugins-base-libs`
 * Debian / Ubuntu `sudo apt install libgstreamer-plugins-base1.0-dev`
+* Other distro -- consult the package manager
+
+* Arch Linux `gst-plugins-good`
+* Debian / Ubuntu `gstreamer1.0-plugins-good`
 * Other distro -- consult the package manager
 
 ## Live stream replay
