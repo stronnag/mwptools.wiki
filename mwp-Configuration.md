@@ -146,15 +146,22 @@ $ gsettings set org.mwptools.planner log-save-path ~/flight-logs/
 | map-sources | Additional Map sources | JSON file defining additional map sources | "" |
 | mavph | RC settings for Mav PH | RC settings for Mav PH (chanid:minval:maxval) | "" |
 | mavrth | RC settings for Mav RTH | RC settings for Mav RTH (chanid:minval:maxval) | "" |
+| max-climb-angle | Maximum climb angle highlight for terrain analysis | If non-zero, any climb angles exceeding the specified value will be highlighted in Terrain Analysis Climb / Dive report. Note that the absolute value is taken as a positive (climb) angle | 0.0 |
+| max-dive-angle | Maximum dive angle highlight for terrain analysis | If non-zero, any dive angles exceeding the specified value will be highlighted in Terrain Analysis Climb / Dive report. Note that the absolute value is taken as a negative (dive) angle | 0.0 |
 | max-home-delta | home position delta (m) | Maximum variation of home position without verbal alert | 2.5 |
 | max-radar-slots | Maximum number of aircraft reported by iNav-radar | Maximum number of aircraft reported by iNav-radar | 4 |
-| media-player | Media player for alerts | Application spawned to play 'beep' alerts. None means internal gstreamer. | "paplay" |
+| max-wps | Maximum number of WP supported | Maximum number of WP supported | 120 |
+| media-player | Media player for alerts | Blank means internal gstreamer, "false" or "none" means no beeps | "" |
 | mission-file-type | Preferred mission file type | m for XML (.mission), j for json (change at your peril) | "m" |
+| mission-meta-tag | use meta vice mwp in mission file | If true, the legacy mwp tag is named meta | false |
 | mission-path | Directory for mission files | Directory for mission files | "" |
 | osd-mode | Data items overlaid on the map | 0 = none, 1 = current WP/Max WP, 2 = next WP distance and course. This is a mask, so 3 means both OSD items. | 3 |
 | poll-timeout | Poll messages timeout (ms) | Timeout in milliseconds for telemetry poll messages. Note that timer loop has a resoltion of 100ms. | 900 |
 | pos-is-centre | Determines position label content | Whether the position label is the centre or pointer location | true |
 | pwdw-p | internal parameter | (private setting) | 72 |
+| radar-alert-altitude | Altitude below which ADS-B alerts may be generated | Target altitude (metres) below which ADS-B proximity alerts may be generated. Requires that 'radar-alert-range' is also set (none zero). Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid). | 0 |
+| radar-alert-range | Range below which ADS-B alerts may be generated | Target range (metres) below which ADS-B proximity alerts may be generated. Requires that 'radar-alert-altitude' is also set (none zero). Setting to 0 disables. | 0 |
+| radar-list-max-altitude | Maximum altitude for targets to show in the radar list view | Maximum altitude (metres) to include targets in the radar list view. Targets higher than this value will show only in the map view. This is mainly for ADS-B receivers where there is no need for high altitude targets to be shown. Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid). | 0 |
 | require-telemetry | Whether to warn the operator if telemetry is disabled in iNav | if set, and telemetry is disabled, a non-timeout dialogue is displayed | false |
 | rings-colour | range rings colour | range rings colour as well know string or #RRGGBBAA | "#ffffff20" |
 | rth-autoland | Automatically assert land on RTH waypoints | Automatically assert land on RTH waypoints | false |
