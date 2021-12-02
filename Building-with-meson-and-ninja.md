@@ -29,12 +29,12 @@ git pull
 Set up the `meson` build system from the top level:
 
 ```
-meson build --buildtype=release --strip [--prefix /usr]
+meson build --buildtype=release --strip [--prefix $HOME/.local`]
 ```
 * For a user / non-system install, set `--prefix $HOME/.local`
   - This will install the binaries in `$HOME/.local/bin`, which should be added to `$PATH` as required.
 * For a Linux system wide install, set `--prefix /usr`
-* For FreeBSD (*BSD), don't set `--prefix` as the default (`/usr/local`) is suitable
+* For FreeBSD (*BSD), for a system-wide install,  don't set `--prefix` as the default (`/usr/local`) is suitable
 
 Unless you need a multi-user setup, a local install is preferable, as you don't need `sudo` to install, and you'll not risk messing up build permissions.
 
@@ -58,7 +58,7 @@ For now, some of the legacy `Makefiles` remain, and can be used similar to befor
 cd mwptools/src/mwp
 make && sudo make install
 ```
-At some stage, more of the Makefiles will be removed.
+At some stage, more of the Makefiles will be removed (or just rot into uselessness).
 
 ## Files built / installed
 
@@ -136,7 +136,6 @@ sudo ninja uninstall
 meson --reconfigure --prefix=$HOME/.local
 ninja install
 ```
-
 #### Fixing build permissions
 
 If you install to system locations, it is possible that `sudo ninja install` will write as `root` to some of the install files, and they become non-writable to the normal user.
@@ -152,4 +151,61 @@ If you install to system locations, it is possible that `sudo ninja install` wil
 * Note that the script may ask for a password to install system packages
 * The resulting executables are in `~/.local/bin`. Ensure this exists on `$PATH`
 * If you get messages like `Removing /home/$USER/.config/mwp/.layout.xml 0` and `Failed to save layout, remains in /tmp/.mwp.xxxxxx.xml` you also need `export XDG_DATA_DIRS=$XDG_DATA_DIRS:$HOME/.local/share`; this is fixed in 206efe2 / 4.295.560 of 2021-10-22.
- 
+
+### Help!!!! You've installed a new version but you still get the old one!
+
+If you used the `deb-install.sh` script, then it installed everything into `$HOME/.local/bin` (and other folders under `~/.local`). This is  nice because:
+
+* mwp does not pollute the system directories;
+* you don't need `sudo` to install it.
+
+Linux (like most other OS) has the concept of a `PATH`, a list of places where it looks for executable files). You can see this from a terminal:
+```
+## a colon separated list
+echo $PATH
+```
+
+So check that `$HOME/.local/bin` is on `$PATH`; preferably near the front.
+
+If it is, then the problem may be  that the older mwp also exists elsewhere on the PATH, and the system will not re-evaluate the possible chain of locations if it previously found the file it wants.
+
+So, maybe you have an old install. You didn't remove it (alas); so the system thinks that mwp is `/usr/bin/mwp`; in fact it's now `$HOME/.local/bin/mwp`
+
+If `$HOME/.local/bin` is on the PATH before `/usr/bin`, the you have two choices:
+
+```
+# reset the path search
+hash -r
+# mwp, where art thou? Hopefully now is ~/.local/bin
+which mwp
+# From **this terminal** executing mwp will run the location reported by `which mwp`
+```
+or
+
+Log out, log in. The PATH will be re-evaluated.
+
+If `$HOME/.local/bin` is not on PATH. then it needs to be added to a login file (`.profile`, `.bashrc`, `.bash_profile` etc.). Modern distros do this for you, however if you've updated an older install you may have to add it yourself.
+
+```
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    PATH="$HOME/bin:$PATH"
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+```
+
+If an older (perhaps Makefile generated) mwp exists; then you should should remove all evidence of an earlier system install.
+```
+find /usr -iname \*mwp\*
+```
+review the list and as root, delete the old files. Do similar for blackbox-decode.
+
+If you're content with the list, then (*caveat emptor*):
+```
+sudo find /usr -iname \*mwp\* -delete
+```
+You'll still have to remove non-empty directories manually.
