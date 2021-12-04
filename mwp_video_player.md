@@ -15,6 +15,8 @@ The video replay capability requires a new dependency (or maybe be two).
 * Debian / Ubuntu `sudo apt install libgstreamer-plugins-base1.0-dev`
 * Other distro -- consult the package manager
 
+And, if not installed:
+
 * Arch Linux `gst-plugins-good`
 * Debian / Ubuntu `gstreamer1.0-plugins-good`
 * Other distro -- consult the package manager

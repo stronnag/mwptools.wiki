@@ -17,14 +17,6 @@ If you want to see the gory details, Github provides a [formatted commit log](ht
 
 Please see the [video replay](mwp_video_player) article, as it decribes a couple of new dependencies.
 
-#### New dependency
-
-The video replay capability requires a new dependency
-
-* Arch Linux `sudo pacman -S gst-plugins-base-libs`
-* Debian / Ubuntu `sudo apt install libgstreamer-plugins-base1.0-dev`
-* Other distro -- consult the package manager
-
 ## 2021-11-08
 
 * Supports inav 4.0 [multi-mission](inav-4.0-multi-mission)
