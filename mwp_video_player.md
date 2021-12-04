@@ -73,7 +73,7 @@ Fixed by setting uvcvideo quirk 640:
 #### Test fix
 ```
 sudo rmmod uvcvideo
-modprobe uvcvideo quirks=640
+sudo modprobe uvcvideo quirks=640
 ```
 Now there is a proper picture, rather than a black screen.
 
