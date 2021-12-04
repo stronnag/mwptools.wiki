@@ -23,7 +23,7 @@ If you want to see the gory details, Github provides a [formatted commit log](ht
 
 ## 2021-10-31
 
-* "Favourite" places editor : The places file is a delimited (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a TAB,|,: or ;. Note that positions may be localised the file and must NOT use . as a field separator.
+* "Favourite" places editor : The [places file](mwp-Configuration) is a delimited (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a <TAB>,`|`,`:` or `;`. Note that positions may be localised in the file and must NOT use . as a field separator.
   There is now a graphical editor (via the  "View / Centre on Position ..." menu item); in addition, to properly support localisation `,` is no longer recognised as a field separator, so extant files will need updating (this is automated).
 * Bash completion files are correctly installed for local installs.
 
