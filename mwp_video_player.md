@@ -49,6 +49,40 @@ Here the user can select a media file and start options, i.e. whether and when t
 
 When playing a file (vice a stream), the player gains a progress bar (which can be used to position the stream and "beginning" and "end" buttons.
 
+## Issues / Workarounds
+
+If your camera does not work the `gstreamer` tools, it is unlikely to work with mwp, as it uses `gstreamer` APIs for camera access.
+
+You can easily test this using `gst-launch-1.0` which will closely emulate the way mwp works:
+
+```
+gst-launch-1.0 playbin uri=v4l2:///dev/video0
+```
+Where `/dev/video0` is the camera device node.
+
+### Fail example and resolution
+
+A camera (an old Mobius) works on some computers and not others, including, annoyingly, the main mwp development box. The issue was an old  USB2.0 (extension) hub that didn't provide enough bandwidth; so there was just a black screen shown.
+
+Fixed by setting uvcvideo quirk 640:
+`UVC_QUIRK_FIX_BANDWIDTH` (0x80, 128)
+`UVC_QUIRK_RESTRICT_FRAME_RATE` (0x200, 512)
+
+#### Test fix
+```
+sudo rmmod uvcvideo
+modprobe uvcvideo quirks=640
+```
+Now there is a proper picture, rather than a black screen.
+
+#### Permanent solution
+
+Add a file e.g. `/etc/modprobe.d/v4l2.conf` containing the line:
+```
+options uvcvideo quirks=640
+```
+or to any other `.conf` file under `/etc/modprobe.d/`
+
 ## Other OS
 
 * FreeBSD. FreeBSD offers a video4linux emulation that works with mwp. Cameras are not auto-detected however the URI `v4l2:///dev/video0` (for example) can be used in streaming mode.
