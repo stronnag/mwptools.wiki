@@ -15,7 +15,7 @@ If you want to see the gory details, Github provides a [formatted commit log](ht
 * Supports streaming (FPV) or file / web (DVR) [video replay](mwp_video_player) in GCS and BBL replay modes.
 * The old ruby `replay_bbox_ltm.rb` script is no longer supported; blackbox replay requires the [fl2ltm](https://github.com/stronnag/bbl2kml) tool.
 
-Please see the [video replay](mwp_video_player) article, as it decribes a couple of new dependencies.
+**Please see the [video replay](mwp_video_player) article, as it decribes a couple of new dependencies.**
 
 ## 2021-11-08
 
