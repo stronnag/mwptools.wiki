@@ -3,16 +3,17 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
-## 2021-12-01 (development branch)
+## 2021-12-04 (development branch)
 
-* Supports CRSF (Crossfire) telemetry
-* Supports MPM (Multi-Protocol-Module) telemetry (EdgeTX, OpenTX)
+* Supports [CRSF (Crossfire)](mwp-multi-procotol) telemetry
+* Supports [MPM (Multi-Protocol-Module)](mwp-multi-procotol) telemetry (EdgeTX, OpenTX)
 * Improved protocol detection (see [wiki article](mwp-multi-procotol))
 * Improved Terrain Analyse mission generation (particularly for RTH).
 * Allow multiple [radar](mwp-Radar-View) devices (e.g. inav-radar and ADS-B device).
 * Provides radar (ADS-B) [proximity alerts](mwp-Radar-View)
 * Provides `mwp-log-replay` (for logs captured by `mwp-serial-cap` or `mwp` raw logs).
 * Supports streaming (FPV) or file / web (DVR) [video replay](mwp_video_player) in GCS and BBL replay modes.
+* The old ruby `replay_bbox_ltm.rb` script is no longer supported; blackbox replay requires the [fl2ltm](https://github.com/stronnag/bbl2kml) tool.
 
 Please see the [video replay](mwp_video_player) article, as it decribes a couple of new dependencies.
 
