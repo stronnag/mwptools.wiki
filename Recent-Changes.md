@@ -3,7 +3,7 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
-## 2021-12-04 (development branch)
+## 2021-12-05
 
 * Supports [CRSF (Crossfire)](mwp-multi-procotol) telemetry
 * Supports [MPM (Multi-Protocol-Module)](mwp-multi-procotol) telemetry (EdgeTX, OpenTX)
@@ -16,6 +16,9 @@ If you want to see the gory details, Github provides a [formatted commit log](ht
 * The old ruby `replay_bbox_ltm.rb` script is no longer supported; blackbox replay requires the [fl2ltm](https://github.com/stronnag/bbl2kml) tool.
 
 **Please see the [video replay](mwp_video_player) article, as it decribes a couple of new dependencies.**
+
+* gstreamer1.0 plugins "base" development library
+* gstreamer1.0 plugins "good"
 
 ## 2021-11-08
 
