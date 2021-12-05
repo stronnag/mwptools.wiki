@@ -23,7 +23,9 @@ And, if not installed:
 * Fedora `gstreamer1-plugins-good`
 * Other distro -- consult the package manager
 
-Note: These are documented for new installs (and provided by the ['easy' script](Building-with-meson-and-ninja#easy-first-time-install-on-debian-and-ubuntu)).
+Note 0: These are documented for new installs (and provided by the ['easy' script](Building-with-meson-and-ninja#easy-first-time-install-on-debian-and-ubuntu)).
+
+Note 1: Strictly, we require `gstreamer1.0-plugins-gtk` which _should_ be included in `gstreamer1.0-plugins-good`; on FreeBSD it is necessary to install `gstreamer1-plugins-gtk` explicitly.
 
 ## Live stream mode (GCS)
 
@@ -52,6 +54,7 @@ Here the user can select a media file and start options, i.e. whether and when t
   * No time is entered, or the time is 0:00 : The video starts at the start of the BBL replay.
   * The time is positive (e.g. 2:34.5 (two minutes, 34.5 seconds), as the example: Here the video would start when BB log starts, at an offset 2:34.5 into the video (i.e. the pilot started FPV recording 2m 34.5s before arming the aircraft).
   * If the time is negative (including "-0" minutes), then the start of the video is delayed by that amount; so -0:57 would delay the start of the video by 57 seconds relative to the start of BB log replay.
+  * Pausing the replay will pause the video, and vice-versa.
 
 When playing a file (vice a stream), the player gains a progress bar (which can be used to position the stream and "beginning" and "end" buttons.
 
@@ -108,6 +111,6 @@ make install
 
 ## Other OS
 
-* FreeBSD. FreeBSD offers a video4linux emulation that works with mwp. Cameras are not auto-detected however the URI `v4l2:///dev/video0` (for example) can be used in streaming mode.
+* FreeBSD. FreeBSD offers a video4linux emulation that works with mwp. Cameras are not auto-detected but will be recognised if plugged in before mwp is invoked. In any case, the URI `v4l2:///dev/video0` (for example) can be used in streaming mode if required.
 
 * Windows 11/ WSLG No support for cameras, probably works with files / URLs.
