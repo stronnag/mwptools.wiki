@@ -20,7 +20,7 @@ And, if not installed:
 
 * Arch Linux `gst-plugins-good`
 * Debian / Ubuntu `gstreamer1.0-plugins-good`
-* Fedora `sudo dnf install gstreamer1-plugins-good`
+* Fedora `gstreamer1-plugins-good`
 * Other distro -- consult the package manager
 
 Note: These are documented for new installs (and provided by the ['easy' script](Building-with-meson-and-ninja#easy-first-time-install-on-debian-and-ubuntu)).
