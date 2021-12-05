@@ -35,9 +35,12 @@ The specific (not shared with the main serial port) radar device(s) may be defin
       # using udev rule to associate a specifc USB-TTL adaptor to a name
 	  --radar-device=/dev/pingRX@57600
 ```
-Multiple devices may be defined, e.g. `--radar-device=/dev/pingRX@57600,/dev/inavradar@115200`
+Multiple devices may be defined, e.g.
 
-The `radar-device` is started automatically on startup (or when it shows up). It is not managed via the serial `Connect` button.
+* As separate options, `--radar-device=/dev/pingRX@57600 --radar-device= /dev/inavradar@115200`
+* As a comma separated list: `--radar-device=/dev/pingRX@57600,/dev/inavradar@115200`
+
+Any bespoke `radar-device` is started automatically on startup (or when it shows up). It is not managed via the serial `Connect` button.
 
 ## Using the main serial port
 
