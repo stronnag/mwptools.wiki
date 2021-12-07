@@ -1,8 +1,12 @@
+## Use case
+
 **mwp** povides a pseudo-map proxy that just gives you a black map. This may be useful for a number of use-cases:
 
 * privacy
 * general obstinacy
 * clarity of display
+
+## Building
 
 This proxy is not build by default, it is necessary to build, install and configure the proxy manually.
 
@@ -10,12 +14,14 @@ This proxy is not build by default, it is necessary to build, install and config
 cd mwptools/qproxy
 make bproxy
 # copy bproxy somewhere on the PATH
+cp bproxy ~/.local/bin/
+# or
 sudo cp broxy /usr/local/bin
 # or
 sudo cp broxy /usr/bin
-# or, if ~/.local/bin is on $PATH
-cp bproxy ~/.local/bin/
 ```
+
+## Configuration
 
 That was the easy bit! Now it is necessary to tell **mwp** where to find the proxy. This involves a setting and a configuration file.
 
@@ -44,9 +50,7 @@ Now we need to edit the file `~/.config/mwp/sources.json`, there is a sample fil
  "max_zoom": 20,
  "tile_size": 256,
  "projection": "MERCATOR",
- "uri_format": "http://localhost:21319/doo/#Z#/#X#/#Y#.png",
- "spawn" : "bproxy 21319",
- "warning" : "The only user changeable part of the uri is the port number (21319) which must be consistent"
+ "spawn" : "bproxy",
 }
 ```
 So a minimal `~/.config/mwp/sources.json` looks like:
@@ -62,9 +66,7 @@ So a minimal `~/.config/mwp/sources.json` looks like:
          "max_zoom": 20,
          "tile_size": 256,
          "projection": "MERCATOR",
-         "uri_format": "http://localhost:21319/doo/#Z#/#X#/#Y#.png",
-         "spawn" : "bproxy 21319",
-         "warning" : "The only user changeable part of the uri is the port number (21319) which must be consistent"
+         "spawn" : "bproxy",
        }
    ]
 }
@@ -72,3 +74,20 @@ So a minimal `~/.config/mwp/sources.json` looks like:
 On starting **mwp** you should see a new map option "Black Tiles".
 
 ![Black Map](images/black.png)
+
+## Custom Tile
+
+It's also possible to have a custom tile (which does not have to be black). The tile **must** be:
+
+* 256x256 pixels
+* PNG
+
+The full path is provided in the environment variable `MWP_BLACK_TILE`, e.g.
+```
+# put this in e.g. ~/.bashrc to make it permanent
+export MWP_BLACK_TILE=~/.config/mwp/mytile.png
+```
+
+For example:
+
+![Fly me to the Mars](images/user-tile.png)
