@@ -20,6 +20,24 @@ $ mwp --help
 
 Where it is required to give permanence to command line options, they can be added to the configuration file `$HOME/.config/cmdopts`, which is described in more detail in the following section.
 
+### Debug flags
+
+The `--debug-flags` option takes a numeric value defines areas where additional debug information may be output.
+
+| Value | Usage |
+| ----- | ----- |
+| 1     | Waypoints |
+| 2     | Startup |
+| 4     | MSP |
+| 8     | ADHOC |
+| 16    | RADAR |
+| 32    | LOG REPLAY |
+| 64    | SERIAL |
+| 128   | VIDEO |
+| 256   | GCS Location |
+
+Values may be added together (so 511 means all).
+
 ## Configuration Files
 
 mwp configuration files are stored in a standard diretcory `$HOME/.config/mwp`. This directory is created on first invocation if it does not exist. The following files may be found there:
