@@ -12,6 +12,7 @@
   - [[Replaying Ardupliot logs in mwp|Replaying-Ardupilot-logs]]
   - [[inav 3.0 new WP features support|Support-for-inav-3.0-WP-features]]
   - [[Serial USB RAQ|Serial-USB-RAQ]]
+  - [[Support Policy|mwp_support]]
   - [Miscellaneous tools for FC management](https://github.com/stronnag/mwptools/wiki/Miscellaneous-tools-for-FC-management)
   - [[Flite Text to speech|Flite-text-to-speech]]
   - [[Pretty time display in the BB log replay chooser|Displaying-timezone-in-Blackbox-Log-chooser]]
