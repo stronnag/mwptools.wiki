@@ -1,10 +1,16 @@
 # Support Policy
 
+## How, where
+
+* Github issues preferred
+* RCG, inav discord and telegram
+  * Most likley you will be requested to raise a Gihub issue for non-trvial cases.
+
 ## Supported OS
 
 * Arch Linux
 * Debian Stable and later (`testing`, `sid`)
-* Ubuntu latest and latest LTS (and previous release where latest is also LTS).
+* Ubuntu latest and latest LTS (prior release where latest is also LTS).
 * Fedora latest
 * FreeBSD latest `RELEASE`
 
