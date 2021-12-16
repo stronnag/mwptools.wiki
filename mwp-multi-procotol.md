@@ -11,7 +11,7 @@ Each of these requires a specific device name and _may_ require a protocol selec
 
 ## Serial devices
 
-Serial devices are defined by the operating system device node name and optionally an embedded baud rate, for example:
+Serial devices are defined by the operating system device node name and optionally include an embedded baud rate, for example:
 
 ```
 # Linux, USB seral
