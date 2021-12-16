@@ -87,7 +87,7 @@ Offering:
 
 | Item | Usage |
 | ---- | ----- |
-| Auto | Auto-detects the protocol from the items that follow. Note that MPM cannot (yet) be auto-detected reliably, and must be explicitly selected).|
+| Auto | Auto-detects the protocol from the serial data stream. Note that MPM cannot (yet) be auto-detected reliably, and must be explicitly selected).|
 | INAV | INAV protocols, MSP, LTM and MAVLink. Legacy behaviours |
 | S-Port | Smartport telemetry, previously required `--smartport` options. Expects a non-inverted stream |
 | CRSF | Crossfire Telemetry. |
