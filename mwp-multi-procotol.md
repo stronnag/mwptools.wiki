@@ -27,7 +27,7 @@ Serial devices are defined by the operating system device node name and optional
 ```
 ## Bluetooth
 
-Bluetooth may be specified by either an `rfcomm` device node (`/dev/rfcommX`) or by the device address:
+Bluetooth may be specified by either an `rfcomm` device node (`/dev/rfcommX`) or by the device address (Linux only):
 
 ```
 # BT RFCOMM device node
