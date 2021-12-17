@@ -3,7 +3,7 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
-## 2021-12-13 (development)
+## 2021-12-17
 
 * GCS Location. A new `View` menu option `GCS Location` allows the user to display an icon with represents some arbitrary location. 
 
