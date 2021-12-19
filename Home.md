@@ -1,5 +1,11 @@
 # Welcome to the mwp wiki
 
+The [mwp manual](https://stronnag.github.io/mwp-manual/) contains a more readable version of the information here and much more.
+
+
+***
+
+
 mwp is designed for contemporary Linux (e.g. Arch, Debian, Fedora, Ubuntu) and FreeBSD. [Installation Guide](Building-with-meson-and-ninja).
 
 mwp can also be used on MS Windows. To run mwp on Windows, you have the following options:
