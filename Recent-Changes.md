@@ -3,9 +3,13 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
+## 2021-12-21
+
+* [Online manual](https://stronnag.github.io/mwptools/)
+
 ## 2021-12-17
 
-* GCS Location. A new `View` menu option `GCS Location` allows the user to display an icon with represents some arbitrary location. 
+* GCS Location. A new `View` menu option `GCS Location` allows the user to display an icon with represents some arbitrary location.
 
 By default, it will display a tasteful gold star which one may drag around. It has no purpose other than showing some random location, for example the actual location of the GCS when the `safehome` is some distance away.
 
@@ -30,28 +34,28 @@ Couple of new settings:
 
 ## 2021-12-05
 
-* Supports [CRSF (Crossfire)](mwp-multi-procotol) telemetry
-* Supports [MPM (Multi-Protocol-Module)](mwp-multi-procotol) telemetry (EdgeTX, OpenTX)
-* Improved protocol detection (see [wiki article](mwp-multi-procotol))
+* Supports [CRSF (Crossfire)](https://stronnag.github.io/mwptools/mwp-multi-procotol/) telemetry
+* Supports [MPM (Multi-Protocol-Module)](https://stronnag.github.io/mwptools/mwp-multi-procotol/) telemetry (EdgeTX, OpenTX)
+* Improved [protocol detection](https://stronnag.github.io/mwptools/mwp-multi-procotol/)
 * Improved Terrain Analyse mission generation (particularly for RTH).
-* Allow multiple [radar](mwp-Radar-View) devices (e.g. inav-radar and ADS-B device).
-* Provides radar (ADS-B) [proximity alerts](mwp-Radar-View)
+* Allow multiple [radar](https://stronnag.github.io/mwptools/mwp-Radar-View/) devices (e.g. inav-radar and ADS-B device).
+* Provides radar (ADS-B) [proximity alerts](https://stronnag.github.io/mwptools/mwp-Radar-View/)
 * Provides `mwp-log-replay` (for logs captured by `mwp-serial-cap` or `mwp` raw logs).
-* Supports streaming (FPV) or file / web (DVR) [video replay](mwp_video_player) in GCS and BBL replay modes.
+* Supports streaming (FPV) or file / web (DVR) [video replay](https://stronnag.github.io/mwptools/mwp_video_player/) in GCS and BBL replay modes.
 * The old ruby `replay_bbox_ltm.rb` script is no longer supported; blackbox replay requires the [fl2ltm](https://github.com/stronnag/bbl2kml) tool.
 
-**Please see the [video replay](mwp_video_player) article, as it decribes a couple of new dependencies.**
+**Please see the [video replay](https://stronnag.github.io/mwptools/mwp_video_player/) article, as it decribes a couple of new dependencies.**
 
 * gstreamer1.0 plugins "base" development library
 * gstreamer1.0 plugins "good"
 
 ## 2021-11-08
 
-* Supports inav 4.0 [multi-mission](inav-4.0-multi-mission)
+* Supports inav 4.0 [multi-mission](https://stronnag.github.io/mwptools/inav-4.0-multi-mission)
 
 ## 2021-10-31
 
-* "Favourite" places editor : The [places file](mwp-Configuration) is a delimited (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a <TAB>,`|`,`:` or `;`. Note that positions may be localised in the file and must NOT use . as a field separator.
+* "Favourite" places editor : The [places file](https://stronnag.github.io/mwptools/mwp-Configuration) is a delimited (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a <TAB>,`|`,`:` or `;`. Note that positions may be localised in the file and must NOT use . as a field separator.
   There is now a graphical editor (via the  "View / Centre on Position ..." menu item); in addition, to properly support localisation `,` is no longer recognised as a field separator, so extant files will need updating (this is automated).
 * Bash completion files are correctly installed for local installs.
 
@@ -63,7 +67,7 @@ Couple of new settings:
 This now means there is a single, consistent maintained toolset that replays Blackbox, OpenTX, BulletGCSS and Ardupilot `.bin` logs in a coherent manner  (as well as doing other things like generating beautiful KMLs from logs, log2mission etc.).
 
 The replay menu option is enabled by having  [fl2ltm](https://github.com/stronnag/bbl2kml) somewhere on `$PATH`; `fl2ltm` will enable BBL, OTX, Bullet and Ardupilot logs . The older BBL script remains for now, but is not maintained and will be removed at some stage.
-BBL also requires [`blackbox_decode`](https://github.com/iNavFlight/blackbox-tools) to be available; Ardupilot requires their [`mavlogdump.py` script](Replaying-Ardupilot-logs). If these additional tools are missing, their menu options will be disabled.
+BBL also requires [`blackbox_decode`](https://github.com/iNavFlight/blackbox-tools) to be available; Ardupilot requires their [`mavlogdump.py` script](https://stronnag.github.io/mwptools/Replaying-Ardupilot-logs). If these additional tools are missing, their menu options will be disabled.
 
 * `otxlog` is replaced by `fl2ltm`
 * `bbsummary` is replaced by `flightlog2kml -summary`
