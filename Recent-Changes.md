@@ -51,11 +51,11 @@ Couple of new settings:
 
 ## 2021-11-08
 
-* Supports inav 4.0 [multi-mission](https://stronnag.github.io/mwptools/inav-4.0-multi-mission)
+* Supports inav 4.0 [multi-mission](https://stronnag.github.io/mwptools/inav-4.0-multi-mission/)
 
 ## 2021-10-31
 
-* "Favourite" places editor : The [places file](https://stronnag.github.io/mwptools/mwp-Configuration) is a delimited (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a <TAB>,`|`,`:` or `;`. Note that positions may be localised in the file and must NOT use . as a field separator.
+* "Favourite" places editor : The [places file](https://stronnag.github.io/mwptools/mwp-Configuration/) is a delimited (CSV) file that defines a list of "shortcut" home locations used by the "View / Centre on Position ..." menu item. It consists of a Name, Latitude, Longitude and optionally zoom level, separated by a <TAB>,`|`,`:` or `;`. Note that positions may be localised in the file and must NOT use . as a field separator.
   There is now a graphical editor (via the  "View / Centre on Position ..." menu item); in addition, to properly support localisation `,` is no longer recognised as a field separator, so extant files will need updating (this is automated).
 * Bash completion files are correctly installed for local installs.
 
@@ -67,7 +67,7 @@ Couple of new settings:
 This now means there is a single, consistent maintained toolset that replays Blackbox, OpenTX, BulletGCSS and Ardupilot `.bin` logs in a coherent manner  (as well as doing other things like generating beautiful KMLs from logs, log2mission etc.).
 
 The replay menu option is enabled by having  [fl2ltm](https://github.com/stronnag/bbl2kml) somewhere on `$PATH`; `fl2ltm` will enable BBL, OTX, Bullet and Ardupilot logs . The older BBL script remains for now, but is not maintained and will be removed at some stage.
-BBL also requires [`blackbox_decode`](https://github.com/iNavFlight/blackbox-tools) to be available; Ardupilot requires their [`mavlogdump.py` script](https://stronnag.github.io/mwptools/Replaying-Ardupilot-logs). If these additional tools are missing, their menu options will be disabled.
+BBL also requires [`blackbox_decode`](https://github.com/iNavFlight/blackbox-tools) to be available; Ardupilot requires their [`mavlogdump.py` script](https://stronnag.github.io/mwptools/Replaying-Ardupilot-logs/). If these additional tools are missing, their menu options will be disabled.
 
 * `otxlog` is replaced by `fl2ltm`
 * `bbsummary` is replaced by `flightlog2kml -summary`
