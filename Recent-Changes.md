@@ -51,7 +51,7 @@ Couple of new settings:
 
 ## 2021-11-08
 
-* Supports inav 4.0 [multi-mission](https://stronnag.github.io/mwptools/inav-4.0-multi-mission/)
+* Supports inav 4.0 [multi-mission](https://stronnag.github.io/mwptools/inav-4.0-multi-missions/)
 
 ## 2021-10-31
 
