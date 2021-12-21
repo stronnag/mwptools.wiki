@@ -4,6 +4,12 @@ The [mwp manual](https://stronnag.github.io/mwptools/) contains a more readable 
 
 ***
 
+## Recent Changes
+
+The recent changes log is [here](Recent-Changes)
+
+## Summary
+
 mwp is designed for contemporary Linux (e.g. Arch, Debian, Fedora, Ubuntu) and FreeBSD. [Installation Guide](Building-with-meson-and-ninja).
 
 mwp can also be used on MS Windows. To run mwp on Windows, you have the following options:
@@ -12,5 +18,3 @@ mwp can also be used on MS Windows. To run mwp on Windows, you have the followin
 * For Windows 10 users, it is also possible to [install and run mwp with WSL](mwp-in-WSL)
 * You can also build using [Cygwin](https://www.cygwin.com), see the [mwp on cygwin instructions](mwp-on-cygwin). A lot of work, better than Win10/WSL, less good  than Win11/WSLg
 * Within a virtual machine (Linux / FreeBSD guest OS), follow the Linux install guide.
-
-
