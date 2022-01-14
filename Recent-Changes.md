@@ -3,6 +3,10 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
+## 2022-01-14
+
+* Added SBS-1 Basestation ADSB protocol
+
 ## 2021-12-21
 
 * [Online manual](https://stronnag.github.io/mwptools/)
