@@ -1,6 +1,6 @@
 # mwp on Cygwin
 
-From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://linkify.me/XKhF8tF). It is the best performing Windows option.
+From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://linkify.me/XKhF8tF). It is the best performing Windows option after Windows 11 / wsl2g and is the most feature complete.
 
 * Runs from a desktop short cut
 * Audio works
