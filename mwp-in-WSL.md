@@ -116,7 +116,7 @@ The screenshot shows it replaying a blackbox log.
 
 # Limitations
 
-* Bugs in WSL/Ubuntu (that are not in native Ubuntu), causing frequent crashes, essentially unusable.
+* Bugs in WSL/Ubuntu (that are not in native Ubuntu), causing crashes.
 * Interaction with the UI sucks, in particular resizing dock panels is a bit 'hit and miss'
 * Auto-detection of serial devices is unlikely to work; in WSL2 even using a serial port may not be possible. See the [mwp Win11/WSL-g installation article](https://github.com/stronnag/mwptools/wiki/mwp-in-Windows-11---WSL-G) for the `ser2udp` workaround. This should work in Win10 as well.
 * If you want audio, please research the well documented Windows's [pulseaudio hacks](https://token2shell.com/howto/x410/enabling-sound-in-wsl-ubuntu-let-it-sing/) --- it works (sort of).
@@ -125,5 +125,5 @@ The screenshot shows it replaying a blackbox log.
 
 * Compared to native Linux (or even a Linux guest VM in a Windows host or Cygwin), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc.
 * Ultimately, interesting experiment, but **not usable** for anything serious; if anything, WSL1 worked better than WSL2.
-* [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a far better solution for running mwp in Windows 10.
-* Maybe the anticipated WSL-g will be better ....  yes it is!!
+* [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a better solution for running mwp in Windows 10.
+* Win11 / WSL2-g is a much better option than Win10 /WSL2.
