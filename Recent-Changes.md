@@ -5,7 +5,7 @@ If you want to see the gory details, Github provides a [formatted commit log](ht
 
 ## 2022-05-17 (5.137.666)
 
-Adds the capability to view stick positions during log replay. Requires [flightlog2kml](https://github.com/stronnag/bbl2kml) v 1.0.1.
+Adds the capability to view stick positions during log replay. Requires [flightlog2kml](https://github.com/stronnag/bbl2kml) v 1.0.1 or later.
 
 ### Example
 
