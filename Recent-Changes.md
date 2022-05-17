@@ -3,6 +3,10 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
+## 2022-05-17 (5.137.666)
+
+Adds the capability to view stick positions during log replay. Requires [flightlog2kml](https://github.com/stronnag/bbl2kml) v 1.0.1. 
+
 ## 2022-01-14
 
 * Added SBS-1 Basestation ADSB protocol
