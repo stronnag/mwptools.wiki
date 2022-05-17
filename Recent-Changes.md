@@ -5,7 +5,24 @@ If you want to see the gory details, Github provides a [formatted commit log](ht
 
 ## 2022-05-17 (5.137.666)
 
-Adds the capability to view stick positions during log replay. Requires [flightlog2kml](https://github.com/stronnag/bbl2kml) v 1.0.1. 
+Adds the capability to view stick positions during log replay. Requires [flightlog2kml](https://github.com/stronnag/bbl2kml) v 1.0.1.
+
+### Example
+
+![mwp sticks](images/mwp-sticks.png)
+
+* Craft is spiralling down to the right.
+* Pilot is inputting full up / left
+* This does not end well.
+
+The sticks window is not decorated and semi-transparent; it can be dragged around using standard Window Manager keys (e.g. Alt-mouse drag, Alt-F7)etc.
+
+If your Window Manager is not capable of managing this (or you just don't want this function), you can disable this feature via a `dconf` / `gsettings` key:
+
+```
+# default is true
+gsettings set org.mwptools.planner show-sticks false
+```
 
 ## 2022-01-14
 
