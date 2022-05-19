@@ -24,9 +24,9 @@ If your Window Manager is not capable of managing this (or you just don't want t
 gsettings set org.mwptools.planner show-sticks 'no'
 ```
 
-* 'yes' (default) : Stick position is shown during log replay in an undecorated window
-* 'no' : Not shown.
-* 'decorated' : Shown in a decorated window (for window managers can't cope well with un-decorated windows (e.g.WSL-G).
+* `yes` (default) : Stick position is shown during log replay in an undecorated window
+* `no` : Not shown.
+* `decorated` : Shown in a decorated window (for window managers can't cope well with un-decorated windows (e.g.WSL-G).
 
 ## 2022-01-14
 
