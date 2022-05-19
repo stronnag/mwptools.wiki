@@ -3,7 +3,7 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
-## 2022-05-17 (5.137.666)
+## 2022-05-19 (5.139.290)
 
 Adds the capability to view stick positions during log replay. Requires [flightlog2kml](https://github.com/stronnag/bbl2kml) v 1.0.1 or later.
 
@@ -17,12 +17,16 @@ Adds the capability to view stick positions during log replay. Requires [flightl
 
 The sticks window is not decorated and semi-transparent; it can be dragged around using standard Window Manager keys (e.g. Alt-mouse drag, Alt-F7)etc.
 
-If your Window Manager is not capable of managing this (or you just don't want this function), you can disable this feature via a `dconf` / `gsettings` key:
+If your Window Manager is not capable of managing this (or you just don't want this function), you can disable or modify this feature via a `dconf` / `gsettings` key:
 
 ```
-# default is true
-gsettings set org.mwptools.planner show-sticks false
+# default is "yes"
+gsettings set org.mwptools.planner show-sticks 'no'
 ```
+
+* 'yes' (default) : Stick position is shown during log replay in an undecorated window
+* 'no' : Not shown.
+* 'decorated' : Shown in a decorated window (for window managers can't cope well with un-decorated windows (e.g.WSL-G).
 
 ## 2022-01-14
 
