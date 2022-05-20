@@ -15,7 +15,7 @@ Adds the capability to view stick positions during log replay. Requires [flightl
 * Pilot is inputting full up / left
 * This does not end well.
 
-The sticks window is not decorated and semi-transparent; it can be dragged around using standard Window Manager keys (e.g. Alt-mouse drag, Alt-F7)etc.
+The sticks window is not decorated and semi-transparent; it can be dragged around using standard Window Manager keys (e.g. 'Super' or 'Alt'-mouse drag, 'Super' or 'Alt'-F7)etc.
 
 If your Window Manager is not capable of managing this (or you just don't want this function), you can disable or modify this feature via a `dconf` / `gsettings` key:
 
