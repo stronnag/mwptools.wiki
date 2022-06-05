@@ -1,5 +1,7 @@
 ## Power and screen management
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 There are a number of ways of managing the screen (inhibit screen saver etc.)
 
 * Use an external screen-saver manager such as [caffeine](https://extensions.gnome.org/extension/517/caffeine/)

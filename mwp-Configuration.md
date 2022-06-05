@@ -1,5 +1,7 @@
 # mwp Configuration
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 ## Overview
 
 mwp stores configuration in a number of places, to some degree at the developer's whim, but also in accordance with the data item's volatility.

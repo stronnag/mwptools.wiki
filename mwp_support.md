@@ -1,5 +1,7 @@
 # Support Policy
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 ## How, where
 
 * Github issues preferred

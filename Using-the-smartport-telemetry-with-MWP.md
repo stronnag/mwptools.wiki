@@ -1,5 +1,7 @@
 # Using the smartport telemetry
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 As of 2019-02-18, mwp implements smartport telemetry parsing.
 
 ## Configuring the Smartport telemetry device
@@ -26,7 +28,7 @@ Note that if you first connect using MSP (e.g. to upload a mission, mwp will get
 If you always use the same device for smartport, you can add the command option to `~/.config/mwp/cmdopts`; in this case you can launch an installed mwp from a desktop icon.
 
 ```
- cat ~/.config/mwp/cmdopts 
+ cat ~/.config/mwp/cmdopts
 # Default options for mwp
 --rings 50,20
 #--voice-command "spd-say -t female2 -e"
@@ -38,7 +40,7 @@ If you always use the same device for smartport, you can add the command option 
 --smartport 00:14:03:11:35:16
 ```
 
-When you invoke `mwp` with `--smartport`, you will see a new device **\*SMARTPORT\*** in the serial device drop down. In order to use it, you must first close (disconnect) any MSP device, and open (Connect) to the `*SMARTPORT*` device.`mwp` is now taking telemetry from your Taranis serial port. 
+When you invoke `mwp` with `--smartport`, you will see a new device **\*SMARTPORT\*** in the serial device drop down. In order to use it, you must first close (disconnect) any MSP device, and open (Connect) to the `*SMARTPORT*` device.`mwp` is now taking telemetry from your Taranis serial port.
 
 ### Wired connection
 
@@ -55,7 +57,7 @@ In the `samples/frsky` directory, there is a replay tool that will replay captur
 ```
 $ cd mwptools/samples/frsky
 # use the replay tool, we can connect / disconnect from mwp as we wish ...
-$ ./sport_tcp_replay.rb s-port-short.log 
+$ ./sport_tcp_replay.rb s-port-short.log
 ++ New session ::1:39458
 -- Close session
 ++ New session ::1:39576
@@ -103,16 +105,16 @@ This function is possibly not yet complete:
 
 ## Caveats
 
-If you use mwp for long flights (> 30 minutes), on memory constrained systems (VMs in particular), you may find mwp gets killed by the Linux kernel OOM (Out of memory) function. 
+If you use mwp for long flights (> 30 minutes), on memory constrained systems (VMs in particular), you may find mwp gets killed by the Linux kernel OOM (Out of memory) function.
 
 Telemetry (smaprt port and LTM) can generate a lot of points, which the geo library used by mwp will store in memory. You can limit the number of points stored (but the line trail is still plotted) with mwp's -S npoints option
 
-mwp -S 4096 # only keep last 4096 points. 
+mwp -S 4096 # only keep last 4096 points.
 You can make this permanent by putting the -S setting into ~/.config/mwp/cmdopts, thusly:
 
 ```
-$ cat ~/.config/mwp/cmdopts 
-# Default options for mwp, leading # is a comment 
+$ cat ~/.config/mwp/cmdopts
+# Default options for mwp, leading # is a comment
 --rings 50,20
 # only keep 4096 points (tune for your free memory)
 -S 4096
@@ -146,4 +148,3 @@ Information on using the Taranis serial port: https://github.com/opentx/opentx/w
 [[Step by step guide to building a BT adaptor for a Taranis TX|Building-a-bluetooth-adapter-for-Taranis-S-port-telemetry-for-MWP]]. It's somewhat Windows orientated; Linux users will find it even easier, just use mwp's `clitool -n [-b baud] [-d device] ` as the terminal to configure your BT device.
 
 mwp issue : https://github.com/stronnag/mwptools/issues/19
-

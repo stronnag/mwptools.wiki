@@ -1,5 +1,8 @@
 # Replaying Video in mwp
 
+
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 To my surprise, there have been a few requests for a video replay function:
 
 * In ground station mode, in order to repeat the FPV feed to the mwp screen, presumably for the enjoyment of spectators;

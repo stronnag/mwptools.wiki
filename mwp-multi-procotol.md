@@ -1,5 +1,7 @@
 # "Serial" device support
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 mwp supports a number of different data transports for "serial" protocols:
 
 * Real serial devices (USB TTL (VCP) etc.)

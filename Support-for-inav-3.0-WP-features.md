@@ -1,5 +1,7 @@
 # mwp and inav 3.0 Mission Updates
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 ## Overview
 
 inav 3.0 adds a couple of changes to inav mission planning:
@@ -99,4 +101,3 @@ Of course, it's not necessary to use the new dialogues to set or change the new 
 The [inav wiki](https://github.com/iNavFlight/inav/wiki/MSP-Navigation-Messages) describes WP mission parameters in some detail.
 
 Discussion of the meaning of ["sea level"](https://github.com/stronnag/mwptools/wiki/Mission-Elevation-Plot-and-Terrain-Analysis#datums). It's confusing.
-

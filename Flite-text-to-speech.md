@@ -1,6 +1,8 @@
 Flite Text to Speech
 ====================
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 ## Overview
 
 As of 2018-05-16 or so, mwp can use the `flite` text to speech engine. Flite is enabled if:
@@ -19,10 +21,10 @@ Flite provides reasonable quality voices with low overhead, including some femal
 
 Flite is configured using two `gsettings` keys:
 
-| Key | Usage | 
-| --- | ----- | 
+| Key | Usage |
+| --- | ----- |
 | `speech-api` | Defines the speech api to be used, one of `none`, `espeak`, `speechd` or `flite`  |
-| `flite-voice` | The voice file to be used. If not specified, the internal `slt` (female) voice is used. The value takes the absolute path name to a voice file, optionally followed by a `,` and a floating point speed factor (see below) | 
+| `flite-voice` | The voice file to be used. If not specified, the internal `slt` (female) voice is used. The value takes the absolute path name to a voice file, optionally followed by a `,` and a floating point speed factor (see below) |
 
 ```
 $ gsettings set org.mwptools.planner speech-api flite
@@ -66,4 +68,4 @@ $ ./ftest < mwp.txt # speak mwp like phrases using default voice
 $ ./ftest cmu_us_clb.flitevox,0.9 < mwp.txt # speak mwp like phrases using external voice file, with relative rate (0.9)
 ```
 
-Note: this test programme will work with flite 1.x; though you can only use the default 'kal' voice (you cannot load 'better' voices). 
+Note: this test programme will work with flite 1.x; though you can only use the default 'kal' voice (you cannot load 'better' voices).

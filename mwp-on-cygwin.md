@@ -1,5 +1,7 @@
 # mwp on Cygwin
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://linkify.me/XKhF8tF). It is the best performing Windows option after Windows 11 / wsl2g and is the most feature complete.
 
 * Runs from a desktop short cut
@@ -58,7 +60,7 @@ It's quite easy to install the dependencies as follows:
 
   ```
   cd mwptools
-  # one off 
+  # one off
   meson build --buildtype=release --strip --prefix /usr
   # each build
   cd build

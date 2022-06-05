@@ -1,5 +1,7 @@
 # Mission Elevations
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 ## Overview
 
 Prior to inav 3.0, mission altitudes are relative to the HOME (arming) location, which is not part of a mission definition. As a result, the pilot has to be ensure by some other means that the mission will clear any raised elevations on the mission path. For inav 3.0, missions may be either relative to home or absolute (above a [datum, see below](#datums)).
@@ -118,12 +120,12 @@ Due to the granularity of the AMSL grid used by GPS and the gravity based Bing S
 
 ## So who's right?
 
-Many years ago, I took a GPS up South Barrule. 
+Many years ago, I took a GPS up South Barrule.
 
 ![barrule](https://user-images.githubusercontent.com/158229/129704384-a91904b9-becc-435d-9c38-9bc0fa31563d.png)
 
 It reads 485m, this pretty much agrees with the OS (Survey) height (AMSL). So the real issue is with the DEM available online (either Bing or Google). The 'sealevel" height DEM reports **for this location** is c. 13m below Ordnance Survey AMSL value whilst the WGS84 ellipsoid value is 43m above the OS AMSL value.
- 
+
 ## Command line help and options
 
 ```

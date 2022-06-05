@@ -1,8 +1,10 @@
 ## Serial USB Rarely Asked Questions
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 Fortunately Linux users rarely suffer from the USB serial (driver) issues that seem to inflict Windows users. Usually drivers are automatically detected, loaded and just work. Unless you happen to have the misfortune to own a Dell laptop ...
 
-This article describes some steps you an take to identify such issues, and some clues as to how you might rectify the problem. 
+This article describes some steps you an take to identify such issues, and some clues as to how you might rectify the problem.
 See also the [earlier wiki article, Serial-USB-checklist](https://github.com/stronnag/mwptools/wiki/Serial-USB-checklist).
 
 ## Basics

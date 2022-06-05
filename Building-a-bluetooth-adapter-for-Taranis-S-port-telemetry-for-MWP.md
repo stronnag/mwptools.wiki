@@ -1,5 +1,7 @@
 # Adding Bluetooth to your Taranis radio or R9M module for S-Port Telemetry
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 These instructions are for those people who have a Frsky radio, fly a drone / plane, equipped with a flight controller (like iNav), and want to visualize the S-port telemetry data on a laptop screen, including a moving map / track, while in flight using MWP.
 
 It could be used for any program, but as far as I'm aware, MWP is the only program available, that can be used.

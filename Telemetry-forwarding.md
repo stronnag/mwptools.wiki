@@ -1,5 +1,7 @@
 # Telemetry Forwarding
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 ## Introduction
 
 Forwarding to intended to be used where you want to send the data received by mwp from the aircraft on to another device. Typically this would be an  antenna tracker that improves the range of the video / telemetry radio / long range control radio system.
@@ -9,11 +11,11 @@ So in the daigram, mwp (ground station) and the aircraft exchange data by means 
 When armed, the telemetry system receives telemetry data (flight monitoring data) from the aircraft which is displayed on the ground station. For iNav, this is typically and most efficiently done using LTM (Lightweight Telemetry), a unidirectional protocol that is pushed from the aircraft.
 
 In order for the antenna tracker to do its job, it also needs some of the telemetry data in order to position the antenna (aircraft position  / altitude at least). mwp forwarding provides the capability to forward some or all of the telemetry data to the secondary device (the antenna tracker). mwp telemetry forwarding provides a flexible approach; there can be different baud rates between the air and ground sides and selective filtering according to defined settings can be imposed (the default being to forward only the LTM subset common to iNav and the open source antenna tracker [Ghettostation](
-http://www.wedontneednasa.com/2013/04/ghettostation-arduino-based.html). If you elect to forward all received data (both MSP and LTM), then the data from uploaded mission verification would be forwarded as well, but this is a side affect rather than an expected use case. 
+http://www.wedontneednasa.com/2013/04/ghettostation-arduino-based.html). If you elect to forward all received data (both MSP and LTM), then the data from uploaded mission verification would be forwarded as well, but this is a side affect rather than an expected use case.
 
 ![forwarding](https://i.imgur.com/MPXVntc.png)
 
-mwp can forward either LTM or Mavlink to a ghettostation. 
+mwp can forward either LTM or Mavlink to a ghettostation.
 
 ## Settings
 
@@ -33,7 +35,7 @@ If you only ever use the same device, it can get set in `~/.config/mwp/cmdopts`:
 # Default options for mwp
 --rings 50,20
 #--wayland
---forward-to 00:14:03:11:35:16 
+--forward-to 00:14:03:11:35:16
 --dont-maximise
 -S 5000
 ```
@@ -59,4 +61,3 @@ The `min*` variant sends just the data necessary for antenna tracking, rather th
 Or in `dconf-editor`
 
 ![dconf-editor](https://raw.githubusercontent.com/wiki/stronnag/mwptools/images/forward-setting.png)
-

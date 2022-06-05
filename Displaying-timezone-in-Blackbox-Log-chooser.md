@@ -1,5 +1,7 @@
 # Introduction
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 In iNav 2.0, there are some new timezone and 'daylight saving` (DST) options to provide a better timestamp in blackbox logs. mwp displays the this time in its blackbox log chooser; however the time zone is displayed as a numeric offset and there is always the possibility that the pilot has not configured the FC for DST, so it may be incorrect.
 
 In order to provide a nicer (better) experience in mwp, the user can choose to have mwp display the relevent local time and time zone using the machine's location in the blackbox log to determine the correct zone.
@@ -10,14 +12,14 @@ mwp can generate a timezone from one of two sources:
 * A local application
 * An internet service
 
-each of these requires some effect from the user and a configuration setting in mwp. 
+each of these requires some effect from the user and a configuration setting in mwp.
 If both sources are configured, mwp will use the local application.
 
 ## geonames.org internet TZ service
 
 geonames.org provides a RESTful web service that will return the time zone from a latitude and longitude. In order to use this service, it is necessary to:
 * Sign up for a free account at  http://www.geonames.org/login.
-* After the account is validated, enable free API access. 
+* After the account is validated, enable free API access.
 
 Configure mwp to use geonames for TZ lookups:
 ```
@@ -92,7 +94,3 @@ Here's what the result looks like:
 ![TZ Example](images/tz-example.png)
 
 Note that mwp now also zooms into the blackbox location as it analyses the BB file.
-
-
-
-

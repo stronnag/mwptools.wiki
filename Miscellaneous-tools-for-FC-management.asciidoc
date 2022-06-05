@@ -2,6 +2,8 @@
 Jonathan Hudson <https://github.com/stronnag/mwptools>
 2018-03
 
+**Obsolete article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 == Overview
 
 This documents a number of command line tools that are provided by mwptools. Note that not all these tools are built or installed by default; it may be necessary to enter a source directory and invoke `make && sudo make install` or `ninja` in situ, or copy a script to a directory on `$PATH`.

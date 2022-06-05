@@ -1,3 +1,5 @@
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 The users using mwp (inav-configurator etc.) must be members of a group that has read/write access to the serial ports.
 
 * On Arch (and derivatives) `uucp`
@@ -10,7 +12,7 @@ sudo usermod -aG dialout user_name
 # or             uucp on Arch
 # user must log out and log in again
 ```
-This fixes about 99% of serial issues. 
+This fixes about 99% of serial issues.
 
 Other points:
 
@@ -35,4 +37,3 @@ Other points:
     fi
   done
   ```
-

@@ -1,5 +1,7 @@
 ## Use case
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 **mwp** povides a pseudo-map proxy that just gives you a black map. This may be useful for a number of use-cases:
 
 * privacy

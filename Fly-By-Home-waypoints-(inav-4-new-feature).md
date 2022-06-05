@@ -1,5 +1,7 @@
 # Fly By Home Waypoints
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 ## Introduction
 
 For inav 4.0, courtesy of developer @breadoven, there will be a "FlyBy Home" (FBH) waypoint modifier.

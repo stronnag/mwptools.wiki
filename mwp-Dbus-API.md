@@ -1,5 +1,7 @@
 # Introduction
 
+**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+
 mwp provides a Dbus API to permit remote control or monitoring of mwp by third party applications.
 
 Dbus is a common Linux API for inter-process communications, and can be used from most programming languages. `mwptools/samples` provides examples in `python`, `ruby` and `bash`.
