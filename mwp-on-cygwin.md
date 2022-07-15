@@ -1,6 +1,6 @@
 # mwp on Cygwin
 
-**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+Legacy Article. Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
 
 From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://linkify.me/XKhF8tF). It is the best performing Windows option after Windows 11 / wsl2g and is the most feature complete.
 
@@ -54,6 +54,8 @@ It's quite easy to install the dependencies as follows:
   apt-cyg install $(zcat mwptools/docs/cygwin-example-packages.txt.gz)
   ```
 
+* Reportedly (#120), `libgstinterfaces1.0-devel` is also required.
+
 * Install `ninja` and `meson` (now done by the above package list)
 
 * Build mwp
@@ -69,25 +71,31 @@ It's quite easy to install the dependencies as follows:
 
 # Runtime
 
-It's convenient to set the following in `.bashrc`
+For blackbox replay, you need the **Windows** versions of 
+* flightlog2kml / fl2ltm
+* blackbox_decode
+
+These need to be installed in a place where they can be found by their caller (mwp must be able to find fl2ltm, fl2ltm must be able to find blackbox_decode).
+
+For terrain analysis, **Windows** versions of:
+* mwp-plot-elevations
+* gnuplot
+
+It's convenient to set the following in `.bash_profile`
 
 ```
 export DISPLAY=:0
 export NO_AT_BRIDGE=1
 # for VcXsvr, MobaXterm does not need it.
 export LIBGL_ALWAYS_INDIRECT=Y
-# check you have a docs/mwp.bat without "bash -i", otherwise this is fork bomb :)
-if test -z "$DBUS_SESSION_BUS_ADDRESS" ; then
- exec dbus-run-session -- bash
-fi
 ```
-The X server (MobaXterm, VcXsrv) must be running, it may be convenient to start this automatically from the Windows Startup directory (for VcXsrv).
 
-A Windows batch file is provided that may be used as a desktop shortcut `docs/mwp.bat`
+The X server (MobaXterm, VcXsrv) must be running, it may be convenient to start this automatically from the Windows Startup directory.
 
-A Windows icon is provided (`common/mwp_icon.ico`)
+A Windows batch file is provided that may be used as a desktop shortcut `docs/mwp-cywin.bat`; it may need customising.
+
+A Windows icon is provided (`src/common/mwp_icon.ico`)
 
 ![mwp on WSL](images/mwp-cygwin.png)
 
-
-No support is offered for running under cygwin.
+In theory, no support is offered for running under cygwin.
