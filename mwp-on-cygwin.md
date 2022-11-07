@@ -5,7 +5,7 @@ Legacy Article. Please check the [manual](https://stronnag.github.io/mwptools/) 
 From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://linkify.me/XKhF8tF). It is the best performing Windows option after Windows 11 / wsl2g and is the most feature complete.
 
 * Runs from a desktop short cut
-* Audio works
+* Audio works (sort of)
 * Easy device names translation
 
 ## Installation
@@ -84,9 +84,10 @@ For terrain analysis, **Windows** versions of:
 It's convenient to set the following in `.bash_profile`
 
 ```
+# This *may* work, otherwise it may be necessary to set DISPLAY to the IP address of the Windows host (export DISPLAY=a.b.c.d:0, where a.b.c.d = IP of Windows host)
 export DISPLAY=:0
 export NO_AT_BRIDGE=1
-# for VcXsvr, MobaXterm does not need it.
+# for VcXsvr, MobaXterm does not need it. ***In fact, it will crash mwp with it set****
 export LIBGL_ALWAYS_INDIRECT=Y
 ```
 
