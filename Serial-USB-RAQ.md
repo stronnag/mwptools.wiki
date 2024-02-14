@@ -43,8 +43,19 @@ It is necessary that your user has read / write access to the USB serial device.
   ```
   $ id
   uid=1000(jrh) gid=1000(jrh) groups=1000(jrh),983(systemd-journal),986(uucp),998(wheel)
+  ``` 
 
 Now you can try the device with **mwp** or the **inav configurator**; both should recognise the device (`/dev/ttyACMO`) and offer it as the default device: we already have a good assurance that the device will work, because `dmesg` shows the correct Manufacturer and Product.
+
+Note: If you're using `systemd` as your init system, then you can just use `tag` `uaccess` to avoid the user / group thing, `udev` rule:
+
+```
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", MODE="0660", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_CANDIDATE}="0"
+
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0660", TAG+="uaccess"
+```
+
+The `ENV` statements prevent ModemManager from hijacking the connection.
 
 ## When it doesn't work
 
