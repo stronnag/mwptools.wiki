@@ -15,7 +15,7 @@ It can be accessed in (at least) two ways:
 
   As an INAV mission can have 120 points, these restrictions are less than useful for annotating a mission and prohibitive for terrain analysis or line of sight analysis.
 
-* AWS S3 direct download. It is possible to download 1°x1° tiles from an Amazon S3 bucket without restriction. These tiles are in the well known HGT format, 1  Arc second resolution. The tiles in the S3 bucket are Gzipped. These can be stored locally and accessed on demand. Bicubic interpolated data is comparable in quality to OpenTopo.
+* AWS S3 direct download. It is possible to download 1°x1° tiles from an Amazon S3 bucket without restriction. These tiles are in the well known HGT format, 1  Arc second resolution. The tiles in the S3 bucket are Gzipped. These can be stored locally and accessed on demand. Bilinear interpolated data is comparable in quality to OpenTopo.
 
 ## Usage
 
