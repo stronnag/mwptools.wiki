@@ -3,7 +3,7 @@
 Documented / instrumented tests of mwp and the INAV Configurator against low bandwidth devices.
 Tested with a F405 flight controller, hosted on Arch Linux x86_64.
 
-The test mission comprises 120 points, and the test simply involves:
+The [test mission](data/max-mission.mission) comprises 120 points, and the test simply involves:
 
 * Upload the mission to the flight controller
 * Download the mission from the flight controller
