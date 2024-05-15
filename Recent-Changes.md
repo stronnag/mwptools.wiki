@@ -3,6 +3,11 @@
 As mwptools does not really make releases (though there is a somewhat current `.deb` file), this page provides notice of significant changes.
 If you want to see the gory details, Github provides a [formatted commit log](https://github.com/stronnag/mwptools/commits/master).
 
+## 2024-05-14
+
+(Optionally) requires a `protobuf-c` development package in order to support `readsb` protobuf
+format ADSB reports.
+
 ## 2022-05-19 (5.139.290)
 
 Adds the capability to view stick positions during log replay. Requires [flightlog2kml](https://github.com/stronnag/bbl2kml) v 1.0.1 or later.

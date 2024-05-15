@@ -1,0 +1,149 @@
+# mwp and Configurator low bandwidth device performance evaluation.
+
+Documented / instrumented tests of mwp and the INAV Configurator against low bandwidth devices.
+Tested with a F405 flight controller, hosted on Arch Linux x86_64.
+
+The test mission comprises 120 points, and the test simply involves:
+
+* Upload the mission to the flight controller
+* Download the mission from the flight controller
+* Verify that the mission had been correctly "round-tripped"
+* Record the times taken (and any errors).
+
+## Test 1 CC2451 BLE
+
+Probably the worst serial device I own. Ridiculously small h/w buffers, very slow.
+Tests are performed using `mwp-ble-bridge -t` to generate a TCP server, as the Configurator appears not to recognise BLE devices on Linux. This means all applications are using the same infrastructure to access the device (mwp can access the BLE device directly; using the bridge just makes it the same everywhere, including WSL access to the device).
+
+### mwp
+
+#### Version ID
+```
+$ mwp --version --build-id
+7.135.494 7997d2bc (development)
+```
+
+#### Upload to FC
+
+```
+14:35:54.078829 Start mission upload for 120 points
+14:36:30.068279 mission uploaded for 120 points
+```
+So c. 36 seconds to upload the mission.
+
+#### Download from FC
+
+```
+14:37:02.154259 Received nav_wp_multi_mission_index: 1
+14:37:21.466484 Download completed #120 (0)
+```
+So c. 18 seconds to download the mission.
+
+### Configurator
+
+#### Version ID
+
+```
+$ git rev-parse --short HEAD 2>/dev/null
+b717b2b3
+```
+
+Master (8.0.0) as of 2024-05-14
+
+#### Upload to FC
+
+Visually timed from clicking icon until icon becomes sensitive again, took 101 seconds.
+
+#### Download from FC
+
+Visually timed from clicking icon until icon becomes sensitive again, took 44 seconds.
+
+### Summary
+
+Both applications coped with the very weak CC2451 device.
+
+| Application | Upload | Download |
+| ----------- | ------ | -------- |
+| mwp linux | 36s | 18s |
+| mwp WSL | 37s | 20s |
+| Configurator (Linux) | 101s | 44s |
+
+The Configurator is consistently slower and both applications take longer to upload that download. The WSL overhead is insignificant, particularly considering that there is double virtualisation (Win11 in Linux KVM host running the WSL VM for Ubuntu 22.04).
+
+## Test 2 HC-12 Radio
+
+A c. 2016 vintage small form factor / low bandwidth data radio.
+
+Tested on both platforms via a CP2102 USB to UART Bridge at 9600 baud.
+
+### mwp
+
+#### Version ID
+```
+$ mwp --version --build-id
+7.135.494 7997d2bc (development)
+```
+
+#### Upload to FC
+
+```
+15:21:04.409928 Start mission upload for 120 points
+15:21:19.521475 mission uploaded for 120 points
+```
+So c. 15 seconds to upload the mission.
+
+#### Download from FC
+
+```
+15:21:40.003163 Received nav_wp_multi_mission_index: 1
+15:21:55.023486 Download completed #120 (0)
+```
+So c. 15 seconds to download the mission.
+
+### Configurator
+
+#### Version ID
+
+```
+$ git rev-parse --short HEAD 2>/dev/null
+b717b2b3
+```
+
+Master (8.0.0) as of 2024-05-14
+
+#### Upload to FC
+
+Visually timed from clicking icon until icon becomes sensitive again, took 38 seconds.
+
+#### Download from FC
+
+Visually timed from clicking icon until icon becomes sensitive again, took 39 seconds.
+
+### Summary
+
+Both applications coped with the old but reliable HC-12.
+
+| Application | Upload | Download |
+| ----------- | ------ | -------- |
+| mwp Linux | 15s | 15s |
+| mwp WSL | 17s | 16s |
+| Configurator (Linux) | 38s | 39s |
+
+The Configurator is again consistently slower.
+The WSL overhead is insignificant, particularly considering that there is double virtualisation (Win11 in Linux KVM running the WSL VM for Ubuntu 22.04); Win11/WSL is using `mwp`'s `ser2udp` bridge to access the USB-TTL device.
+
+## Overall impression
+
+* Both applications work with low bandwidth / inadequately buffered devices.
+* No errors / timeouts / retries were shown in any test
+* WSL performs acceptably. Little impact from either double virtualisation or `ser2udp` serial bridge.
+
+In all cases, the mission was correctly "round-tripped" through the FC.
+
+To my surprise, Configurator 7.1.1 was able to complete the HC-12 test as well (not tested on CC2451):
+
+| Application | Device | Upload | Download |
+| ----------- | ------ | -------- | ------ |
+| Configurator 7.1.1 | HC-12 | 35s | 35s |
+
+Faster than Configurator 8.0.0, slower than mwp.
