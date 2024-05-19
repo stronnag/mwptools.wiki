@@ -8,7 +8,7 @@ It is also possible to interrogate the FC and display this data in [mwp](https:/
 
 ## Requirements
 
-* Vehicle fitted with PingRX or TT-SC1 ADSB receiver
+* Vehicle fitted with PingRX or TT-SC1 ADSB receiver (or simulated as described below)
 * INAV UART configured to receive MAVlink telemetry
 * GCS that can poll for `MSP2_ADSB_VEHICLE_LIST`.
 
@@ -37,7 +37,7 @@ serial 7 17 115200 115200 0 115200
 * Simulated ADSL / MAVlink `TRAFFIC REPORT / ADSB VEHICLE` data is provided to the SITL MAVLink port by:
 ```
 mwp-mavlink-traffic-sim -d tcp://localhost:5766 -c 54.355193,-4.523159
-####                                     # The `-c` option defines the centre of the swarm, you can use any location.
+##### The `-c` option defines the centre of the swarm, you can use any location.
 ```
 * Alternately (for platforms for which `mwp-mavlink-traffic-sim` is difficult), a [zstd compressed 5 minute recording](http://jrh.sdf-eu.org/inav/jurby-mav-adsb.rawlog.zst) of  MAVlink `TRAFFIC REPORT / ADSB VEHICLE` data can be decompressed and then replayed using the cross-platform [mwp-log-replay](https://github.com/stronnag/mwptools/tree/master/cmd/mwp-log-replay).:
 ```
