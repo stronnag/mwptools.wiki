@@ -69,3 +69,9 @@ fi
 echo $REBASE
 (fl2sitl --minimal $REBASE &) && inav_SITL --path ~/.config/sitl/$EEPROM --sim xp
 ```
+### Sample Output 
+
+Various aircraft (and a balloon).
+
+
+![Screenshot from 2024-05-19 12-48-51](https://github.com/stronnag/mwptools/assets/158229/1a0b082d-2a61-4a56-a925-f96c23d2da81)
