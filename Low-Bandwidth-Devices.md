@@ -44,7 +44,7 @@ So c. 18 seconds to download the mission.
 #### Version ID
 
 ```
-$ git rev-parse --short HEAD 2>/dev/null
+$ git rev-parse --short HEAD
 b717b2b3
 ```
 
@@ -105,7 +105,7 @@ So c. 15 seconds to download the mission.
 #### Version ID
 
 ```
-$ git rev-parse --short HEAD 2>/dev/null
+$ git rev-parse --short HEAD
 b717b2b3
 ```
 
@@ -119,18 +119,68 @@ Visually timed from clicking icon until icon becomes sensitive again, took 38 se
 
 Visually timed from clicking icon until icon becomes sensitive again, took 39 seconds.
 
+
+## Test 3 E45-TTL-100 LoRa
+
+A c. 2017 vintage LoRa transparent serial radio. One of the earlier small factor commercial LoRa radios, so probbaly not as efficient as more modern examples.
+
+Tested on both platforms via a CP2102 USB to UART Bridge at 9600 baud (9600 airspeed).
+
+### mwp
+
+#### Version ID
+```
+mwp --version --build-id
+7.140.407 752b6ad7
+```
+
+#### Upload to FC
+
+```
+15:50:18.048333 Start mission upload for 120 points
+15:50:53.106723 mission uploaded for 120 points
+```
+So c. 35 seconds to upload the mission.
+
+#### Download from FC
+
+```
+16:16:32.215014 Start download for 120 WP
+16:16:32.215035 Received nav_wp_multi_mission_index: 1
+16:17:07.119474 Download completed #120 (0)
+```
+So c. 35 seconds to download the mission.
+
+### Configurator
+
+#### Version ID
+
+```
+$ git rev-parse --short HEAD
+71817afc
+```
+
+Master (8.0.0) as of 2024-05-19
+
+#### Upload to FC
+
+Visually timed from clicking icon until icon becomes sensitive again, took 142 seconds.
+
+#### Download from FC
+
+Visually timed from clicking icon until icon becomes sensitive again, took 141 seconds.
+
 ### Summary
 
-Both applications coped with the old but reliable HC-12.
+Both applications coped with the old LoRa ET45-TTL-100.
 
 | Application | Upload | Download |
 | ----------- | ------ | -------- |
-| mwp Linux | 15s | 15s |
-| mwp WSL | 17s | 16s |
-| Configurator (Linux) | 38s | 39s |
+| mwp Linux | 35s | 35s |
+| Configurator (Linux) | 142s | 141s |
 
 The Configurator is again consistently slower.
-The WSL overhead is insignificant, particularly considering that there is double virtualisation (Win11 in Linux KVM running the WSL VM for Ubuntu 22.04); Win11/WSL is using `mwp`'s `ser2udp` bridge to access the USB-TTL device.
+WSL was not tested, but based on earlier results, I would expect mwp / WSL to be similar to the Linux performance.
 
 ## Overall impression
 
