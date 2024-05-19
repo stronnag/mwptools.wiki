@@ -73,5 +73,6 @@ echo $REBASE
 
 Various aircraft (and a balloon).
 
-
 ![Screenshot from 2024-05-19 12-48-51](https://github.com/stronnag/mwptools/assets/158229/1a0b082d-2a61-4a56-a925-f96c23d2da81)
+
+Note: mwp is polling the SITL with `MSP2_ADSB_VEHICLE_LIST` to obtain the ADSB contacts.
