@@ -39,7 +39,7 @@ serial 7 17 115200 115200 0 115200
 mwp-mavlink-traffic-sim -d tcp://localhost:5766 -c 54.355193,-4.523159
 ##### The `-c` option defines the centre of the swarm, you can use any location.
 ```
-* Alternately (for platforms for which `mwp-mavlink-traffic-sim` is difficult), a [zstd compressed 5 minute recording](http://jrh.sdf-eu.org/inav/jurby-mav-adsb.rawlog.zst) of  MAVlink `TRAFFIC REPORT / ADSB VEHICLE` data can be decompressed and then replayed using the cross-platform [mwp-log-replay](https://github.com/stronnag/mwptools/tree/master/cmd/mwp-log-replay).:
+* Alternately (for platforms for which `mwp-mavlink-traffic-sim` is difficult), a [zstd compressed 10 minute recording](http://jrh.sdf-eu.org/inav/jurby-mav-adsb.rawlog.zst) of  MAVlink `TRAFFIC REPORT / ADSB VEHICLE` data can be decompressed and then replayed using the cross-platform [mwp-log-replay](https://github.com/stronnag/mwptools/tree/master/cmd/mwp-log-replay).:
 ```
 mwp-log-replay -d tcp://localhost:5766 jurby-mav-adsb.rawlog
 ```
