@@ -4,7 +4,7 @@
 
 From INAV (7.1?), it is possible to receive general aviation (GA) Automatic Dependent Surveillance–Broadcast (ADSB) reports to the flight controller and shown on the OSD.
 
-It is also possible to interrogate the FC and display this data in [mwp](https://github.com/stronnag/mwptools) or other MSP capable GCS that implements `MSP2_ADSB_VEHICLE_LIST`. [mwp](https://github.com/stronnag/mwptools)  provides this capability and it may also be available in the INAV Configurator 8.0
+It is also possible to interrogate the FC and display this data in [mwp](https://github.com/stronnag/mwptools) or other MSP capable GCS that implements `MSP2_ADSB_VEHICLE_LIST`. [mwp](https://github.com/stronnag/mwptools)  provides this capability and it will also be available in the INAV Configurator 8.0 (globally; it probably worked in 7.1.1 if the aircraft was east of the prime meridian and north of the equator).
 
 ## Requirements
 
