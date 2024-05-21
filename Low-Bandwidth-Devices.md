@@ -74,7 +74,7 @@ The Configurator is consistently slower and both applications take longer to upl
 
 A c. 2016 vintage small form factor / low bandwidth data radio.
 
-Tested on both platforms via a CP2102 USB to UART Bridge at 9600 baud.
+Tested with a CP2102 USB to UART Bridge at 9600 baud.
 
 ### mwp
 
@@ -124,7 +124,7 @@ Visually timed from clicking icon until icon becomes sensitive again, took 39 se
 
 A c. 2017 vintage LoRa transparent serial radio. One of the earlier small factor commercial LoRa radios, so probbaly not as efficient as more modern examples.
 
-Tested on both platforms via a CP2102 USB to UART Bridge at 9600 baud (9600 airspeed).
+Tested via a CP2102 USB to UART Bridge at 9600 baud (9600 airspeed).
 
 ### mwp
 
@@ -169,6 +169,14 @@ Visually timed from clicking icon until icon becomes sensitive again, took 142 s
 #### Download from FC
 
 Visually timed from clicking icon until icon becomes sensitive again, took 141 seconds.
+
+## Test 4 E220-900T22D LoRa
+
+A more recent LoRa transparent serial radio.
+
+Tested via a CP2102 USB to UART Bridge at 9600 baud (9600 airspeed).
+
+Only `mwp` was tested, requiring 30s for both upload and download, an improvement over the older LoRa device.
 
 ### Summary
 
