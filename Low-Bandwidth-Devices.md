@@ -190,17 +190,7 @@ Tested via a CP2102 USB to UART Bridge at 9600 baud (9600 airspeed).
 
 Only `mwp` was tested, requiring 30s for both upload and download, an improvement over the older LoRa device.
 
-## Test 5 pl2303 USB-TTL at 2400 baud
-
-To establish some ground truth; a wired device using 2400 baud.
-
-`mwp` was tested, requiring 20s for both upload and download.
-
-The INAV Configurator was also tested, requiring 75s seconds for both upload and download.
-
-So wired is faster at 2400 baud that many wireless at notionally faster speeds.
-
-## Test 6 SiK / 3DR
+## Test 5 SiK / 3DR
 
 The old faithfully. Rock solid, well buffered. 64k air speed / 115k ground speed via HC05 Bluetooth (legacy RFCOMM)/
 
@@ -210,18 +200,44 @@ The INAV Configurator was also tested, requiring 160s seconds for both upload an
 
 Still the short range wireless champion, at least for mwp.
 
+## Test 6 pl2303 USB-TTL at 2400 baud
+
+To establish some ground truth; a wired device using 2400 baud.
+
+`mwp` was tested, requiring 20s for both upload and download.
+
+The INAV Configurator was also tested, requiring 75s seconds for both upload and download.
+
+So wired is faster at 2400 baud that many wireless options at notionally faster speeds.
+
 ## Overall impression
 
+| Device        | Application  | Upload (s) | Download (s) |
+|---------------|--------------|------------|--------------|
+| CC2541        | mwp          | 36s        | 18s          |
+| CC2541        | mwp (WSL)    | 37s        | 20s          |
+| CC2541        | Configurator | 101s       | 44s          |
+| HC-12         | mwp          | 15s        | 15s          |
+| HC-12         | Configurator | 39s        | 38s          |
+| E45-TTL-100   | mwp          | 35s        | 35s          |
+| E45-TTL-100   | Configurator | 142s       | 141s         |
+| E220-900T22D  | mwp          | 30s        | 30s          |
+| E220-900T22D  | Configurator | -          | -            |
+| SiK (3DR)     | mwp          | 15s        | 15s          |
+| SiK (3DR)     | Configurator | 161s       | 160s         |
+| pl2303 (2400) | mwp          | 20s        | 20s          |
+| pl2303 (2400) | Configurator | 76s        | 75s          |
+
 * Both applications work with low bandwidth / inadequately buffered devices.
-* No errors / timeouts / retries were shown in any test
+* No errors / timeouts / retries were shown in any test or application
 * WSL performs acceptably. Little impact from either double virtualisation or `ser2udp` serial bridge.
 
 In all cases, the mission was correctly "round-tripped" through the FC.
 
-To my surprise, Configurator 7.1.1 was able to complete the HC-12 test as well (not tested on CC2451):
+To my surprise, Configurator 7.1.1 was able to complete the HC-12 test as well (only devices not tested on 7.1.1):
 
-| Application | Device | Upload | Download |
-| ----------- | ------ | -------- | ------ |
-| Configurator 7.1.1 | HC-12 | 35s | 35s |
+| Device | Applciation        | Upload (s) | Download (s) |
+|--------|--------------------|------------|--------------|
+| HC-12  | Configurator 7.1.1 | 35s        | 35s          |
 
 Faster than Configurator 8.0.0, slower than mwp.
