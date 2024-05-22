@@ -170,6 +170,18 @@ Visually timed from clicking icon until icon becomes sensitive again, took 142 s
 
 Visually timed from clicking icon until icon becomes sensitive again, took 141 seconds.
 
+### Summary
+
+Both applications coped with the old LoRa ET45-TTL-100.
+
+| Application | Upload | Download |
+| ----------- | ------ | -------- |
+| mwp Linux | 35s | 35s |
+| Configurator (Linux) | 142s | 141s |
+
+The Configurator is again consistently slower.
+WSL was not tested, but based on earlier results, I would expect mwp / WSL to be similar to the Linux performance.
+
 ## Test 4 E220-900T22D LoRa
 
 A more recent LoRa transparent serial radio.
@@ -188,17 +200,15 @@ The INAV Configurator was also tested, requiring 75s seconds for both upload and
 
 So wired is faster at 2400 baud that many wireless at notionally faster speeds.
 
-### Summary
+## Test 6 SiK / 3DR
 
-Both applications coped with the old LoRa ET45-TTL-100.
+The old faithfully. Rock solid, well buffered. 64k air speed / 115k ground speed via HC05 Bluetooth (legacy RFCOMM)/
 
-| Application | Upload | Download |
-| ----------- | ------ | -------- |
-| mwp Linux | 35s | 35s |
-| Configurator (Linux) | 142s | 141s |
+`mwp` was tested, requiring 15s for both upload and download.
 
-The Configurator is again consistently slower.
-WSL was not tested, but based on earlier results, I would expect mwp / WSL to be similar to the Linux performance.
+The INAV Configurator was also tested, requiring 160s seconds for both upload and download.
+
+Still the short range wireless champion, at least for mwp.
 
 ## Overall impression
 
