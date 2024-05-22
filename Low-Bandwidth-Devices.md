@@ -178,6 +178,16 @@ Tested via a CP2102 USB to UART Bridge at 9600 baud (9600 airspeed).
 
 Only `mwp` was tested, requiring 30s for both upload and download, an improvement over the older LoRa device.
 
+## Test 5 pl2303 USB-TTL at 2400 baud
+
+To establish some ground truth; a wired device using 2400 baud.
+
+`mwp` was tested, requiring 20s for both upload and download.
+
+The INAV Configurator was also tested, requiring 75s seconds for both upload and download.
+
+So wired is faster at 2400 baud that many wireless at notionally faster speeds.
+
 ### Summary
 
 Both applications coped with the old LoRa ET45-TTL-100.
