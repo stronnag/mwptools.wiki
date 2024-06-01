@@ -1,6 +1,6 @@
 # Intro
 
-**Unmaintained Article** Please check the [manual](https://stronnag.github.io/mwptools/) for more up-to-date information.
+**Unmaintained Article** 
 
 As a result of user interest in running mwp on Windows 10 / WSL (see [RC Groups](https://www.rcgroups.com/forums/showpost.php?p=41156443&postcount=445) and [Github issue](https://github.com/stronnag/mwptools/issues/52)), here's an experiment to see if it's possible. By a Windows neophyte, so if I can install mwp on WSL, anyone can.
 
@@ -126,6 +126,6 @@ The screenshot shows it replaying a blackbox log.
 # Summary
 
 * Compared to native Linux (or even a Linux guest VM in a Windows host or Cygwin), it's a frustrating experience, largely due to interaction with the window manager (which is not a advertised / vendor supported WSL capability), audio etc.
-* Ultimately, interesting experiment, but **not usable** for anything serious; if anything, WSL1 worked better than WSL2.
+* Ultimately, interesting experiment, but **not usable** for anything serious.
 * [Cygwin](https://github.com/stronnag/mwptools/wiki/mwp-on-cygwin) is a better solution for running mwp in Windows 10.
-* Win11 / WSL2-g is a much better option than Win10 /WSL2.
+* Win11 / WSL2-g is a much better option than Win10 /WSL.
