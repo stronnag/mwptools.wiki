@@ -1,6 +1,6 @@
 # mwp on Cygwin
 
-From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://linkify.me/XKhF8tF). It is the best performing Windows option after Windows 11 / wsl2g and is the most feature complete.
+From 2015-12-30, it is possible to build and run pretty much all of the mwptools suite in [cygwin](https://linkify.me/XKhF8tF). It is the best performing Windows option and is the most feature complete.
 
 * Runs from a desktop short cut
 * Audio works (sort of)
@@ -16,17 +16,16 @@ From 2015-12-30, it is possible to build and run pretty much all of the mwptools
 
 * Serial devices must be prefixed /dev/ and are zero indexed, e.g. `COM3:` => `/dev/ttyS2`
 
-Once the dependencies are installed, mwp is easily built from the cygwin shell:
+Once the dependencies are installed, mwp is built from the cygwin shell:
 
 * Clone the repository `git clone https://github.com/stronnag/mwptools`
 * `cd mwptools`
-* one off : `meson build --buildtype=release --strip --prefix /usr`
-* `cd build`
-* `ninja && ninja install`
+* one off : `meson setup build --buildtype=release --strip --prefix /usr`
+* `ninja -C build install`
 
 ### Automation hints
 
-It's quite easy to install the dependencies as follows:
+The dependencies may be installed follows:
 
 * Install the base cygwin package using the graphical installer from [cygwin](https://linkify.me/XKhF8tF).
 
@@ -61,10 +60,9 @@ It's quite easy to install the dependencies as follows:
   ```
   cd mwptools
   # one off
-  meson build --buildtype=release --strip --prefix /usr
+  meson setup build --buildtype=release --strip --prefix /usr
   # each build
-  cd build
-  ninja && ninja install
+  ninja -C build install
   ```
 
 # Runtime
