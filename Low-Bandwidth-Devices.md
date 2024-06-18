@@ -329,7 +329,6 @@ INAV v8.0.0 WINGFC (27194727) API 2.5
  "BENCHYMCTESTY"
 MSP 0x74/116 returns OK with payload 435
 ```
-
 No problem.
 
 ### BLE CC2541
@@ -355,8 +354,16 @@ INAV v8.0.0 WINGFC (27194727) API 2.5
 Timeout reached, read 280 (272 payload)
 ```
 I was surprised that this device survived the 0x2090 test.
-However, if the UART speed is set to 115200 baud. it fails the 0x2090 test.
+However, if the UART speed is set to 115200 baud. it fails the 0x2090 test as well.
 
 ### Large message test summary
 
 Surpisingly good results for all tested devices. I had not really expected many devices other than the 3DR and E220 to complete these tests.
+
+## LTM Soak tests
+
+There is a suite for [LTM Soak Testing](https://codeberg.org/stronnag/ltm-stress-test) that provides a LTM sink and source (soak) generator. The soak generator emulates INAV LTM in rate and content and thus may be used in a bench test environment to validate low bandwidth devices handling of LTM using a desktop computer.
+
+All the viable telemetry devices listed above (3DR, HC-12, Ebyte E45 LoRa , Ebyte E220 LoRa) can sustain LTM fast rate without issues.
+
+The CC2451 cannot sustain LTM at any rate when the generator is directed to the BT side, but does (all rates) when the generator is directed to the serial side (as would be the usual usage cases). In any case, it's not a practical telemetry device.
