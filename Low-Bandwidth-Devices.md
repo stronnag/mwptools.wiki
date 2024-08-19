@@ -1,7 +1,7 @@
 # mwp and Configurator low bandwidth device performance evaluation
 
 Documented / instrumented tests of mwp and the INAV Configurator against low bandwidth devices.
-Tested with a F405 flight controller, hosted on Arch Linux x86_64, June 2024, via a hardware FC UART.
+Tested with a F405 flight controller with a hardware FC UART. Hosted on Arch Linux x86_64, June 2024.
 
 Note that these are artificial bench tests at short range and may not fully represent real world performance.
 
