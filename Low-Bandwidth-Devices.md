@@ -5,6 +5,8 @@ Tested with a F405 flight controller with a hardware FC UART. Hosted on Arch Lin
 
 Note that these are artificial bench tests at short range and may not fully represent real world performance.
 
+For the INAV Configurator tests, "wireless" mode was used as data integrity as a key requirement. 
+
 ## Mission Upload
 
 The [test mission](data/max-mission.mission) comprises 120 points, and the test simply involves:
