@@ -72,7 +72,7 @@ Both applications coped with the very weak CC2451 device.
 | mwp WSL | 37s | 20s |
 | Configurator (Linux) | 101s | 44s |
 
-The Configurator is consistently slower and both applications take longer to upload that download. The WSL overhead is insignificant, particularly considering that there is double virtualisation (Win11 in Linux KVM host running the WSL VM for Ubuntu 22.04).
+The Configurator is consistently slower and both applications take longer to upload than download. The WSL overhead is insignificant, particularly considering that there is double virtualisation (Win11 in Linux KVM host running the WSL VM for Ubuntu 22.04).
 
 ### Test 2 HC-12 Radio
 
@@ -126,7 +126,7 @@ Visually timed from clicking icon until icon becomes sensitive again, took 39 se
 
 ### Test 3 E45-TTL-100 LoRa
 
-A c. 2017 vintage LoRa transparent serial radio. One of the earlier small factor commercial LoRa radios, so probbaly not as efficient as more modern examples.
+A c. 2017 vintage LoRa transparent serial radio. One of the earlier small factor commercial LoRa radios, so probably not as efficient as more modern examples.
 
 Tested via a CP2102 USB to UART Bridge at 9600 baud (9600 airspeed).
 
@@ -196,7 +196,7 @@ Only `mwp` was tested, requiring 30s for both upload and download, an improvemen
 
 ### Test 5 SiK / 3DR
 
-The old faithfully. Rock solid, well buffered. 64k air speed / 115k ground speed via HC05 Bluetooth (legacy RFCOMM)/
+The old faithfully. Rock solid, well buffered. 64k air speed / 115k ground speed via HC05 Bluetooth (legacy RFCOMM)
 
 `mwp` was tested, requiring 15s for both upload and download.
 
@@ -238,7 +238,7 @@ So wired is faster at 2400 baud that many wireless options at notionally faster 
 
 In all cases, the mission was correctly "round-tripped" through the FC.
 
-To my surprise, Configurator 7.1.1 was able to complete the HC-12 test as well (only devices not tested on 7.1.1):
+To my surprise, Configurator 7.1.1 was able to complete the HC-12 test as well (only devices tested on 7.1.1):
 
 | Device | Applciation        | Upload (s) | Download (s) |
 |--------|--------------------|------------|--------------|
@@ -358,7 +358,7 @@ However, if the UART speed is set to 115200 baud. it fails the 0x2090 test as we
 
 ### Large message test summary
 
-Surpisingly good results for all tested devices. I had not really expected many devices other than the 3DR and E220 to complete these tests.
+Surprisingly good results for all tested devices. I had not really expected many devices other than the 3DR and E220 to complete these tests successfully.
 
 ## LTM Soak tests
 
