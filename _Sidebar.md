@@ -4,3 +4,4 @@
   - [[Recent Changes|Recent-Changes]]
   - [[Low Bandwidth Devices|Low-Bandwidth-Devices]]
   - [[Testing INAV's ADSB functions|Testing-INAV's-ADSB-functions]]
+  - [[Gtk4 migration guide|mwp-Gtk4-migration-guide]]
