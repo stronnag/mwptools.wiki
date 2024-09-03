@@ -2,6 +2,8 @@
 
 This document describes the migration from legacy (Gtk+-3.0) mwp to contemporary (Gtk4) mwp.
 
+This requires checking out the (tbd) `mwp4` branch (which will later become master).
+
 ![mwp](assets/mwp4.png)
 
 ## System Requirements
