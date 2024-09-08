@@ -2,8 +2,6 @@
 
 This document describes the migration from legacy (Gtk+-3.0) mwp to contemporary (Gtk4) mwp.
 
-This requires checking out the (tbd) `mwp4` branch (which will later become master).
-
 ![mwp](assets/mwp4.png)
 
 ## System Requirements
@@ -27,6 +25,7 @@ The following are minimum versions.
 * blueprint-compiler (0.12.0)
 * libvte4
 * libadwaita-1 1.4
+* libepoxy
 
 For replaying blackbox log, [bbl2kml](https://github.com/stronnag/bbl2kml) 1.0.24 or later is rquired.
 
@@ -42,7 +41,7 @@ Full list of settings is at the end of this document.
 
 ## Map Sources
 
-In preparation for the announced removal of the Bing Maps service, `mwp` will add a `MapBox` entry where the user has acquired a [Mapbox API key](https://mapbox.com/). This key should be added to the `mwp` `gsettings` database:
+In preparation for the announced removal of the Bing Maps service, `mwp` adds a `MapBox` entry where the user has acquired a [Mapbox API key](https://mapbox.com/). This key should be added to the `mwp` `gsettings` database:
 
 ```
  gsettings set org.stronnag.mwp mapbox-apikey 'pk.xxxxxxx'
@@ -98,6 +97,14 @@ volts, 3, 0
 would appear as:
 ![mwp4-panel-1](assets/mwp4-panel-1.png)
 
+## Coexistence
+
+mwp (Gtk4) and legacy (Gtk+-3.0) versions can coexist.
+
+* Install mwp (Gtk+-3.0)
+* Rename the executable (e.g. to mwp3)
+* Install mwp (Gtk4).
+
 ## Optional
 
 If you use a map sources file in `~/.config/mwp`, optionally convert the `#X#` elements (for X, Y, Z) replacing with more standard `{x}` etc.
@@ -137,7 +144,8 @@ Example packages:
 
 ```
 sudo apt install -y libvte-2.91-gtk4-dev blueprint-compiler libprotobuf-c-dev \
-  libvte-2.91-gtk4-dev libshumate-dev libpaho-mqtt-dev libgtk-4-dev libadwaita-1-dev
+  libvte-2.91-gtk4-dev libshumate-dev libpaho-mqtt-dev libgtk-4-dev \
+  libadwaita-1-dev libepoxy-dev
 ```
 
 ### Ubuntu
@@ -148,13 +156,16 @@ The 24.04 version of `meson` is too old. A more update version may be installed 
 sudo apt install pipx
 pipx install meson
 ```
+
+Other packages as for Debian.
+
 ### Fedora
 
 Example package list:
 
 ```
 sudo dnf5 install -y libshumate-devel vte291-gtk4-devel protobuf-c-devel \
-	paho-c-devel blueprint-compiler gtk4-devel
+	paho-c-devel blueprint-compiler gtk4-devel libepoxy-devel
 ```
 
 ## Gsetting keys
