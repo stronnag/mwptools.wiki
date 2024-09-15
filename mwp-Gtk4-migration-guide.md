@@ -124,6 +124,16 @@ mwp (Gtk4) and legacy (Gtk+-3.0) versions can coexist.
 
 If you use any of the map proxies (`bproxy`, `gmproxy`), you must use the latest version.
 
+## Display Variables / Tweaks
+
+There are a couple of Gtk related environment variables that may affect the performance of mwp, particularly on older or less well supported GPUs:
+
+* `GSK_RENDERER` : Recently the Gtk default was changed from `gl` to `ngl` (new GL). At some stage the Gtk default will become `vulkan`. The `ngl` and `vulkan` renderers may be slower that `gl` on older GPUs, so setting this to `gl` may improve performance, particularly when dragging way point icons.
+  On some less well supported GPUs (e.g. Imagination on riscv64) it may be necessary to use the `cairo` renderer. If is also necessary on the author's touch screen tablet.
+* `GDK_BACKEND` : In the event that your hardware / software stack is almost hopelessly broken such that mwp is aborted with a Gdk message like  "Error 71 (Protocol error) dispatching to Wayland display", then setting this variable to `x11`
+
+These environment variables may be set in `~/.config/mwp/cmdopts` if needed.
+
 ## Optional
 
 If you use a map sources file in `~/.config/mwp`, optionally convert the `#X#` elements (for X, Y, Z) replacing with more standard `{x}` etc.
@@ -141,24 +151,26 @@ For the Debian package runtime dependencies:
 
 ```
 libadwaita-1-0 (>= 1.4~beta)
-libc6 (>= 2.38),
-libcairo2 (>= 1.2.4),
-libgdk-pixbuf-2.0-0 (>= 2.22.0),
-libglib2.0-0t64 (>= 2.80.0),
-libgraphene-1.0-0 (>= 1.5.4),
-libgstreamer1.0-0 (>= 1.6.0),
-libgtk-4-1 (>= 4.13.5),
-libgudev-1.0-0 (>= 146),
-libjson-glib-1.0-0 (>= 1.5.2),
-libpaho-mqtt1.3 (>= 1.3.0),
-libpango-1.0-0 (>= 1.14.0),
-libprotobuf-c1 (>= 1.0.1),
-libshumate-1.0-1 (>= 1.0.0~alpha.1+20220818),
-libsoup-3.0-0 (>= 3.3.1),
-libvte-2.91-gtk4-0,
+libc6 (>= 2.38)
+libcairo2 (>= 1.2.4)
+libepoxy0 (>= 1.0)
+libgdk-pixbuf-2.0-0 (>= 2.22.0)
+libglib2.0-0t64 (>= 2.80.0)
+libgraphene-1.0-0 (>= 1.5.4)
+libgstreamer1.0-0 (>= 1.6.0)
+libgtk-4-1 (>= 4.13.5)
+libgudev-1.0-0 (>= 146)
+libjson-glib-1.0-0 (>= 1.5.2)
+libpaho-mqtt1.3 (>= 1.3.0)
+libpango-1.0-0 (>= 1.14.0)
+libprotobuf-c1 (>= 1.0.1)
+libsecret-1-0 (>= 0.7)
+libshumate-1.0-1 (>= 1.0.0~alpha.1+20220818)
+libsoup-3.0-0 (>= 3.3.1)
+libtinfo6 (>= 6)
+libvte-2.91-gtk4-0
 libxml2 (>= 2.7.4),
 ```
-
 Example packages:
 
 ```
