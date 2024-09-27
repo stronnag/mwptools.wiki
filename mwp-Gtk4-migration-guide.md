@@ -2,29 +2,28 @@
 
 This document describes the migration from legacy (Gtk+-3.0) mwp to contemporary (Gtk4) mwp.
 
-![mwp](assets/mwp4.png)
+![mwp](images/mwp4.png)
 
 ## System Requirements
 
 * Modern POSIX operating system, for example:
-    * Alpine Linux 3.20
+    * Alpine Linux 3.20+
     * Arch Linux
-    * Debian "Sid"
-    * Fedora 40
-    * FreeBSD 14
-    * Ubuntu 24.04
+    * Debian "Sid" (and derivatives)
+    * Fedora 40+
+    * FreeBSD 14+
 
 ### Specific components
 
 The following are minimum versions.
 
-* Gtk4 (4.12)
+* Gtk4 (4.14)
 * libsoup3 (3.2)
 * libshumate (1.3)
 * meson (1.40)
 * blueprint-compiler (0.12.0)
 * libvte4
-* libadwaita-1 1.4
+* libadwaita-1 1.5
 * libepoxy
 * libsecret-1
 
@@ -57,7 +56,7 @@ Password: *************************************************
 
 ### Gsettings
 
-The key should be added to the `gsettings` database:
+Alternatively, the key can be added to the `gsettings` database:
 ```
  gsettings set org.stronnag.mwp mapbox-apikey 'pk.xxxxxxx'
  # where 'pk.xxxxxxx' is your MapBox API Key
@@ -85,7 +84,7 @@ volts, 3, 0
 ```
 
 Which appears as:
-![mwp4-panel-0](assets/mwp4-panel-0.png)
+![mwp4-panel-0](images/mwp4-panel-0.png)
 
 The available panel widgets are named as:
 
@@ -112,7 +111,7 @@ volts, 3, 0
 ```
 
 would appear as:
-![mwp4-panel-1](assets/mwp4-panel-1.png)
+![mwp4-panel-1](images/mwp4-panel-1.png)
 
 ## Coexistence
 
@@ -128,12 +127,15 @@ If you use any of the map proxies (`bproxy`, `gmproxy`), you must use the latest
 
 There are a couple of Gtk related environment variables that may affect the performance of mwp, particularly on older or less well supported GPUs:
 
-* `GSK_RENDERER` : Recently the Gtk default was changed from `gl` to `ngl` (new GL). At some stage the Gtk default will become `vulkan`. The `ngl` and `vulkan` renderers may be slower that `gl` on older GPUs, so setting this to `gl` may improve performance, particularly when dragging way point icons.
+* `GSK_RENDERER` : Recently the Gtk default was changed from `gl` to `ngl` to `vulkan`. The `ngl` and `vulkan`.
+  On some less well supported GPUs (e.g. Imagination on riscv64) it may be necessary to use the `cairo` renderer;  `cairo` is also necessary on the author's touch screen tablet for correct touch screen WP dragging. Note that there may well be trade offs: on one of the author's machines, WP dragging seems slightly snappier using the `cairo` `GSK_RENDERER`, however the CPU usage for BBL replay is 10x greater using `cairo` compared to `vulkan`.
+* `GDK_BACKEND` : In the event that your hardware / software stack is almost hopelessly broken such that mwp is aborted with a Gdk message like  "Error 71 (Protocol error) dispatching to Wayland display", then setting this variable to `x11` may allow `mwp` to continue.
 
-  On some less well supported GPUs (e.g. Imagination on riscv64) it may be necessary to use the `cairo` renderer;  it is also necessary on the author's touch screen tablet for touch screen operation.
-* `GDK_BACKEND` : In the event that your hardware / software stack is almost hopelessly broken such that mwp is aborted with a Gdk message like  "Error 71 (Protocol error) dispatching to Wayland display", then setting this variable to `x11` may help.
+The environment variables may be set in `~/.config/mwp/cmdopts` if needed.
 
-These environment variables may be set in `~/.config/mwp/cmdopts` if needed.
+```
+GSK_RENDERER=cairo
+```
 
 ## Optional
 
@@ -151,7 +153,8 @@ If you use a map sources file in `~/.config/mwp`, optionally convert the `#X#` e
 For the Debian package runtime dependencies:
 
 ```
-libadwaita-1-0 (>= 1.4~beta)
+
+libadwaita-1-0 (>= 1.5~beta)
 libc6 (>= 2.38)
 libcairo2 (>= 1.2.4)
 libepoxy0 (>= 1.0)
@@ -170,7 +173,7 @@ libshumate-1.0-1 (>= 1.0.0~alpha.1+20220818)
 libsoup-3.0-0 (>= 3.3.1)
 libtinfo6 (>= 6)
 libvte-2.91-gtk4-0
-libxml2 (>= 2.7.4),
+libxml2 (>= 2.7.4)
 ```
 Example packages:
 
@@ -295,4 +298,4 @@ sudo dnf5 install -y libshumate-devel vte291-gtk4-devel protobuf-c-devel \
 
 ## DBus
 
-The DBus name / path are changed to map the application Id; e.g. `org.stronnag.mwp` and  `/org/stronnag/mwp`. A few of the DBus interfaces have been enhanced; you can introspect the bus to determine this pending new documentation.
+The DBus name / path are changed to map the application Id; e.g. `org.stronnag.mwp` and  `/org/stronnag/mwp`. A few of the DBus interfaces have been enhanced.
