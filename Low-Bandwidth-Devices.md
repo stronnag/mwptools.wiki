@@ -314,6 +314,8 @@ INAV v8.0.0 WINGFC (27194727) API 2.5
 MSP 0x74/116 returns OK with payload 435
 ```
 
+No problem.
+
 ### HC-12
 
 9600 ground and air speeds.
