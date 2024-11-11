@@ -78,7 +78,18 @@ worst BT device ever (23 byte buffer ...)
 
 ## Summary
 
+| Device | Startup time (s) |
+| ------ | ------------ |
+| SITL | 0.192 |
+| VCP  |  2.960 |
+| BT Legacy )HC06) |  5.965 |
+| SiK (3DR) | 16.234 |
+| BLE (SB3) |  18.171 |
+| BLE CC2451 |  77.412 |
+
 Requesting 63 geozones when we want far fewer (maybe zero) is expensive on low bandwidth links.
+
+Note also that there is a FC limit of how many messages / sec that can be processed. On F4 this appears to be around 60 messages / sec for VCP and 100 messages / sec for UART (same as F1).
 
 The scenario used for the above tests (4 zones, 17 vertices).
 
