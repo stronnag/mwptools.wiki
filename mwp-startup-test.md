@@ -1,4 +1,4 @@
-## INAV 24.11.11 / INAV8 (535dbc55)
+## mwp 24.11.11 / INAV8 (535dbc55)
 
 Some instrumentation of mwp startup for safehomes and geozones.
 
