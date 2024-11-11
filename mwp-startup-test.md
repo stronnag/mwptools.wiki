@@ -22,6 +22,8 @@ Note: Auto-loading of safehome, geozones, mission at startup is defined by the f
 14:45:10.998311 Auto-download FC mission
 ```
 
+(0.153s)
+
 ### VCP / USB
 
 ```
@@ -31,14 +33,7 @@ Note: Auto-loading of safehome, geozones, mission at startup is defined by the f
 13:58:07.117771 Arming flags: Navigation unsafe, • Fix quality, • 0 satellites,RC Link (40800), load 9% MSP_CMDS_INAV_STATUS
 ```
 
-### SB BT Nano 3 (BLE)
-
-```
-13:55:50.068003 Received nav_fw_loiter_radius: 75m
-13:55:50.068045 Load FC safehomes
-13:55:51.508222 Load FC Geozones
-13:56:00.598001 Arming flags: Navigation unsafe, • Fix quality, • 0 satellites,RC Link (40800), load 9% MSP_CMDS_INAV_STATUS
-```
+(1.824s)
 
 ### BT HC06 (BT Legacy)
 
@@ -49,6 +44,19 @@ Note: Auto-loading of safehome, geozones, mission at startup is defined by the f
 14:25:26.046080 Arming flags: Navigation unsafe, • Fix quality, • 0 satellites,RC Link (40800), load 9% MSP_CMDS_INAV_STATUS
 ```
 
+(4.20s)
+
+### SB BT Nano 3 (BLE)
+
+```
+13:55:50.068003 Received nav_fw_loiter_radius: 75m
+13:55:50.068045 Load FC safehomes
+13:55:51.508222 Load FC Geozones
+13:56:00.598001 Arming flags: Navigation unsafe, • Fix quality, • 0 satellites,RC Link (40800), load 9% MSP_CMDS_INAV_STATUS
+```
+
+(10.53s)
+
 ### SiK (3DR)
 
 ```
@@ -57,6 +65,8 @@ Note: Auto-loading of safehome, geozones, mission at startup is defined by the f
 15:10:18.451195 Load FC Geozones
 15:10:29.224869 Arming flags: Navigation unsafe, • Fix quality, • 0 satellites,RC Link (40800), load 12% MSP_CMDS_INAV_STATUS
 ```
+
+(12.95s)
 
 With:
 
@@ -74,7 +84,7 @@ S2:AIR_SPEED=64
 14:40:20.497976 Arming flags: Navigation unsafe, • Fix quality, • 0 satellites,RC Link (40800), load 8% MSP_CMDS_INAV_STATUS
 ```
 
-worst BT device ever (23 byte buffer ...)
+(62.01s) worst BT device ever (23 byte buffer ...)
 
 ## Summary
 
