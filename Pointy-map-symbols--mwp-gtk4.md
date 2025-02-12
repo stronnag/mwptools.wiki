@@ -15,11 +15,10 @@ In the meantime, it is possible to build mwp with "pointy labels", though it req
   patch -p1  < 160.patch
   ```
 * Commit the patched files `git commit -a -m 'patch markers'`
-* Build and install (by default to `/usr/local/`
+* Build and install (by default to `~/.local/`)
   ```
-  meson setup _build
-  ninja -C _build
-  sudo ninja -C _build install
+  meson setup _align --prefix=~/.local
+  ninja -C _align install
   ```
 
 ## Build mwp to use the patched library
@@ -27,13 +26,10 @@ In the meantime, it is possible to build mwp with "pointy labels", though it req
 In the mwptools source directory:
 
 ```
-export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
-export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
-meson setup _align --strip --prefix=~/.local -Dpointy-labels=true -Dextra-lib-paths=/usr/local/lib
+export PKG_CONFIG_PATH=$HOME/.local/lib/pkgconfig:$PKG_CONFIG_PATH
+meson setup _align --strip --prefix=~/.local -Dpointy-labels=true -Dextra-vapi-path=$HOME/.local/share/vala/vapi
 ninja -C _align install
 ```
-
-You will need to ensure that `/usr/local/lib` is at the front of `LD_LIBRARY_PATH`, perhaps by adding  `export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH` to `.profile` or `.bashrc`.
 
 ## Example
 
