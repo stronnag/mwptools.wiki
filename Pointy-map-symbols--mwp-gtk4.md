@@ -20,6 +20,7 @@ In the meantime, it is possible to build mwp with "pointy symbols", though it re
   git checkout -b patch_160
   patch -p1  < 160.patch
   ```
+* Edit `meson.build` and change `version: ...` to `version: '1.5.mwp'`
 * Commit the patched files `git commit -a -m 'patch markers'`
 * Build and install (to `~/.local/`, this will save having a custom `LD_LIBRARY_PATH` for mwp)
   ```
