@@ -23,7 +23,7 @@ In the meantime, it is possible to build mwp with "pointy symbols", though it re
 * Commit the patched files `git commit -a -m 'patch markers'`
 * Build and install (to `~/.local/`, this will save having a custom `LD_LIBRARY_PATH` for mwp)
   ```
-  meson setup _align --prefix=$HOME/.local --libdir=$HOME/.local/lib -Dgtk_doc=false -Dsysperf=disabled
+  meson setup _align --prefix=$HOME/.local --libdir=$HOME/.local/lib -Dgtk_doc=false -Dsysprof=disabled
   ninja -C _align install
   ```
 
