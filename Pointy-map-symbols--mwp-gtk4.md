@@ -39,7 +39,7 @@ ninja -C _align install
 
 ### GCS Icon
 
-Where a [user defined override icons](https://www.daria.co.uk/mwptools/mwp-Configuration/#settings-precedence-and-user-updates) is used, it is possible to set the location of the "hot spot" in an SVG icon. 
+Where [user defined override icons](https://www.daria.co.uk/mwptools/mwp-Configuration/#settings-precedence-and-user-updates) is used, it is possible to set the location of the "hot spot" in a SVG icon. 
 
 Hot spot location uses the GTK `xalign` and `yalign` parameters. There are floating point numbers in the range (0.0 - 1.0) defining a coordinate system where (0,0) is top left and (1,1) is bottom right. These values are set using special tags (`mwp:mwp-xalign` and `mwp:mwp-yalign`) in the icon's `svg` element:
 
@@ -51,7 +51,7 @@ Given the header:
      xmlns:xlink="http://www.w3.org/1999/xlink"
      xmlns:mwp="http://www.daria.co.uk/namepaces/mwp"
      mwp:mwp-yalign="0.83"
-     width="32" height="32" viewBox="0 0 32 32">
+     width="48" height="48" viewBox="0 0 48 48">
 ```
 
 The GCS icon (co-incident with the home icon) has its hot spot at the bottom of the blue shape (same as the pointy bit of the brown home icon).
