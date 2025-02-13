@@ -6,6 +6,10 @@ It now looks as if the [symbol alignment merge request](https://gitlab.gnome.org
 
 In the meantime, it is possible to build mwp with "pointy symbols", though it requires some effort.
 
+## Shumate build dependences
+
+* install `gperf` and `gobject-introspection`
+
 ## Create patched `libshumate`
 
 * Clone the [libshumate](https://gitlab.gnome.org/mlundblad/libshumate) repository
@@ -19,7 +23,7 @@ In the meantime, it is possible to build mwp with "pointy symbols", though it re
 * Commit the patched files `git commit -a -m 'patch markers'`
 * Build and install (to `~/.local/`, this will save having a custom `LD_LIBRARY_PATH` for mwp)
   ```
-  meson setup _align --prefix=~/.local
+  meson setup _align --prefix=$HOME/.local --libdir=$HOME/.local/lib -Dgtk_doc=false -Dsysperf=disabled
   ninja -C _align install
   ```
 
@@ -41,7 +45,7 @@ ninja -C _align install
 
 ### GCS Icon
 
-Where [user defined override icons](https://www.daria.co.uk/mwptools/mwp-Configuration/#settings-precedence-and-user-updates) is used, it is possible to set the location of the "hot spot" in a SVG icon. 
+Where [user defined override icons](https://www.daria.co.uk/mwptools/mwp-Configuration/#settings-precedence-and-user-updates) is used, it is possible to set the location of the "hot spot" in a SVG icon.
 
 Hot spot location uses the GTK `xalign` and `yalign` parameters. There are floating point numbers in the range (0.0 - 1.0) defining a coordinate system where (0,0) is top left and (1,1) is bottom right. These values are set using special tags (`mwp:mwp-xalign` and `mwp:mwp-yalign`) in the icon's `svg` element:
 
@@ -59,11 +63,3 @@ Given the header:
 The GCS icon (co-incident with the home icon) has its hot spot at the bottom of the blue shape (same as the pointy bit of the brown home icon).
 
 ![image](https://github.com/user-attachments/assets/038c9dbe-e41d-4c73-8a2a-af8a8f94e421)
-
-
-
-
-
-
-
-
