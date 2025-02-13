@@ -1,10 +1,10 @@
-# mwp Gtk4 and pointy labels
+# mwp Gtk4 and pointy symbols
 
 One of the most obvious UX regressions from the otherwise excellent [libshumate](https://gitlab.gnome.org/mlundblad/libshumate) was the lack of "alignment" for map symbols, such that one could have a "hot spot" other than at the geometrical centre of the symbol.
 
-It now looks as if the [symbol alignment merge request](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/160) will be merged; but without significant delay due to the GNOME 48 feature freeze.
+It now looks as if the [symbol alignment merge request](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/160) will be merged; alas with significant delay due to the GNOME 48 feature freeze.
 
-In the meantime, it is possible to build mwp with "pointy labels", though it requires some effort.
+In the meantime, it is possible to build mwp with "pointy symbols", though it requires some effort.
 
 ## Create patched `libshumate`
 
@@ -36,5 +36,32 @@ ninja -C _align install
 ![image](https://github.com/user-attachments/assets/278a7961-21aa-4643-9810-818d95303611)
 
 ![image](https://github.com/user-attachments/assets/1ecf4c34-5ee5-4940-8b3d-52ae3744d22b)
+
+### GCS Icon
+
+Where a [user defined override icons](https://www.daria.co.uk/mwptools/mwp-Configuration/#settings-precedence-and-user-updates) is used, it is possible to set the location of the "hot spot" in an SVG icon. 
+
+Hot spot location uses the GTK `xalign` and `yalign` parameters. There are floating point numbers in the range (0.0 - 1.0) defining a coordinate system where (0,0) is top left and (1,1) is bottom right. These values are set using special tags (`mwp:mwp-xalign` and `mwp:mwp-yalign`) in the icon's `svg` element:
+
+Given the header:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:mwp="http://www.daria.co.uk/namepaces/mwp"
+     mwp:mwp-yalign="0.83"
+     width="32" height="32" viewBox="0 0 32 32">
+```
+
+The GCS icon (co-incident with the home icon) has its hot spot at the bottom of the blue shape (same as the pointy bit of the brown home icon).
+
+![image](https://github.com/user-attachments/assets/038c9dbe-e41d-4c73-8a2a-af8a8f94e421)
+
+
+
+
+
+
 
 
