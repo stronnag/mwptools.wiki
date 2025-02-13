@@ -9,13 +9,15 @@ In the meantime, it is possible to build mwp with "pointy symbols", though it re
 ## Create patched `libshumate`
 
 * Clone the [libshumate](https://gitlab.gnome.org/mlundblad/libshumate) repository
-* Download [MR#160 as a patch file][https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/160.patch).
+* `cd libshumate`
+* Download [MR#160 as a patch file](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/160.patch).
 * Create a new `libshumate` branch to apply the patch
   ```
+  git checkout -b patch_160
   patch -p1  < 160.patch
   ```
 * Commit the patched files `git commit -a -m 'patch markers'`
-* Build and install (by default to `~/.local/`)
+* Build and install (to `~/.local/`, this will save having a custom `LD_LIBRARY_PATH` for mwp)
   ```
   meson setup _align --prefix=~/.local
   ninja -C _align install
