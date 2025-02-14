@@ -37,6 +37,16 @@ export PKG_CONFIG_PATH=$HOME/.local/lib/pkgconfig:$PKG_CONFIG_PATH
 meson setup _align --strip --prefix=~/.local -Dpointy-labels=true -Dextra-vapi-path=$HOME/.local/share/vala/vapi
 ninja -C _align install
 ```
+### Windows Caveats
+
+Windows really doesn't really / easily have an equivalent of `rpath` / `LD_LIBRARY_PATH` / `LD_PRELOAD`, so to avoid having to overwrite the system `libshumate`:
+
+* Run mwp from the build directory, having added the patched library to `PATH`
+
+```
+$ PATH=$HOME/.local/lib:$PATH  <path_to_mwptools/_align/mwp
+```
+
 
 ## Example
 
