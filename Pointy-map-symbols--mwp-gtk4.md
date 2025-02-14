@@ -44,9 +44,15 @@ Windows really doesn't really / easily have an equivalent of `rpath` / `LD_LIBRA
 * Run mwp from the build directory, having added the patched library to `PATH`
 
 ```
-$ PATH=$HOME/.local/lib:$PATH  <path_to_mwptools/_align/mwp
+$ PATH=$HOME/.local/lib:$PATH  <path_to_mwptools>/_align/mwp
 ```
-
+Which can then be saved as an alias:
+```
+# Use your path, not mine ...
+$ alias pointy='PATH=$HOME/.local/lib:$PATH $HOME/Projects/mwptools/_align/mwp'
+$ pointy
+# Add the alias to ~/.bash_aliases .... 
+```
 
 ## Example
 
