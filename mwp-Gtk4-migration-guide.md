@@ -128,8 +128,13 @@ Inline editing is available (since 25.04.16)
 
 <video controls>
   <source src="assets/mwp-panel.mkv" type="video/mkv4">
+<p>
 Unsupported video tag.
+ <a href="assets/mwp-panel.mkv" download="assets/mwp-panel.mkv">link to the video</a> instead.
+</p>
 </video>
+
+
 
 ## Coexistence
 
