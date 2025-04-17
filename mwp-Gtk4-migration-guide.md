@@ -127,14 +127,12 @@ would appear as:
 Inline editing is available (since 25.04.16)
 
 <video controls>
-  <source src="assets/mwp-panel.mkv" type="video/mkv4">
+  <source src="assets/mwp-panel.mp4" type="video/mp4">
 <p>
 Unsupported video tag.
- <a href="assets/mwp-panel.mkv" download="assets/mwp-panel.mkv">link to the video</a> instead.
+ <a href="assets/mwp-panel.mp4" download="mwp-panel.mp4">link to the video</a> instead.
 </p>
 </video>
-
-
 
 ## Coexistence
 
