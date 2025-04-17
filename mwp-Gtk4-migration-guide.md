@@ -2,7 +2,7 @@
 
 This document describes the migration from legacy (Gtk+-3.0) mwp to contemporary (Gtk4) mwp.
 
-![mwp](images/mwp4.png)
+![mwp](assets/mwp4.png)
 
 ## System Requirements
 
@@ -95,7 +95,7 @@ volts, 3, 0
 ```
 
 Which appears as:
-![mwp4-panel-0](assers/mwp4-panel-0.png)
+![mwp4-panel-0](assets/mwp4-panel-0.png)
 
 The available panel widgets are named as:
 
@@ -123,6 +123,9 @@ volts, 3, 0
 
 would appear as:
 ![mwp4-panel-1](assets/mwp4-panel-1.png)
+
+Inline editing is available (since 25.04.16)
+![msp4paneledit](assets/mwp-panel.mkv)
 
 ## Coexistence
 
