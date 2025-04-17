@@ -95,7 +95,7 @@ volts, 3, 0
 ```
 
 Which appears as:
-![mwp4-panel-0](images/mwp4-panel-0.png)
+![mwp4-panel-0](assers/mwp4-panel-0.png)
 
 The available panel widgets are named as:
 
@@ -122,7 +122,7 @@ volts, 3, 0
 ```
 
 would appear as:
-![mwp4-panel-1](images/mwp4-panel-1.png)
+![mwp4-panel-1](assets/mwp4-panel-1.png)
 
 ## Coexistence
 
