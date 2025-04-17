@@ -126,7 +126,7 @@ would appear as:
 
 Inline editing is available (since 25.04.16)
 
-[youtube](https://youtube.com/shorts/UNLh5wBN0_w)
+<iframe width="1102" height="620" src="https://www.youtube.com/embed/UNLh5wBN0_w" title="mwp panel inline edit" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Coexistence
 
