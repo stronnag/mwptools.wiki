@@ -126,13 +126,7 @@ would appear as:
 
 Inline editing is available (since 25.04.16)
 
-<video controls>
-  <source src="assets/mwp-panel.mp4" type="video/mp4">
-<p>
-Unsupported video tag.
- <a href="assets/mwp-panel.mp4" download="mwp-panel.mp4">link to the video</a> instead.
-</p>
-</video>
+<iframe width="530" height="410" src="https://youtube.com/shorts/UNLh5wBN0_w" title="mwp panel editor" frameborder="0" allow="autoplay; clipboard-write; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Coexistence
 
