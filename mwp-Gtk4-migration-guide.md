@@ -125,7 +125,11 @@ would appear as:
 ![mwp4-panel-1](assets/mwp4-panel-1.png)
 
 Inline editing is available (since 25.04.16)
-![msp4paneledit](assets/mwp-panel.mkv)
+
+<video controls>
+  <source src="assets/mwp-panel.mkv" type="video/mkv4">
+Unsupported video tag.
+</video>
 
 ## Coexistence
 
