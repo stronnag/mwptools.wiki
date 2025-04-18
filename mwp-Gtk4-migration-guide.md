@@ -125,7 +125,8 @@ would appear as:
 ![mwp4-panel-1](assets/mwp4-panel-1.png)
 
 Inline editing is available (since 25.04.16)
-<video src="assets/mwp-panel.mp4" width="500" />
+
+<video src="https://github.com/user-attachments/assets/4032a438-9cff-4ee2-8c73-a16a3a82e7d5" width="500" />
 
 ## Coexistence
 
