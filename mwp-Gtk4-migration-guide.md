@@ -125,8 +125,7 @@ would appear as:
 ![mwp4-panel-1](assets/mwp4-panel-1.png)
 
 Inline editing is available (since 25.04.16)
-
-<iframe width="1102" height="620" src="https://www.youtube.com/embed/UNLh5wBN0_w" title="mwp panel inline edit" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+[![Watch the video](https://img.youtube.com/vi/U7EpvuZLQ74/0.jpg)](https://youtu.be/U7EpvuZLQ74)
 
 ## Coexistence
 
