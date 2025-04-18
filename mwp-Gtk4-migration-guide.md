@@ -126,7 +126,7 @@ would appear as:
 
 Inline editing is available (since 25.04.16)
 
-https://github.com/stronnag/mwptools/wiki/assets/mwp-panel.mp4
+https://github.com/user-attachments/assets/4032a438-9cff-4ee2-8c73-a16a3a82e7d5
 
 ## Coexistence
 
