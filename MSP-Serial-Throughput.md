@@ -23,7 +23,7 @@ mwp in polling / HID mode i.e. including`MSP_SET_RAW_RC`. `poll-timeout` at the 
 
 Note that the link is not 100% reliable, over the period of an hour, 7 messages (out of 61666) are lost (no reply received).
 
-The table below shows the average, minimum and maximum round trip times. The `Drop` column indicates if one or more messages was lost and was retried.
+The table below shows the average, minimum and maximum round trip times. The trip time is from sending the message to having received the reply. The `Drop` column indicates if one or more messages was lost and was retried.
 
 | Message | Average(s) | Minimum(s) | Maximum(s) | Count | Drop |
 | ------- | ---------- | ---------- | ---------- | ----- | ---- |
