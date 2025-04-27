@@ -62,6 +62,10 @@ Notes:
 
 * Message names are mwp's approximation to INAV's official nomenclature
 * `MSP:WP` timed-out twice.
+* Generated with HID enabled mwp 25.04.27:
+  ```
+  MWP_MSP_RC="-f boxer.txt" mwp --debug-flags 4
+  ```
 
 Final summary (note 17.1 msp/sec):
 ```
