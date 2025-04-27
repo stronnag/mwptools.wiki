@@ -19,7 +19,7 @@ If one uses a slower, less reliable transport then speeds will drop, and some pa
 
 F4 processor, LoRa telemetry radios (Ebyte E220 in transparent mode with "ground" speed 115200 and "air" speed 62500)
 
-mwp in polling mode and `MSP_SET_RAW_RC.
+mwp in polling / HID mode i.e. including`MSP_SET_RAW_RC`.
 
 Note that the link is not 100% reliable, over the period of an hour, 7 messages (out of 61666) are lost (no reply received).
 
