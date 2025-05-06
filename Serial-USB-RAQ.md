@@ -78,7 +78,7 @@ Here's the `dmesg` output:
 ```
 And a clue that we may have a problem:
 
-* The Product is reported as a `Virtual ComPort in FS Mode`. This is bad news.
+* The Product is reported as a `Virtual ComPort in FS Mode`. This is not necessarily bad news (in fact normal for F7).
 * Most Google searches either suggest that wrong firmware was flashed (it wasn't), or it's a Windows driver issue (obviously not here).
 
 The user was unable to progress beyond this.
