@@ -8,11 +8,24 @@ The users using mwp (inav-configurator etc.) must be members of a group that has
 
 e.g.
 ```
+# Debian et al
 sudo usermod -aG dialout user_name
-# or             uucp on Arch
+# or
+# uucp on Arch
+sudo usermod -aG uucp user_name
+
 # user must log out and log in again
 ```
 This fixes about 99% of serial issues.
+
+Alternative, for a `systemd` based distro, all the following `udev` rules (e.g. add file `/etc/udev/rules.d/45-stm32.rules` with content below)
+
+```
+UBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", MODE="0660", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_CANDIDATE}="0"
+
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0660", TAG+="uaccess"
+```
+
 
 Other points:
 
