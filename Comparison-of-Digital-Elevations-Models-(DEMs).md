@@ -54,10 +54,10 @@ The uncompressed HGT files are c. 25MB (1 Arc second); the downloaded Gzip compr
 
 For operations like mission LOS analysis, where more than 10,000 points are often required, local DEM is by far the most practical option, for example, using a 16km sample mission and dense (500 "slice") LOS analysis (using 39165 elevation points over 500 requests):
 
-![losdem](https://github.com/stronnag/mwptools/assets/158229/3b0060c6-8a01-4f38-abf6-936e545099f6)
+![image](https://github.com/user-attachments/assets/5e570ed0-daf7-4e8b-b6ca-4d97344fb6a6)
 
 ```
-local 89.942949ms
-bing 38.417938888s
+local 89.942949 ms
+bing 38.417938888 s
 ```
 OpenTopo was not sampled, as it would have taken at least 500s, blown half the daily access and failed as the largest "slice" required 176 points (and 171 out of 500 slices required more than 100 points).
