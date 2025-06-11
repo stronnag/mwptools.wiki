@@ -2,7 +2,7 @@
 
 Getting free and accurate DEM (Digital Elevation Model) data is not easy. There are a number of obvious sources, each with some issues. The data is typically SRTM augmented with ASTER GDEM and possibly some local sources.
 
-* Bing Elevations provides a "Global" (56° S - 60° N) 3 Arcsecond (90m) services. Outside of this it's 900 (30 Arcsecond), other than the continental US where it claims 10m resolution. In practice, the data is of inconsistent quality, at least outside the continental USA. A Bing key is required to access the data, there are some (quite generous) limitations, in particular a maximum of 1024 points for a single request. Requests are charged against the Bing key's usage allocation.
+* Bing Elevations provides a "Global" (56° S - 60° N) 3 Arcsecond (90m) services. Outside of this it's 900 (30 Arcsecond), other than the continental US where it claims 10m resolution. In practice, the data is of inconsistent quality, at least outside the continental USA. A Bing key is required to access the data, there are some (quite generous) limitations, in particular a maximum of 1024 points for a single request. Requests are charged against the Bing key's usage allocation. **Note Not available after end Jume 2025**.
 
 * Mapzen is a collection of open source data from numerous sources, SRTM, ASTER GDEM and national. In general it's globally available (80S - 83N) in 1 Arc second resolution and is of consistent quality.
 
