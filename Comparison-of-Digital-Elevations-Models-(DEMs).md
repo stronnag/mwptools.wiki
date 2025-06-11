@@ -54,7 +54,7 @@ The uncompressed HGT files are c. 25MB (1 Arc second); the downloaded Gzip compr
 
 For operations like mission LOS analysis, where more than 10,000 points are often required, local DEM is by far the most practical option, for example, using a 16km sample mission and dense (500 "slice") LOS analysis (using 39165 elevation points over 500 requests):
 
-![image](https://github.com/user-attachments/assets/5e570ed0-daf7-4e8b-b6ca-4d97344fb6a6)
+![image](https://github.com/user-attachments/assets/a290791c-3dd7-47a8-a70e-66fa31953d42)
 
 ```
 local 89.942949 ms
