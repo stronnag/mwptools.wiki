@@ -2,7 +2,9 @@
 
 One of the most obvious UX regressions from the otherwise excellent [libshumate](https://gitlab.gnome.org/mlundblad/libshumate) was the lack of "alignment" for map symbols, such that one could have a "hot spot" other than at the geometrical centre of the symbol.
 
-It now looks as if the [symbol alignment merge request](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/160) will be merged; alas with significant delay due to the GNOME 48 feature freeze.
+There are now two MRs:
+* [#160](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/160), quite old, which I expect to be superseded by:
+* [#258](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/258)
 
 In the meantime, it is possible to build mwp with "pointy symbols", though it requires some effort.
 
@@ -14,13 +16,12 @@ In the meantime, it is possible to build mwp with "pointy symbols", though it re
 
 * Clone the [libshumate](https://gitlab.gnome.org/mlundblad/libshumate) repository
 * `cd libshumate`
-* Download [MR#160 as a patch file](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/160.patch).
+* Download [MR#258 as a patch file](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/258.patch). (you can substitute 160 for 258 is you wish).
 * Create a new `libshumate` branch to apply the patch
   ```
-  git checkout -b patch_160
-  patch -p1  < 160.patch
+  git checkout -b hotspot
+  patch -p1  < 258.patch
   ```
-* Edit `meson.build` and change `version: ...` to `version: '1.5.mwp'`
 * Commit the patched files `git commit -a -m 'patch markers'`
 * Build and install (to `~/.local/`, this will save having a custom `LD_LIBRARY_PATH` for mwp)
   ```
@@ -31,6 +32,8 @@ In the meantime, it is possible to build mwp with "pointy symbols", though it re
 ## Build mwp to use the patched library
 
 In the mwptools source directory:
+
+* If you elect to use #160, then you will have to add `--define SHUMATE_USE_ALIGN_160` to mwp's vala options.
 
 ```
 export PKG_CONFIG_PATH=$HOME/.local/lib/pkgconfig:$PKG_CONFIG_PATH
@@ -51,7 +54,7 @@ Which can then be saved as an alias:
 # Use your path, not mine ...
 $ alias pointy='PATH=$HOME/.local/lib:$PATH $HOME/Projects/mwptools/_align/mwp'
 $ pointy
-# Add the alias to ~/.bash_aliases .... 
+# Add the alias to ~/.bash_aliases ....
 ```
 
 ## Example
