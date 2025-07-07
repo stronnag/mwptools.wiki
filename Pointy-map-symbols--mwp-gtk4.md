@@ -2,11 +2,11 @@
 
 One of the most obvious UX regressions from the otherwise excellent [libshumate](https://gitlab.gnome.org/mlundblad/libshumate) was the lack of "alignment" for map symbols, such that one could have a "hot spot" other than at the geometrical centre of the symbol.
 
-There are now two MRs:
+There are now two Shumate MR (Merge Requests) to address thiss:
 * [#160](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/160), quite old, which I expect to be superseded by:
 * [#258](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/258)
 
-In the meantime, it is possible to build mwp with "pointy symbols", though it requires some effort.
+In the meantime, it is possible to use mwp with "pointy symbols", though it requires some effort. In particular, it is necessary to build a custom `libshumate` incorporating one of the above MRs.
 
 ## Shumate build dependences
 
@@ -29,17 +29,13 @@ In the meantime, it is possible to build mwp with "pointy symbols", though it re
   ninja -C _align install
   ```
 
-## Build mwp to use the patched library
+## Enabling mwp to use the patched library
 
-In the mwptools source directory:
+The only thing necessary is that mwp can load the updated `libshumate`.
 
-* If you elect to use #160, then you will have to add `--define SHUMATE_USE_ALIGN_160` to mwp's vala options.
+* If you have a local mwp install and a local libshumate install, no further action is necessary.
+* Otherwise, use the `LD_LIBRARY_PATH` environment variable to prioritise the updated `libshumate`.
 
-```
-export PKG_CONFIG_PATH=$HOME/.local/lib/pkgconfig:$PKG_CONFIG_PATH
-meson setup _align --strip --prefix=~/.local -Dpointy-labels=true -Dextra-vapi-path=$HOME/.local/share/vala/vapi
-ninja -C _align install
-```
 ### Windows Caveats
 
 Windows really doesn't really / easily have an equivalent of `rpath` / `LD_LIBRARY_PATH` / `LD_PRELOAD`, so to avoid having to overwrite the system `libshumate`:
