@@ -38,20 +38,7 @@ The only thing necessary is that mwp can load the updated `libshumate`.
 
 ### Windows Caveats
 
-Windows really doesn't really / easily have an equivalent of `rpath` / `LD_LIBRARY_PATH` / `LD_PRELOAD`, so to avoid having to overwrite the system `libshumate`:
-
-* Run mwp from the build directory, having added the patched library to `PATH`
-
-```
-$ PATH=$HOME/.local/lib:$PATH  <path_to_mwptools>/_align/mwp
-```
-Which can then be saved as an alias:
-```
-# Use your path, not mine ...
-$ alias pointy='PATH=$HOME/.local/lib:$PATH $HOME/Projects/mwptools/_align/mwp'
-$ pointy
-# Add the alias to ~/.bash_aliases ....
-```
+Windows really doesn't really / easily have an equivalent of `rpath` / `LD_LIBRARY_PATH` / `LD_PRELOAD`, so it is necessary to place the modified `libshumate` in the `mwptools/bin` directory.
 
 ## Example
 
