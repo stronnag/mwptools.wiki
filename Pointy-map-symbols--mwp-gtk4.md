@@ -2,27 +2,18 @@
 
 One of the most obvious UX regressions from the otherwise excellent [libshumate](https://gitlab.gnome.org/mlundblad/libshumate) was the lack of "alignment" for map symbols, such that one could have a "hot spot" other than at the geometrical centre of the symbol.
 
-There are now two Shumate MR (Merge Requests) to address thiss:
-* [#160](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/160), quite old, which I expect to be superseded by:
+There is now a merged Shumate MR (Merge Requests) to address thiss:
 * [#258](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/258)
 
-In the meantime, it is possible to use mwp with "pointy symbols", though it requires some effort. In particular, it is necessary to build a custom `libshumate` incorporating one of the above MRs.
+
+Prior to a 1.5 `libshumate` release, it is possible to use mwp with "pointy symbols", though it requires some effort. In particular, it is necessary to build `libshumate` from source.
 
 ## Shumate build dependences
 
 * install `gperf` and `gobject-introspection`
 
-## Create patched `libshumate`
+## Build  `libshumate`
 
-* Clone the [libshumate](https://gitlab.gnome.org/mlundblad/libshumate) repository
-* `cd libshumate`
-* Download [MR#258 as a patch file](https://gitlab.gnome.org/GNOME/libshumate/-/merge_requests/258.patch). (you can substitute 160 for 258 is you wish).
-* Create a new `libshumate` branch to apply the patch
-  ```
-  git checkout -b hotspot
-  patch -p1  < 258.patch
-  ```
-* Commit the patched files `git commit -a -m 'patch markers'`
 * Build and install (to `~/.local/`, this will save having a custom `LD_LIBRARY_PATH` for mwp)
   ```
   meson setup _align --prefix=$HOME/.local --libdir=$HOME/.local/lib -Dgtk_doc=false -Dsysprof=disabled
