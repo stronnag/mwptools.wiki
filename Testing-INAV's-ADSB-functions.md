@@ -69,10 +69,23 @@ fi
 echo $REBASE
 (fl2sitl --minimal $REBASE &) && inav_SITL --path ~/.config/sitl/$EEPROM --sim xp
 ```
-### Sample Output 
+### Sample Output
 
 Various aircraft (and a balloon).
 
 ![Screenshot from 2024-05-19 12-48-51](https://github.com/stronnag/mwptools/assets/158229/1a0b082d-2a61-4a56-a925-f96c23d2da81)
 
 Note: mwp is polling the SITL with `MSP2_ADSB_VEHICLE_LIST` to obtain the ADSB contacts.
+
+### Validating captured data
+
+If you capture MAVLink `ADSB_VEHICLE` data using `mwp-serial-cap`, you can validate the date using mwptools' `mavreader` tool:
+
+```
+$ mavreader mav-adsb.rawlog
+...
+0602.09 < Mav1: mavlink_traffic_report 38 : ICAO 9c6150, callsign TEST00140 valid 13f : 55.227637 -5.025020 9051.0m af=both 308° 308m/s etyp 0, tslc 6
+0602.12 < Mav1: mavlink_traffic_report 38 : ICAO 9c6190, callsign TEST00141 valid 13f : 55.040617 -6.396279 6295.0m af=both 284° 284m/s etyp 1, tslc 8
+0602.15 < Mav1: mavlink_traffic_report 38 : ICAO 9c61d0, callsign TEST00142 valid 13f : 55.800711 -5.467041 10584.0m af=both 345° 345m/s etyp 2, tslc 6
+0602.17 < Mav1: mavlink_traffic_report 38 : ICAO 9c6210, callsign TEST00143 valid 13f : 53.154437 -3.781402 12809.0m af=both 153° 153m/s etyp 3, tslc 7
+```
